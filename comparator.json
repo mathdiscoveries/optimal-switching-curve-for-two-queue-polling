@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv160803070AffinePollDeepen.customers_policy_independent",
+    "Arxiv160803070AffinePollDeepen.expectedCost_integrable",
+    "Arxiv160803070AffinePollDeepen.averageCost_comparison",
+    "Arxiv160803070AffinePollDeepen.polling_switching_curve"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,130 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "b47f8cce800a5123a5ced76f090bbc3881309ad2e70507a529a0d34a9082cb6b",
+    "lake-manifest.json": "89311e7b19f630dd786c99b9a1c8508a6e14216006239722a7f2abbcb92da089",
+    "lakefile.toml": "6b451389d35037bdca281386680f8799f6afe78188101a48fcad8417ceb85513",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "84b51fc5d3e72385e14b47f7b3555c93eb95edbca649ab279120171579f133ad",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.averageCost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.averageCost_comparison",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.eventCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.expectedCost",
+        "details": [
+          "MeasureTheory.integral",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.expectedCost_integrable",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.gridH",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.interceptK",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.optCost",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.polling_switching_curve",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.rootT",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.rootT",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.staircase",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "Arxiv160803070AffinePollDeepen.value",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "Arxiv160803070AffinePollDeepen.averageCost_comparison": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (_ : d < c) (x₀ : ℕ × ℕ) (_ : Arxiv160803070AffinePollDeepen.IsState x₀) (π : Arxiv160803070AffinePollDeepen.Policy) (π' : Arxiv160803070AffinePollDeepen.Policy), True",
+      "Arxiv160803070AffinePollDeepen.customers_policy_independent": "∃ (c : ℝ) (d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (π' : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ), True",
+      "Arxiv160803070AffinePollDeepen.expectedCost_integrable": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 ≤ p) (_ : p ≤ 1) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (T : ℝ) (_ : 0 ≤ T), True",
+      "Arxiv160803070AffinePollDeepen.polling_switching_curve": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (_ : d < c), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "Arxiv160803070AffinePollDeepen.averageCost_comparison": "1a65ad67b2c1de76114438ff09c2570b89f2cf43ac262fcc47bbf31bef02dd86",
+      "Arxiv160803070AffinePollDeepen.customers_policy_independent": "a13b8ac286104aeb62602aa10ce74785dd7f978d6920c75d8d16ece4f3397010",
+      "Arxiv160803070AffinePollDeepen.expectedCost_integrable": "de9bf51a3cecf968b4512ee1b8cef631092b06c2938c070dbaca845cb70afafc",
+      "Arxiv160803070AffinePollDeepen.polling_switching_curve": "9e70430678b50d6c61b60be657348772c452c8c9173c9f3e20332d0b54434614"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "Arxiv160803070AffinePollDeepen"
+}

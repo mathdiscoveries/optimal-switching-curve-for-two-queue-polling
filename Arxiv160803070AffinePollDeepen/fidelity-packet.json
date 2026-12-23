@@ -1,0 +1,464 @@
+{
+  "definitions": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.HasUniformTieRule",
+      "type": "ℝ → ℝ → Arxiv160803070AffinePollDeepen.StationaryPolicy → Prop",
+      "value": "fun (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∃ (θ : ℝ), ∀ (i j : ℕ), 1 ≤ i → ↑j = A * ↑i + B → π.busyProb (i, j) = θ",
+      "value_typed": "fun (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∃ (θ : ℝ), ∀ (i j : ℕ), 1 ≤ i → (↑j : ℝ) = A * (↑i : ℝ) + B → π.busyProb (i, j) = θ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.IsAffineThreshold",
+      "type": "ℝ → ℝ → Arxiv160803070AffinePollDeepen.StationaryPolicy → Prop",
+      "value": "fun (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∀ (i j : ℕ), 1 ≤ i → (A * ↑i + B < ↑j → π.busyProb (i, j) = 1) ∧ (↑j < A * ↑i + B → π.busyProb (i, j) = 0)",
+      "value_typed": "fun (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∀ (i j : ℕ),\n    1 ≤ i →\n      (A * (↑i : ℝ) + B < (↑j : ℝ) → π.busyProb (i, j) = 1) ∧ ((↑j : ℝ) < A * (↑i : ℝ) + B → π.busyProb (i, j) = 0)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.IsEventuallyPeriodic",
+      "type": "(ℕ → ℕ) → Prop",
+      "value": "fun (N : ℕ → ℕ) => ∃ (u : ℕ) (v₀ : ℕ) (J : ℕ), 1 ≤ u ∧ 1 ≤ v₀ ∧ ∀ (j : ℕ), J ≤ j → N (j + u) = N j + v₀"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.IsFluidRule",
+      "type": "ℝ → Arxiv160803070AffinePollDeepen.StationaryPolicy → Prop",
+      "value": "fun (p : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∀ (i j : ℕ),\n    1 ≤ i →\n      (↑i < Arxiv160803070AffinePollDeepen.slopeS p * ↑j → π.busyProb (i, j) = 1) ∧\n        (Arxiv160803070AffinePollDeepen.slopeS p * ↑j < ↑i → π.busyProb (i, j) = 0)",
+      "value_typed": "fun (p : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  ∀ (i j : ℕ),\n    1 ≤ i →\n      ((↑i : ℝ) < Arxiv160803070AffinePollDeepen.slopeS p * (↑j : ℝ) → π.busyProb (i, j) = 1) ∧\n        (Arxiv160803070AffinePollDeepen.slopeS p * (↑j : ℝ) < (↑i : ℝ) → π.busyProb (i, j) = 0)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.IsOptimalAction",
+      "type": "ℝ → ℕ × ℕ → Bool → Prop",
+      "value": "fun (p : ℝ) (x : ℕ × ℕ) (busy : Bool) =>\n  ∀ (other : Bool),\n    Arxiv160803070AffinePollDeepen.value p (Arxiv160803070AffinePollDeepen.arrive x busy) ≤\n      Arxiv160803070AffinePollDeepen.value p (Arxiv160803070AffinePollDeepen.arrive x other)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.IsState",
+      "type": "ℕ × ℕ → Prop",
+      "value": "fun (x : ℕ × ℕ) => x.1 = 0 → x.2 = 0"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.MinimizesFrom",
+      "type": "ℝ → ℝ → ℝ → Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → Prop",
+      "value": "fun (p c d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) =>\n  ∀ (π' : Arxiv160803070AffinePollDeepen.Policy),\n    Arxiv160803070AffinePollDeepen.averageCost p c d π x₀ ≤ Arxiv160803070AffinePollDeepen.averageCost p c d π' x₀"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "act",
+              "type": "(n : ℕ) → ℕ × ℕ → ℕ × ℕ → (Fin (n + 1) → ℝ × Bool × ℝ) → Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "measurable_act",
+              "type": "∀ (n : ℕ) (x₀ x : ℕ × ℕ), Measurable (act n x₀ x)"
+            }
+          ],
+          "name": "Arxiv160803070AffinePollDeepen.Policy.mk",
+          "type": "(act : (n : ℕ) → ℕ × ℕ → ℕ × ℕ → (Fin (n + 1) → ℝ × Bool × ℝ) → Bool) →\n  (∀ (n : ℕ) (x₀ x : ℕ × ℕ), Measurable (act n x₀ x)) → Arxiv160803070AffinePollDeepen.Policy"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "act",
+          "projection": "Arxiv160803070AffinePollDeepen.Policy.act",
+          "type": "(n : ℕ) → ℕ × ℕ → ℕ × ℕ → (Fin (n + 1) → ℝ × Bool × ℝ) → Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "measurable_act",
+          "projection": "Arxiv160803070AffinePollDeepen.Policy.measurable_act",
+          "type": "∀ (n : ℕ) (x₀ x : ℕ × ℕ), Measurable (act n x₀ x)"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv160803070AffinePollDeepen.Policy",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "busyProb",
+              "type": "ℕ × ℕ → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "nonneg",
+              "type": "∀ (x : ℕ × ℕ), 0 ≤ busyProb x"
+            },
+            {
+              "binder": "explicit",
+              "name": "le_one",
+              "type": "∀ (x : ℕ × ℕ), busyProb x ≤ 1"
+            }
+          ],
+          "name": "Arxiv160803070AffinePollDeepen.StationaryPolicy.mk",
+          "type": "(busyProb : ℕ × ℕ → ℝ) →\n  (∀ (x : ℕ × ℕ), 0 ≤ busyProb x) → (∀ (x : ℕ × ℕ), busyProb x ≤ 1) → Arxiv160803070AffinePollDeepen.StationaryPolicy"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "busyProb",
+          "projection": "Arxiv160803070AffinePollDeepen.StationaryPolicy.busyProb",
+          "type": "ℕ × ℕ → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "nonneg",
+          "projection": "Arxiv160803070AffinePollDeepen.StationaryPolicy.nonneg",
+          "type": "∀ (x : ℕ × ℕ), 0 ≤ busyProb x"
+        },
+        {
+          "binder": "explicit",
+          "name": "le_one",
+          "projection": "Arxiv160803070AffinePollDeepen.StationaryPolicy.le_one",
+          "type": "∀ (x : ℕ × ℕ), busyProb x ≤ 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "Arxiv160803070AffinePollDeepen.StationaryPolicy",
+      "type": "Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv160803070AffinePollDeepen.StationaryPolicy.toPolicy.eq_1",
+          "statement": "∀ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), π.toPolicy = { act := fun (n : ℕ) (x x_1 : ℕ × ℕ) (e : Fin (n + 1) → ℝ × Bool × ℝ) => if (e (Fin.last n)).2.2 < π.busyProb x_1 then true else false, measurable_act := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.StationaryPolicy.toPolicy",
+      "type": "Arxiv160803070AffinePollDeepen.StationaryPolicy → Arxiv160803070AffinePollDeepen.Policy",
+      "value": "fun (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) =>\n  {\n    act := fun (n : ℕ) (x x_1 : ℕ × ℕ) (e : Fin (n + 1) → ℝ × Bool × ℝ) =>\n      if (e (Fin.last n)).2.2 < π.busyProb x_1 then true else false,\n    measurable_act := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.TakesOptimalAction",
+      "type": "ℝ → Arxiv160803070AffinePollDeepen.StationaryPolicy → ℕ × ℕ → Prop",
+      "value": "fun (p : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy) (x : ℕ × ℕ) =>\n  (0 < π.busyProb x → Arxiv160803070AffinePollDeepen.IsOptimalAction p x true) ∧\n    (π.busyProb x < 1 → Arxiv160803070AffinePollDeepen.IsOptimalAction p x false)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.arrive",
+      "type": "ℕ × ℕ → Bool → ℕ × ℕ",
+      "value": "fun (x : ℕ × ℕ) (busy : Bool) => if x.1 = 0 then (1, 0) else if busy = true then (x.1 + 1, x.2) else (x.1, x.2 + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.averageCost",
+      "type": "ℝ → ℝ → ℝ → Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → EReal",
+      "value": "fun (p c d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) =>\n  Filter.limsup (fun (T : ℝ) => ↑(Arxiv160803070AffinePollDeepen.expectedCost p c d π x₀ T / T)) Filter.atTop",
+      "value_typed": "fun (p c d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) =>\n  Filter.limsup (fun (T : ℝ) => (↑(Arxiv160803070AffinePollDeepen.expectedCost p c d π x₀ T / T) : EReal)) Filter.atTop"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.curveW",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (p : ℝ) (j : ℕ) =>\n  Function.invFunOn (Arxiv160803070AffinePollDeepen.gainH p) (Set.Ici 0)\n    (Arxiv160803070AffinePollDeepen.value p (j + 1, 0) - Arxiv160803070AffinePollDeepen.value p (1, j))"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.diffD",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (p : ℝ) (i j : ℕ) =>\n  Arxiv160803070AffinePollDeepen.value p (i + 1, j) - Arxiv160803070AffinePollDeepen.value p (i, j + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ENNReal"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.emptyCost",
+      "type": "ℝ → Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → ENNReal",
+      "value": "fun (p : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) =>\n  ∫⁻ (ω : ℕ → ℝ × Bool × ℝ),\n    ∫⁻ (u : ℝ) in Set.Ici 0,\n      if ∀ w ∈ Set.Icc 0 u, Arxiv160803070AffinePollDeepen.stateAt π x₀ ω w ≠ (0, 0) then\n        ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1\n      else 0 ∂Arxiv160803070AffinePollDeepen.pathLaw p",
+      "value_typed": "fun (p : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) =>\n  ∫⁻ (ω : ℕ → ℝ × Bool × ℝ),\n    ∫⁻ (u : ℝ) in Set.Ici 0,\n      if ∀ w ∈ Set.Icc 0 u, Arxiv160803070AffinePollDeepen.stateAt π x₀ ω w ≠ (0, 0) then\n        (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ENNReal)\n      else 0 ∂Arxiv160803070AffinePollDeepen.pathLaw p"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.eventCount",
+      "type": "(ℕ → ℝ × Bool × ℝ) → ℝ → ℕ",
+      "value": "fun (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ) => {n : ℕ | Arxiv160803070AffinePollDeepen.eventTime ω (n + 1) ≤ u}.ncard"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv160803070AffinePollDeepen.eventLaw.eq_1",
+          "statement": "∀ (p : ℝ), Arxiv160803070AffinePollDeepen.eventLaw p = (ProbabilityTheory.expMeasure 1).prod ((ENNReal.ofReal p • MeasureTheory.Measure.dirac true + ENNReal.ofReal (1 - p) • MeasureTheory.Measure.dirac false).prod (MeasureTheory.volume.restrict (Set.Icc 0 1)))"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.eventLaw",
+      "type": "ℝ → MeasureTheory.Measure (ℝ × Bool × ℝ)",
+      "value": "fun (p : ℝ) =>\n  (ProbabilityTheory.expMeasure 1).prod\n    ((ENNReal.ofReal p • MeasureTheory.Measure.dirac true +\n          ENNReal.ofReal (1 - p) • MeasureTheory.Measure.dirac false).prod\n      (MeasureTheory.volume.restrict (Set.Icc 0 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.eventTime",
+      "type": "(ℕ → ℝ × Bool × ℝ) → ℕ → ℝ",
+      "value": "fun (ω : ℕ → ℝ × Bool × ℝ) (n : ℕ) => ∑ k ∈ Finset.range n, (ω k).1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.expectedCost",
+      "type": "ℝ → ℝ → ℝ → Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → ℝ → ℝ",
+      "value": "fun (p c d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (T : ℝ) =>\n  ∫ (ω : ℕ → ℝ × Bool × ℝ),\n    ∫ (u : ℝ) in 0..T,\n      c * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 +\n        d * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 ∂Arxiv160803070AffinePollDeepen.pathLaw p",
+      "value_typed": "fun (p c d : ℝ) (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (T : ℝ) =>\n  ∫ (ω : ℕ → ℝ × Bool × ℝ),\n    ∫ (u : ℝ) in 0..T,\n      c * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ℝ) +\n        d * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 : ℝ) ∂Arxiv160803070AffinePollDeepen.pathLaw p"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.gainH",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (p x : ℝ) =>\n  Arxiv160803070AffinePollDeepen.gridH p ⌊x⌋₊ +\n    (x - ↑⌊x⌋₊) * (Arxiv160803070AffinePollDeepen.gridH p (⌊x⌋₊ + 1) - Arxiv160803070AffinePollDeepen.gridH p ⌊x⌋₊)",
+      "value_typed": "fun (p x : ℝ) =>\n  Arxiv160803070AffinePollDeepen.gridH p ⌊x⌋₊ +\n    (x - (↑⌊x⌋₊ : ℝ)) *\n      (Arxiv160803070AffinePollDeepen.gridH p (⌊x⌋₊ + 1) - Arxiv160803070AffinePollDeepen.gridH p ⌊x⌋₊)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.gridH",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (p : ℝ) (k : ℕ) => (↑k - p / (1 - 2 * p) * (1 - (p / (1 - p)) ^ k)) / (1 - 2 * p)",
+      "value_typed": "fun (p : ℝ) (k : ℕ) => ((↑k : ℝ) - p / (1 - 2 * p) * (1 - (p / (1 - p)) ^ k)) / (1 - 2 * p)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.interceptK",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) =>\n  Arxiv160803070AffinePollDeepen.rootT p ^ 2 / Arxiv160803070AffinePollDeepen.slopeS p ^ 2 +\n    Arxiv160803070AffinePollDeepen.rootT p ^ 3 / 2"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.optCost",
+      "type": "ℝ → ℕ × ℕ → ENNReal",
+      "value": "fun (p : ℝ) (x : ℕ × ℕ) => ⨅ (π : Arxiv160803070AffinePollDeepen.Policy), Arxiv160803070AffinePollDeepen.emptyCost p π x"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.pathLaw",
+      "type": "ℝ → MeasureTheory.Measure (ℕ → ℝ × Bool × ℝ)",
+      "value": "fun (p : ℝ) => MeasureTheory.Measure.infinitePi fun (x : ℕ) => Arxiv160803070AffinePollDeepen.eventLaw p"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv160803070AffinePollDeepen.rootT.eq_1",
+          "statement": "∀ (p : ℝ), Arxiv160803070AffinePollDeepen.rootT p = (1 - √(1 - 4 * p ^ 2)) / (2 * p)"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.rootT",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => (1 - √(1 - 4 * p ^ 2)) / (2 * p)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.serve",
+      "type": "ℕ × ℕ → ℕ × ℕ",
+      "value": "fun (x : ℕ × ℕ) =>\n  match x with\n  | (0, snd) => (0, 0)\n  | (1, j) => (j, 0)\n  | (i.succ.succ, j) => (i + 1, j)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.slopeS",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => 1 - Arxiv160803070AffinePollDeepen.rootT p"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.staircase",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (p : ℝ) (j : ℕ) => {i : ℕ | 1 ≤ i ∧ Arxiv160803070AffinePollDeepen.diffD p i j < 0}.ncard"
+    },
+    {
+      "equations": [
+        {
+          "name": "Arxiv160803070AffinePollDeepen.stateAfter.eq_1",
+          "statement": "∀ (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ), Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω 0 = x₀"
+        },
+        {
+          "name": "Arxiv160803070AffinePollDeepen.stateAfter.eq_2",
+          "statement": "∀ (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (n : ℕ), Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω n.succ = if (ω n).2.1 = true then Arxiv160803070AffinePollDeepen.arrive (Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω n) (π.act n x₀ (Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω n) fun (k : Fin (n + 1)) => ω (↑k : ℕ)) else Arxiv160803070AffinePollDeepen.serve (Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω n)"
+        }
+      ],
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.stateAfter",
+      "type": "Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → (ℕ → ℝ × Bool × ℝ) → ℕ → ℕ × ℕ",
+      "value": "fun (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (x : ℕ) =>\n  Nat.brecOn x (Arxiv160803070AffinePollDeepen.stateAfter._f π x₀ ω)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.stateAt",
+      "type": "Arxiv160803070AffinePollDeepen.Policy → ℕ × ℕ → (ℕ → ℝ × Bool × ℝ) → ℝ → ℕ × ℕ",
+      "value": "fun (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ) =>\n  Arxiv160803070AffinePollDeepen.stateAfter π x₀ ω (Arxiv160803070AffinePollDeepen.eventCount ω u)"
+    },
+    {
+      "kind": "def",
+      "name": "Arxiv160803070AffinePollDeepen.value",
+      "type": "ℝ → ℕ × ℕ → ℝ",
+      "value": "fun (p : ℝ) (x : ℕ × ℕ) => (Arxiv160803070AffinePollDeepen.optCost p x).toReal"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.averageCost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.averageCost_comparison",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.eventCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.expectedCost",
+      "details": [
+        "MeasureTheory.integral",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.expectedCost_integrable",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.gridH",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.interceptK",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.optCost",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.polling_switching_curve",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.rootT",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.rootT",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.staircase",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "Arxiv160803070AffinePollDeepen.value",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "Arxiv160803070AffinePollDeepen.averageCost_comparison",
+      "statement": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ∀ (π π' : Arxiv160803070AffinePollDeepen.Policy), Filter.Tendsto (fun (T : ℝ) => Arxiv160803070AffinePollDeepen.expectedCost p 1 1 π x₀ T / T) Filter.atTop (nhds (p / (1 - 2 * p))) ∧ (Arxiv160803070AffinePollDeepen.averageCost p c d π x₀ ≤ Arxiv160803070AffinePollDeepen.averageCost p c d π' x₀ ↔ Arxiv160803070AffinePollDeepen.averageCost p 1 0 π x₀ ≤ Arxiv160803070AffinePollDeepen.averageCost p 1 0 π' x₀) ∧ (Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π x₀ ↔ Arxiv160803070AffinePollDeepen.MinimizesFrom p 1 0 π x₀)",
+      "statement_sha256": "1a65ad67b2c1de76114438ff09c2570b89f2cf43ac262fcc47bbf31bef02dd86"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv160803070AffinePollDeepen.customers_policy_independent",
+      "statement": "∀ (c d : ℝ) (π π' : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ), (Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 + (Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 = (Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1 + (Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).2 ∧ c * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 + d * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 - (c * ↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1 + d * ↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).2) = (c - d) * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 - ↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1)",
+      "statement_sha256": "a13b8ac286104aeb62602aa10ce74785dd7f978d6920c75d8d16ece4f3397010",
+      "statement_typed": "∀ (c d : ℝ) (π π' : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ), (Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 + (Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 = (Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1 + (Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).2 ∧ c * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ℝ) + d * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 : ℝ) - (c * (↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1 : ℝ) + d * (↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).2 : ℝ)) = (c - d) * ((↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ℝ) - (↑(Arxiv160803070AffinePollDeepen.stateAt π' x₀ ω u).1 : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "Arxiv160803070AffinePollDeepen.expectedCost_integrable",
+      "statement": "∀ (p c d : ℝ), 0 ≤ p → p ≤ 1 → ∀ (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (T : ℝ), 0 ≤ T → (∀ᵐ (ω : ℕ → ℝ × Bool × ℝ) ∂Arxiv160803070AffinePollDeepen.pathLaw p, IntervalIntegrable (fun (u : ℝ) => c * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 + d * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2) MeasureTheory.volume 0 T) ∧ MeasureTheory.Integrable (fun (ω : ℕ → ℝ × Bool × ℝ) => ∫ (u : ℝ) in 0..T, c * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 + d * ↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2) (Arxiv160803070AffinePollDeepen.pathLaw p)",
+      "statement_sha256": "de9bf51a3cecf968b4512ee1b8cef631092b06c2938c070dbaca845cb70afafc",
+      "statement_typed": "∀ (p c d : ℝ), 0 ≤ p → p ≤ 1 → ∀ (π : Arxiv160803070AffinePollDeepen.Policy) (x₀ : ℕ × ℕ) (T : ℝ), 0 ≤ T → (∀ᵐ (ω : ℕ → ℝ × Bool × ℝ) ∂Arxiv160803070AffinePollDeepen.pathLaw p, IntervalIntegrable (fun (u : ℝ) => c * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ℝ) + d * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 : ℝ)) MeasureTheory.volume 0 T) ∧ MeasureTheory.Integrable (fun (ω : ℕ → ℝ × Bool × ℝ) => ∫ (u : ℝ) in 0..T, c * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).1 : ℝ) + d * (↑(Arxiv160803070AffinePollDeepen.stateAt π x₀ ω u).2 : ℝ)) (Arxiv160803070AffinePollDeepen.pathLaw p)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Rat.cast : ℚ → ℝ"
+      ],
+      "name": "Arxiv160803070AffinePollDeepen.polling_switching_curve",
+      "statement": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → (∀ (x : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x → Arxiv160803070AffinePollDeepen.optCost p x ≠ ⊤) ∧ Arxiv160803070AffinePollDeepen.value p (0, 0) = 0 ∧ (∀ (i j : ℕ), 1 ≤ i → Arxiv160803070AffinePollDeepen.value p (i, j) = ↑i + (1 - p) * Arxiv160803070AffinePollDeepen.value p (Arxiv160803070AffinePollDeepen.serve (i, j)) + p * min (Arxiv160803070AffinePollDeepen.value p (i + 1, j)) (Arxiv160803070AffinePollDeepen.value p (i, j + 1))) ∧ (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ p * x ^ 2 - x + p = 0 ↔ x = Arxiv160803070AffinePollDeepen.rootT p) ∧ p = Arxiv160803070AffinePollDeepen.rootT p / (1 + Arxiv160803070AffinePollDeepen.rootT p ^ 2) ∧ StrictMonoOn (Arxiv160803070AffinePollDeepen.gainH p) (Set.Ici 0) ∧ Set.BijOn (Arxiv160803070AffinePollDeepen.gainH p) (Set.Ici 0) (Set.Ici 0) ∧ (∀ (k : ℕ), Arxiv160803070AffinePollDeepen.gainH p ↑k = Arxiv160803070AffinePollDeepen.gridH p k) ∧ (∀ (k : ℕ) (y : ℝ), 0 ≤ y → y ≤ 1 → Arxiv160803070AffinePollDeepen.gainH p (↑k + y) = (1 - y) * Arxiv160803070AffinePollDeepen.gridH p k + y * Arxiv160803070AffinePollDeepen.gridH p (k + 1)) ∧ (∀ (j : ℕ), 0 ≤ Arxiv160803070AffinePollDeepen.value p (j + 1, 0) - Arxiv160803070AffinePollDeepen.value p (1, j) ∧ 0 ≤ Arxiv160803070AffinePollDeepen.curveW p j ∧ Arxiv160803070AffinePollDeepen.gainH p (Arxiv160803070AffinePollDeepen.curveW p j) = Arxiv160803070AffinePollDeepen.value p (j + 1, 0) - Arxiv160803070AffinePollDeepen.value p (1, j)) ∧ Arxiv160803070AffinePollDeepen.curveW p 0 = 0 ∧ StrictMono (Arxiv160803070AffinePollDeepen.curveW p) ∧ (∀ (i j : ℕ), 1 ≤ i → (↑i < Arxiv160803070AffinePollDeepen.curveW p j → Arxiv160803070AffinePollDeepen.diffD p i j < 0 ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ ¬Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false) ∧ (Arxiv160803070AffinePollDeepen.curveW p j < ↑i → 0 < Arxiv160803070AffinePollDeepen.diffD p i j ∧ ¬Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false) ∧ (↑i = Arxiv160803070AffinePollDeepen.curveW p j → Arxiv160803070AffinePollDeepen.diffD p i j = 0 ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false)) ∧ Filter.Tendsto (fun (j : ℕ) => Arxiv160803070AffinePollDeepen.curveW p j - Arxiv160803070AffinePollDeepen.slopeS p * ↑j) Filter.atTop (nhds (Arxiv160803070AffinePollDeepen.interceptK p)) ∧ (∀ (j : ℕ), {i : ℕ | 1 ≤ i ∧ Arxiv160803070AffinePollDeepen.diffD p i j < 0}.Finite) ∧ (Arxiv160803070AffinePollDeepen.IsEventuallyPeriodic (Arxiv160803070AffinePollDeepen.staircase p) ↔ ∃ (r : ℚ), Arxiv160803070AffinePollDeepen.slopeS p = ↑r) ∧ ((∃ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsFluidRule p π ∧ {x : ℕ × ℕ | Arxiv160803070AffinePollDeepen.IsState x ∧ ¬Arxiv160803070AffinePollDeepen.TakesOptimalAction p π x}.Finite) ↔ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ Arxiv160803070AffinePollDeepen.slopeS p = ↑a / ↑b ∧ ↑b * Arxiv160803070AffinePollDeepen.interceptK p < 1) ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p → ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → Arxiv160803070AffinePollDeepen.HasUniformTieRule A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p → (Irrational (Arxiv160803070AffinePollDeepen.slopeS p) ∨ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ Arxiv160803070AffinePollDeepen.slopeS p = ↑a / ↑b ∧ Arxiv160803070AffinePollDeepen.rootT p + 1 / ↑b < Arxiv160803070AffinePollDeepen.interceptK p) → ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (∃ (τ : ℝ), (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ x / (1 - x) ^ 2 + x ^ 2 / 2 = 1 ↔ x = τ) ∧ 0.36985 < τ ∧ τ < 0.36995 ∧ 0.32535 < τ / (1 + τ ^ 2) ∧ τ / (1 + τ ^ 2) < 0.32545 ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ↔ τ / (1 + τ ^ 2) < p)) ∧ (p = 10 / 29 → Arxiv160803070AffinePollDeepen.slopeS p = 3 / 5 ∧ Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ∧ Arxiv160803070AffinePollDeepen.interceptK p < Arxiv160803070AffinePollDeepen.rootT p + 1 / 5 ∧ (∃ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), ∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π (i, j))) ∧ ∀ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), (∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π (i, j))) → Arxiv160803070AffinePollDeepen.IsAffineThreshold (5 / 3) (-2 / 3) π ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (p = 270 / 829 → Arxiv160803070AffinePollDeepen.slopeS p = 17 / 27 ∧ Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ∧ Arxiv160803070AffinePollDeepen.interceptK p < Arxiv160803070AffinePollDeepen.rootT p + 1 / 27 ∧ ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (∀ (k b : ℕ), 0 < k → 0 < b → Arxiv160803070AffinePollDeepen.slopeS p = 1 - ↑k / ↑b → 3 * k ^ 2 ≤ b → ∀ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsFluidRule p π → (∀ (i j : ℕ), 1 ≤ i → ↑i = Arxiv160803070AffinePollDeepen.slopeS p * ↑j → π.busyProb (i, j) = 1) → (∀ (x : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π x) ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ ∀ (m : ℕ), 2 ≤ m → p = ↑m / (↑m ^ 2 + 1) → ((∃ (A : ℝ) (B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m) ∧ ((∃ (A : ℝ) (B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π ∧ ∃ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ ∧ Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)",
+      "statement_sha256": "9e70430678b50d6c61b60be657348772c452c8c9173c9f3e20332d0b54434614",
+      "statement_typed": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → (∀ (x : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x → Arxiv160803070AffinePollDeepen.optCost p x ≠ ⊤) ∧ Arxiv160803070AffinePollDeepen.value p (0, 0) = 0 ∧ (∀ (i j : ℕ), 1 ≤ i → Arxiv160803070AffinePollDeepen.value p (i, j) = (↑i : ℝ) + (1 - p) * Arxiv160803070AffinePollDeepen.value p (Arxiv160803070AffinePollDeepen.serve (i, j)) + p * min (Arxiv160803070AffinePollDeepen.value p (i + 1, j)) (Arxiv160803070AffinePollDeepen.value p (i, j + 1))) ∧ (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ p * x ^ 2 - x + p = 0 ↔ x = Arxiv160803070AffinePollDeepen.rootT p) ∧ p = Arxiv160803070AffinePollDeepen.rootT p / (1 + Arxiv160803070AffinePollDeepen.rootT p ^ 2) ∧ StrictMonoOn (Arxiv160803070AffinePollDeepen.gainH p) (Set.Ici 0) ∧ Set.BijOn (Arxiv160803070AffinePollDeepen.gainH p) (Set.Ici 0) (Set.Ici 0) ∧ (∀ (k : ℕ), Arxiv160803070AffinePollDeepen.gainH p (↑k : ℝ) = Arxiv160803070AffinePollDeepen.gridH p k) ∧ (∀ (k : ℕ) (y : ℝ), 0 ≤ y → y ≤ 1 → Arxiv160803070AffinePollDeepen.gainH p ((↑k : ℝ) + y) = (1 - y) * Arxiv160803070AffinePollDeepen.gridH p k + y * Arxiv160803070AffinePollDeepen.gridH p (k + 1)) ∧ (∀ (j : ℕ), 0 ≤ Arxiv160803070AffinePollDeepen.value p (j + 1, 0) - Arxiv160803070AffinePollDeepen.value p (1, j) ∧ 0 ≤ Arxiv160803070AffinePollDeepen.curveW p j ∧ Arxiv160803070AffinePollDeepen.gainH p (Arxiv160803070AffinePollDeepen.curveW p j) = Arxiv160803070AffinePollDeepen.value p (j + 1, 0) - Arxiv160803070AffinePollDeepen.value p (1, j)) ∧ Arxiv160803070AffinePollDeepen.curveW p 0 = 0 ∧ StrictMono (Arxiv160803070AffinePollDeepen.curveW p) ∧ (∀ (i j : ℕ), 1 ≤ i → ((↑i : ℝ) < Arxiv160803070AffinePollDeepen.curveW p j → Arxiv160803070AffinePollDeepen.diffD p i j < 0 ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ ¬Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false) ∧ (Arxiv160803070AffinePollDeepen.curveW p j < (↑i : ℝ) → 0 < Arxiv160803070AffinePollDeepen.diffD p i j ∧ ¬Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false) ∧ ((↑i : ℝ) = Arxiv160803070AffinePollDeepen.curveW p j → Arxiv160803070AffinePollDeepen.diffD p i j = 0 ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) true ∧ Arxiv160803070AffinePollDeepen.IsOptimalAction p (i, j) false)) ∧ Filter.Tendsto (fun (j : ℕ) => Arxiv160803070AffinePollDeepen.curveW p j - Arxiv160803070AffinePollDeepen.slopeS p * (↑j : ℝ)) Filter.atTop (nhds (Arxiv160803070AffinePollDeepen.interceptK p)) ∧ (∀ (j : ℕ), {i : ℕ | 1 ≤ i ∧ Arxiv160803070AffinePollDeepen.diffD p i j < 0}.Finite) ∧ (Arxiv160803070AffinePollDeepen.IsEventuallyPeriodic (Arxiv160803070AffinePollDeepen.staircase p) ↔ ∃ (r : ℚ), Arxiv160803070AffinePollDeepen.slopeS p = (↑r : ℝ)) ∧ ((∃ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsFluidRule p π ∧ {x : ℕ × ℕ | Arxiv160803070AffinePollDeepen.IsState x ∧ ¬Arxiv160803070AffinePollDeepen.TakesOptimalAction p π x}.Finite) ↔ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ Arxiv160803070AffinePollDeepen.slopeS p = (↑a : ℝ) / (↑b : ℝ) ∧ (↑b : ℝ) * Arxiv160803070AffinePollDeepen.interceptK p < 1) ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p → ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → Arxiv160803070AffinePollDeepen.HasUniformTieRule A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p → (Irrational (Arxiv160803070AffinePollDeepen.slopeS p) ∨ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ Arxiv160803070AffinePollDeepen.slopeS p = (↑a : ℝ) / (↑b : ℝ) ∧ Arxiv160803070AffinePollDeepen.rootT p + 1 / (↑b : ℝ) < Arxiv160803070AffinePollDeepen.interceptK p) → ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (∃ (τ : ℝ), (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ x / (1 - x) ^ 2 + x ^ 2 / 2 = 1 ↔ x = τ) ∧ 0.36985 < τ ∧ τ < 0.36995 ∧ 0.32535 < τ / (1 + τ ^ 2) ∧ τ / (1 + τ ^ 2) < 0.32545 ∧ (Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ↔ τ / (1 + τ ^ 2) < p)) ∧ (p = 10 / 29 → Arxiv160803070AffinePollDeepen.slopeS p = 3 / 5 ∧ Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ∧ Arxiv160803070AffinePollDeepen.interceptK p < Arxiv160803070AffinePollDeepen.rootT p + 1 / 5 ∧ (∃ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), ∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π (i, j))) ∧ ∀ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), (∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π (i, j))) → Arxiv160803070AffinePollDeepen.IsAffineThreshold (5 / 3) (-2 / 3) π ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (p = 270 / 829 → Arxiv160803070AffinePollDeepen.slopeS p = 17 / 27 ∧ Arxiv160803070AffinePollDeepen.rootT p < Arxiv160803070AffinePollDeepen.interceptK p ∧ Arxiv160803070AffinePollDeepen.interceptK p < Arxiv160803070AffinePollDeepen.rootT p + 1 / 27 ∧ ∀ (A B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → ¬Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ (∀ (k b : ℕ), 0 < k → 0 < b → Arxiv160803070AffinePollDeepen.slopeS p = 1 - (↑k : ℝ) / (↑b : ℝ) → 3 * k ^ 2 ≤ b → ∀ (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsFluidRule p π → (∀ (i j : ℕ), 1 ≤ i → (↑i : ℝ) = Arxiv160803070AffinePollDeepen.slopeS p * (↑j : ℝ) → π.busyProb (i, j) = 1) → (∀ (x : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x → Arxiv160803070AffinePollDeepen.TakesOptimalAction p π x) ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ∧ ∀ (m : ℕ), 2 ≤ m → p = (↑m : ℝ) / ((↑m : ℝ) ^ 2 + 1) → ((∃ (A : ℝ) (B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π ∧ ∀ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ → Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m) ∧ ((∃ (A : ℝ) (B : ℝ) (π : Arxiv160803070AffinePollDeepen.StationaryPolicy), Arxiv160803070AffinePollDeepen.IsAffineThreshold A B π ∧ ∃ (x₀ : ℕ × ℕ), Arxiv160803070AffinePollDeepen.IsState x₀ ∧ Arxiv160803070AffinePollDeepen.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)"
+    }
+  ]
+}

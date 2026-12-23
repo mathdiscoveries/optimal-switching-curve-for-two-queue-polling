@@ -1,0 +1,278 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit
+    asymptote
+  description: In a symmetric two-queue system with exhaustive service, each arrival joins the busy queue
+    (length i, being served) or the idle one (length j), at cost rate c i + d j with c > d. Events are
+    arrivals with probability p and services with probability 1 - p. For every real 0 < p < 1/2, Lean 4
+    proves that a strictly increasing switching curve W(j) = s j + K + o(1), with explicit s and K,
+    gives the optimal action. It determines when the integer staircase is eventually periodic up to
+    translation and when the fluid rule, with suitable ties, is optimal at all but finitely many states.
+    No affine threshold policy with a uniform tie rule minimizes long-run average cost when p > p*
+    (about 0.3254). For p = m/(m^2+1) with an integer m >= 2, some affine threshold policy minimizes it
+    if and only if m >= 3. All 4 compared theorems are proved with no external hypothesis. Generated and
+    checked by AI systems. No human mathematician has yet refereed the proof.
+    https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling
+  authors:
+    - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+    - Tyler B. Hughes
+classification:
+  arxiv:
+    - math.PR
+    - math.OC
+  msc2020:
+    - 90B22
+    - 60K25
+    - 90C40
+sources:
+  - title: The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit
+      asymptote
+    authors:
+      - Tyler B. Hughes
+    id: https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling
+    type: paper
+    location: https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling
+    relationship: formalizes
+    author_endorsement: participated
+    note: The written statement and proof that this package formalizes. The Lean proof replaces several
+      steps, among them the key renewal theorem and the use of stationary distributions, by direct arguments.
+      Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+  - title: Optimal routing in two-queue polling systems
+    authors:
+      - I. J. B. F. Adan
+      - V. G. Kulkarni
+      - N. Lee
+      - A. A. J. Lefeber
+    id: https://arxiv.org/abs/1608.03070
+    type: paper
+    location: arXiv:1608.03070, Section 5, Theorem 6.4, Figure 2
+    relationship: background
+    author_endorsement: not-contacted
+    note: Studies this exhaustive two-queue system. Theorem 6.4 proves that in a deterministic fluid version
+      it is optimal to switch on a line through the origin, which is i = s j in the notation here. For
+      the stochastic model the abstract conjectures that a linear switching curve is socially optimal,
+      Section 5 gives numerical support, and the paper states that no structural result for the socially
+      optimal policy could be derived. Preprint read.
+  - title: Optimal routeing in two-queue polling systems
+    authors:
+      - I. J. B. F. Adan
+      - V. G. Kulkarni
+      - N. Lee
+      - E. Lefeber
+    id: https://doi.org/10.1017/jpr.2018.59
+    type: paper
+    location: J. Appl. Probab. 55(3) (2018), 944-967
+    relationship: background
+    author_endorsement: not-contacted
+    note: Journal version of the previous entry. Its abstract reports that the socially optimal policy
+      is numerically well approximated by a linear switching curve. Only the abstract was read.
+  - title: In Search of Sensitivity in Network Optimization
+    authors:
+      - Mike Chen
+      - Charuhas Pandit
+      - Sean Meyn
+    id: https://doi.org/10.1023/A:1025130105303
+    type: paper
+    location: Queueing Systems 44(4) (2003), 313-363
+    relationship: background
+    author_endorsement: not-contacted
+    note: Its abstract describes stochastic optimal policies that are closely approximated by an affine
+      shift of the fluid solution. Only the abstract was read.
+  - title: On the asymptote of the optimal routing policy for two service stations
+    authors:
+      - S. H. Xu
+      - H. Chen
+    id: https://doi.org/10.1109/9.186338
+    type: paper
+    location: IEEE Trans. Automat. Control 38(1) (1993), 187-189
+    relationship: background
+    author_endorsement: not-contacted
+    note: Its abstract says when the switching curve of a two-station routing problem has a finite asymptote.
+      Only the abstract was read, at https://api.openaire.eu/search/publications?doi=10.1109/9.186338&format=json
+      .
+  - title: Optimal Dynamic Assignment of Customers to Heterogeneous Servers in Parallel
+    authors:
+      - Susan H. Xu
+      - Rhonda Righter
+      - J. George Shanthikumar
+    id: https://doi.org/10.1287/opre.40.6.1126
+    type: paper
+    location: Oper. Res. 40(6) (1992), 1126-1138
+    relationship: background
+    author_endorsement: not-contacted
+    note: Two parallel stations and two customer classes with different eligibility. Only the abstract
+      was read.
+  - title: Fluid analysis of arrival routing
+    authors:
+      - M. H. Veatch
+    id: https://doi.org/10.1109/9.940928
+    type: paper
+    location: IEEE Trans. Automat. Control 46(8) (2001), 1254-1257
+    relationship: background
+    author_endorsement: not-contacted
+    note: Fluid models that give the asymptotic slopes of switching surfaces in a routing problem. Only
+      the summary in zbMATH was read, also shown at https://api.openaire.eu/search/publications?doi=10.1109/9.940928&format=json
+      .
+  - title: 'Optimal control of queueing networks: an approach via fluid models'
+    authors:
+      - Nicole Bäuerle
+    id: https://doi.org/10.1239/aap/1025131220
+    type: paper
+    location: Adv. Appl. Probab. 34(2) (2002), 313-328
+    relationship: background
+    author_endorsement: not-contacted
+    note: Asymptotic optimality under fluid scaling. Only the abstract was read.
+  - title: Large-deviations analysis of the fluid approximation for a controllable tandem queue
+    authors:
+      - Alexander Gajrat
+      - Arie Hordijk
+      - Ad Ridder
+    id: https://doi.org/10.1214/aoap/1069786504
+    type: paper
+    location: Ann. Appl. Probab. 13(4) (2003), 1423-1448 (Zbl 1038.60088)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Control of two single-server queues in tandem, with a comparison of asymptotically optimal policies
+      by the next term of the cost. Full text available.
+  - title: Balanced sequences and optimal routing
+    authors:
+      - E. Altman
+      - B. Gaujal
+      - A. Hordijk
+    id: https://www.researchgate.net/publication/2457934_Balanced_Sequences_and_Optimal_Routing
+    type: paper
+    location: J. ACM 47 (2000)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Balanced sequences as optimal deterministic routing in stochastic event graphs. Only the abstract
+      was read.
+  - title: Optimal Routing in Two Parallel Queues with Exponential Service Times
+    authors:
+      - Bruno Gaujal
+      - Emmanuel Hyon
+      - Alain Jean-Marie
+    id: https://doi.org/10.1007/s10626-006-6179-3
+    type: paper
+    location: Discrete Event Dyn. Syst. 16(1) (2006), 71-107
+    relationship: background
+    author_endorsement: not-contacted
+    note: A Sturmian sequence of routing decisions minimizes the expected waiting time in two parallel
+      queues. Only the abstract was read.
+  - title: The shorter queue polling model
+    authors:
+      - Ivo J. B. F. Adan
+      - Onno J. Boxma
+      - Stella Kapodistria
+      - Vidyadhar G. Kulkarni
+    id: https://doi.org/10.1007/s10479-013-1495-0
+    type: paper
+    location: Ann. Oper. Res. 241 (2016), 167-200
+    relationship: background
+    author_endorsement: not-contacted
+    note: Analyzes two-queue polling under the fixed rule that a customer joins the shorter queue. Full
+      text available.
+  - title: Extension of a renewal theorem
+    authors:
+      - David Blackwell
+    id: https://doi.org/10.2140/pjm.1953.3.315
+    type: paper
+    location: Pacific J. Math. 3(2) (1953), 315-320
+    relationship: background
+    author_endorsement: not-contacted
+    note: Classical renewal theory, the background of the limit that produces the constant K. The Lean
+      proof does not cite it and proves the limit it needs directly. Theorem 1 was read.
+related_formalizations: []
+status:
+  scope: All 4 compared theorems are proved in full, with no external hypothesis. They cover the symmetric
+    two-queue model with exhaustive service and no switching times, for every real load 0 < p < 1/2 and
+    all real c > d; expectedCost_integrable holds for 0 <= p <= 1 and all real c, d, and customers_policy_independent
+    for all real c, d. The library and Solution.lean contain no sorry and no native_decide. Challenge.lean
+    holds the 4 statements with placeholders for the proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: AI systems
+      tool_setup: An AI system wrote the Lean definitions, statements, tests and proofs from the written
+        proof. The Lean 4 kernel checked them mechanically on a cloud build machine (lake build and the
+        axiom prints of Verify.lean, with Mathlib v4.35.0). Raw prompt and session transcripts are not
+        stored in this archive.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: cloud build machine
+      prompting_notes: The human author chose the scope, built and operated the workflow, and curates
+        the repository. The human author did not write or referee the proofs.
+  spend_usd: not tracked
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: 'None in the statements. The proof differs from the written one in several steps: a renewal
+    limit proved directly, and a Dynkin inequality at finite horizon in place of stationary distributions.
+    The two decimal approximations in part (c) are stated as intervals, 0.32535 < p* < 0.32545 and 0.36985
+    < tau < 0.36995.'
+review:
+  status: unchecked
+  reviewers: []
+  notes: No human mathematician has yet refereed the proof.
+alignment:
+  namespace: Arxiv160803070AffinePollDeepen
+  theorems:
+    - name: customers_policy_independent
+      informal: For all real c and d, any two policies, any initial pair, any sequence of events and any
+        real time u, the number i + j of customers is the same under both policies, and the two cost rates
+        c i + d j differ by c - d times the difference of the busy queues.
+    - name: expectedCost_integrable
+      informal: For real p with 0 <= p <= 1, all real c and d, every policy, every initial pair and every
+        T >= 0, the cost rate c i + d j is almost surely integrable on [0, T] and its integral over [0,
+        T] has a finite expectation.
+    - name: averageCost_comparison
+      informal: Let p, c, d be real with 0 < p < 1/2 and d < c, and take a possible initial state and
+        any two policies. The expected time average of i + j tends to p/(1 - 2p). The two policies are
+        ordered by long-run average cost at the rate c i + d j as they are at the rate i, and a policy
+        minimizes the one from this state if and only if it minimizes the other.
+    - name: polling_switching_curve
+      informal: Let p, c, d be real with 0 < p < 1/2 and d < c, and put q = 1 - p, t = (1 - sqrt(1 - 4p^2))/(2p),
+        s = 1 - t, K = t^2/s^2 + t^3/2. H is linear between consecutive integers, with H(k) = (k - (p/(1
+        - 2p))(1 - (p/q)^k))/(1 - 2p) at integers k >= 0. In the state (i, j) the queue being served has
+        i customers and the other has j, and a policy sends an arrival at i >= 1 to the first (busy) or
+        to the second (idle). An affine threshold policy is a stationary policy that, for some real A,
+        B and all i >= 1, is busy if j > A i + B and idle if j < A i + B. Value. The least expected cost
+        v(i, j) until the system first empties, at the cost rate i and over all randomized, history-dependent
+        policies, is finite at every possible state. It satisfies v(0, 0) = 0 and, for i ≥ 1, v(i, j)
+        = i + q v(S(i, j)) + p min(v(i + 1, j), v(i, j + 1)), where S(i, j) is the state after a service.
+        Constants. t is the only root of p x² − x + p = 0 in (0, 1), and p = t / (1 + t²). H is a strictly
+        increasing bijection of [0, ∞) onto itself, linear between consecutive integers. Switching curve.
+        For every j ≥ 0, v(j + 1, 0) − v(1, j) ≥ 0, so W(j) = H⁻¹(v(j + 1, 0) − v(1, j)) is well defined,
+        and 0 = W(0) < W(1) < W(2) < ⋯. At every (i, j) with i ≥ 1 and j ≥ 0, busy is the only optimal
+        action if i < W(j), idle is the only one if i > W(j), and both are optimal if i = W(j). Asymptote.
+        W(j) − s j → K as j → ∞, for fixed p. (a) For each j the number N(j) of integers i ≥ 1 with v(i
+        + 1, j) < v(i, j + 1) is finite. There are integers u ≥ 1, v₀ ≥ 1 and J ≥ 0 with N(j + u) = N(j)
+        + v₀ for all j ≥ J if and only if s is rational. (b) The fluid rule is busy if i < s j and idle
+        if i > s j, for i ≥ 1. With some choice of actions on the line i = s j it takes an optimal action
+        at all but finitely many states if and only if s = a / b for coprime positive integers a, b with
+        b K < 1. (c), no affine rule. If K > t, then no affine threshold policy with a uniform tie rule
+        minimizes long-run average cost, from any possible initial state. If K > t and either s is irrational,
+        or s = a / b for coprime positive integers a, b with K > t + 1 / b, then no affine threshold policy
+        does, whatever its actions on its line. (c), the threshold. K > t if and only if p > p* = τ /
+        (1 + τ²), where τ is the only root of x / (1 − x)² + x² / 2 = 1 in (0, 1). Here 0.36985 < τ <
+        0.36995 and 0.32535 < p* < 0.32545. (c), p = 10/29. Then s = 3/5 and t < K < t + 1/5. A stationary
+        policy that, for i ≥ 1, is busy if 5 i < 3 j + 2, idle if 5 i > 3 j + 2, and takes an optimal
+        action at each state with 5 i = 3 j + 2 exists. Every such policy is an affine threshold policy
+        and minimizes long-run average cost from every possible initial state. (c), p = 270/829. Then
+        s = 17/27 and t < K < t + 1/27, and no affine threshold policy minimizes long-run average cost,
+        from any possible initial state and whatever its actions on its line. (d) If s = 1 − k / b for
+        positive integers k, b with b ≥ 3 k², then the fluid rule with busy at every state of the line
+        i = s j takes an optimal action at every possible state and minimizes long-run average cost from
+        every possible initial state. (d), p = m / (m² + 1) with an integer m ≥ 2. Some affine threshold
+        policy minimizes long-run average cost from every possible initial state if and only if m ≥ 3.
+        The same holds with "from at least one possible initial state".
+acknowledgements: Built on Lean 4 and Mathlib.
