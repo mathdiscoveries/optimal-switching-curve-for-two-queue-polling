@@ -191,7 +191,7 @@ sources:
     - Uri Yechiali
     id: https://doi.org/10.1007/s11134-020-09665-9
     type: paper
-    location: Queueing Systems (2020)
+    location: "Queueing Systems 96 (2020) 205-244"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The server chooses a threshold in a tandem system.
@@ -202,7 +202,7 @@ sources:
     - Jiesen Wang
     id: https://doi.org/10.1007/s11134-021-09693-z
     type: paper
-    location: Queueing Systems (2021)
+    location: "Queueing Systems 97 (2021) 223-259"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. Customers face a single queue with feedback.
@@ -216,7 +216,7 @@ sources:
     - Xudong Chai
     id: https://doi.org/10.1155/2020/6015372
     type: paper
-    location: Complexity (2020)
+    location: "Complexity 2020 (2020) 1-19"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The model uses batch service with priorities.
@@ -228,7 +228,7 @@ sources:
     - Offer Kella
     id: https://doi.org/10.1017/jpr.2022.108
     type: paper
-    location: Journal of Applied Probability (2023)
+    location: "Journal of Applied Probability 60 (2023) 1003-1030"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The input is fluid and a visit can end before the queue empties.
@@ -241,7 +241,7 @@ sources:
     - Xinyu Ding
     id: https://doi.org/10.1109/iceict53123.2021.9531122
     type: paper
-    location: IEEE ICEICT (2021)
+    location: "2021 IEEE 4th International Conference on Electronic Information and Communication Technology (ICEICT) (2021) 10-13"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The model combines gated and exhaustive service.
@@ -251,7 +251,7 @@ sources:
     - Bara Kim
     id: https://doi.org/10.1007/s11750-018-0487-2
     type: paper
-    location: TOP (2018)
+    location: "TOP 26 (2018) 379-380"
     relationship: background
     author_endorsement: not-contacted
     note: Preview and bibliography only. This comment on a survey cites the two-queue article as forthcoming.
@@ -261,17 +261,17 @@ sources:
     - Eitan Altman
     id: https://doi.org/10.1007/978-3-032-06818-7_2
     type: paper
-    location: ValueTools
+    location: "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering (2026) 26-46"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The stations use cyclic Bernoulli polling.
   - title: Strategic behavior in a time-limited Markovian polling queue with service rate regeneration
     authors:
     - Yuanyuan Liu
-    - Zhao-Zeng Yan
+    - Zhaozeng Yan
     id: https://doi.org/10.1016/j.orl.2024.107236
     type: paper
-    location: Operations Research Letters (2024)
+    location: "Operations Research Letters 60 (2025) 107236"
     relationship: background
     author_endorsement: not-contacted
     note: Title and indexed references only. The title specifies time-limited service with rate regeneration.
@@ -281,28 +281,28 @@ sources:
     - V. G. Kulkarni
     id: https://doi.org/10.1177/10591478261471260
     type: paper
-    location: Production and Operations Management (2026)
+    location: "Production and Operations Management (2026) 10591478261471260"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The controls include admission and staffing.
   - title: Equilibrium Strategies of a Polling Network with Non-zero Switch-over Times
     authors:
     - Zaiming Liu
-    - Yue-Jiao Wang
+    - Yuejiao Wang
     id: https://doi.org/10.1088/1742-6596/1168/6/062007
     type: paper
-    location: Journal of Physics, Conference Series (2019)
+    location: "Journal of Physics: Conference Series 1168 (2019) 062007"
     relationship: background
     author_endorsement: not-contacted
     note: Abstract. The model allows positive switchover times.
   - title: Pricing strategies of differentiated services in a single server system
     authors:
     - Chunhui Liu
-    - W.-N. Zhou
+    - Whenhui Zhou
     - Yulin Zhou
     id: https://doi.org/10.1109/ICSSSM.2017.7996133
     type: paper
-    location: ICSSSM (2017)
+    location: "2017 International Conference on Service Systems and Service Management (2017) 1-5"
     relationship: background
     author_endorsement: not-contacted
     note: OpenAIRE summary. The objective concerns pricing under randomized service scheduling.
