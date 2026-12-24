@@ -184,6 +184,128 @@ sources:
     author_endorsement: not-contacted
     note: Classical renewal theory, the background of the limit that produces the constant K. The Lean
       proof does not cite it and proves the limit it needs directly. Theorem 1 was read.
+  - title: Strategic behaviour in a tandem queue with alternating server
+    authors:
+    - Nimrod Dvir
+    - Refael Hassin
+    - Uri Yechiali
+    id: https://doi.org/10.1007/s11134-020-09665-9
+    type: paper
+    location: Queueing Systems (2020)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The server chooses a threshold in a tandem system.
+  - title: Strategic customer behavior in an M/M/1 feedback queue
+    authors:
+    - Mark Fackrell
+    - Peter Taylor
+    - Jiesen Wang
+    id: https://doi.org/10.1007/s11134-021-09693-z
+    type: paper
+    location: Queueing Systems (2021)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. Customers face a single queue with feedback.
+  - title: Strategic Behavior of Customers and Optimal Control for Batch Service Polling Systems with
+      Priorities
+    authors:
+    - Tao Jiang
+    - Xingzheng Lu
+    - Lu Liu
+    - Jun Lv
+    - Xudong Chai
+    id: https://doi.org/10.1155/2020/6015372
+    type: paper
+    location: Complexity (2020)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The model uses batch service with priorities.
+  - title: Workload analysis of a two-queue fluid polling model
+    authors:
+    - Stella Kapodistria
+    - Mayank Saxena
+    - Onno J. Boxma
+    - Offer Kella
+    id: https://doi.org/10.1017/jpr.2022.108
+    type: paper
+    location: Journal of Applied Probability (2023)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The input is fluid and a visit can end before the queue empties.
+  - title: Performance Analysis of the First-order Characteristics of Two-level Priority Polling System
+      Based on Parallel Gated and Exhaustive Services Mode
+    authors:
+    - Junyang Ge
+    - Liyong Bao
+    - Hongwei Ding
+    - Xinyu Ding
+    id: https://doi.org/10.1109/iceict53123.2021.9531122
+    type: paper
+    location: IEEE ICEICT (2021)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The model combines gated and exhaustive service.
+  - title: 'Comments on: Polling: past, present and perspective'
+    authors:
+    - Jeongsim Kim
+    - Bara Kim
+    id: https://doi.org/10.1007/s11750-018-0487-2
+    type: paper
+    location: TOP (2018)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Preview and bibliography only. This comment on a survey cites the two-queue article as forthcoming.
+  - title: Games Among Selfish and Team Stations in Polling Systems
+    authors:
+    - Khushboo Agarwal
+    - Eitan Altman
+    id: https://doi.org/10.1007/978-3-032-06818-7_2
+    type: paper
+    location: ValueTools
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The stations use cyclic Bernoulli polling.
+  - title: Strategic behavior in a time-limited Markovian polling queue with service rate regeneration
+    authors:
+    - Yuanyuan Liu
+    - Zhao-Zeng Yan
+    id: https://doi.org/10.1016/j.orl.2024.107236
+    type: paper
+    location: Operations Research Letters (2024)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Title and indexed references only. The title specifies time-limited service with rate regeneration.
+  - title: Joint Admission and Aggregate Service Rate Control of an Unobservable Queue
+    authors:
+    - Wei Liu
+    - V. G. Kulkarni
+    id: https://doi.org/10.1177/10591478261471260
+    type: paper
+    location: Production and Operations Management (2026)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The controls include admission and staffing.
+  - title: Equilibrium Strategies of a Polling Network with Non-zero Switch-over Times
+    authors:
+    - Zaiming Liu
+    - Yue-Jiao Wang
+    id: https://doi.org/10.1088/1742-6596/1168/6/062007
+    type: paper
+    location: Journal of Physics, Conference Series (2019)
+    relationship: background
+    author_endorsement: not-contacted
+    note: Abstract. The model allows positive switchover times.
+  - title: Pricing strategies of differentiated services in a single server system
+    authors:
+    - Chunhui Liu
+    - W.-N. Zhou
+    - Yulin Zhou
+    id: https://doi.org/10.1109/ICSSSM.2017.7996133
+    type: paper
+    location: ICSSSM (2017)
+    relationship: background
+    author_endorsement: not-contacted
+    note: OpenAIRE summary. The objective concerns pricing under randomized service scheduling.
 related_formalizations: []
 status:
   scope: All 4 compared theorems are proved in full, with no external hypothesis. They cover the symmetric
