@@ -83,6 +83,11 @@
       "identifier": "https://doi.org/10.2140/pjm.1953.3.315",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/347476.347482",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ]
 }

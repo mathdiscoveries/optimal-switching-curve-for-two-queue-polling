@@ -57,7 +57,7 @@ The model has equal service rates, no switching times and exhaustive service. Ot
 - `Shape.lean`, `Values.lean`, `Iterate.lean`, `Trials.lean`, `Moments.lean`: supporting facts of the written proof that the main line does not use: convexity of `H`, exact first values of `W`, the iteration of the curve equation, means over trials, and the number of customers in time.
 - `Main.lean`: the four compared theorems.
 - `Sanity.lean`: a witness for the hypotheses of each compared theorem, and one holding and one failing test for each definition of `Challenge.lean`.
-- `Verify.lean`: `#print axioms` for the 4 compared theorems and for every other public theorem and definition of the library, 739 names in all.
+- `Verify.lean` runs `#print axioms` on 739 distinct targets, the four compared theorems and 735 other declarations. Each report includes the axioms used by the named declaration and its dependencies. For example, the projections `Policy.act` and `StationaryPolicy.busyProb` have no individual reports.
 
 ## Checking
 
@@ -69,7 +69,7 @@ lake build
 lake env lean Arxiv160803070AffinePollDeepen/Verify.lean
 ```
 
-The library and `Solution.lean` contain no `sorry` and no `native_decide`. The last command prints the axioms of the library declarations. They are at most `propext`, `Classical.choice` and `Quot.sound`.
+The library and `Solution.lean` contain no `sorry` and no `native_decide`. The reports for the queried declarations of the proved library list only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Prior Work and Antecedents
 
@@ -81,14 +81,14 @@ The library and `Solution.lean` contain no `sorry` and no `native_decide`. The l
 - M. H. Veatch, *[Fluid analysis of arrival routing](https://doi.org/10.1109/9.940928)*, IEEE Trans. Automat. Control 46(8) (2001), 1254-1257. Fluid models that give the asymptotic slopes of switching surfaces in a routing problem. Only the summary in zbMATH was read, also shown at https://api.openaire.eu/search/publications?doi=10.1109/9.940928&format=json .
 - Nicole Bäuerle, *[Optimal control of queueing networks: an approach via fluid models](https://doi.org/10.1239/aap/1025131220)*, Adv. Appl. Probab. 34(2) (2002), 313-328. Asymptotic optimality under fluid scaling. Only the abstract was read.
 - Alexander Gajrat, Arie Hordijk, Ad Ridder, *[Large-deviations analysis of the fluid approximation for a controllable tandem queue](https://doi.org/10.1214/aoap/1069786504)*, Ann. Appl. Probab. 13(4) (2003), 1423-1448 (Zbl 1038.60088). Control of two single-server queues in tandem, with a comparison of asymptotically optimal policies by the next term of the cost. Full text available.
-- E. Altman, B. Gaujal, A. Hordijk, *[Balanced sequences and optimal routing](https://www.researchgate.net/publication/2457934_Balanced_Sequences_and_Optimal_Routing)*, J. ACM 47 (2000). Balanced sequences as optimal deterministic routing in stochastic event graphs. Only the abstract was read.
+- E. Altman, B. Gaujal, A. Hordijk, *[Balanced sequences and optimal routing](https://doi.org/10.1145/347476.347482)*, J. ACM 47 (2000). Balanced sequences as optimal deterministic routing in stochastic event graphs. Only the abstract was read.
 - Bruno Gaujal, Emmanuel Hyon, Alain Jean-Marie, *[Optimal Routing in Two Parallel Queues with Exponential Service Times](https://doi.org/10.1007/s10626-006-6179-3)*, Discrete Event Dyn. Syst. 16(1) (2006), 71-107. A Sturmian sequence of routing decisions minimizes the expected waiting time in two parallel queues. Only the abstract was read.
 - Ivo J. B. F. Adan, Onno J. Boxma, Stella Kapodistria, Vidyadhar G. Kulkarni, *[The shorter queue polling model](https://doi.org/10.1007/s10479-013-1495-0)*, Ann. Oper. Res. 241 (2016), 167-200. Analyzes two-queue polling under the fixed rule that a customer joins the shorter queue. Full text available.
 - David Blackwell, *[Extension of a renewal theorem](https://doi.org/10.2140/pjm.1953.3.315)*, Pacific J. Math. 3(2) (1953), 315-320. Classical renewal theory, the background of the limit that produces the constant K. The Lean proof does not cite it and proves the limit it needs directly. Theorem 1 was read.
 
 ## Relation to the earlier work
 
-Adan, Kulkarni, Lee and Lefeber found the slope `s` in a fluid model and conjectured a linear switching curve for the stochastic model. The theorem here treats the stochastic model. The fluid slope is correct, the curve is displaced by the positive constant `K`, and a linear rule is exactly optimal at some loads and not at others. No earlier derivation of the stochastic switching curve, of `K` or of the affine classification was found in the searches logged. Those searches did not cover every index, and the full text of the journal version of that paper was not read. A web search on 2026-12-23 found Lean, Isabelle and Coq developments on general Markov decision processes, but no formalization of this polling model.
+Adan, Kulkarni, Lee and Lefeber proved the fluid rule with slope `s`. Their preprint conjectured linear switching in the stochastic system. The published abstract describes a numerical approximation. The theorem here treats the stochastic model. The fluid slope is correct, the curve is displaced by the positive constant `K`, and a linear rule is exactly optimal at some loads and not at others. The source investigation read the journal abstract. The manuscript team also checked the accepted author copy separately. The published body was not read. The supplementary citation search for the journal article returned ten OpenAlex records and nine Semantic Scholar records, covering twelve distinct works after matching identifiers. Each record has a comparison in the paper’s prior-work/search.md. The survey distinguishes service disciplines, observations and controls and makes no priority claim.
 
 ## License
 

@@ -7,8 +7,8 @@ module
 
 public import Arxiv160803070AffinePollDeepen
 
-/-! The axioms of the compared theorems, then of every other public theorem
-and definition of the library, the tests in `Sanity.lean` included. -/
+/-! The 739 distinct axiom queries cover the four compared theorems and 735 other targets.
+Each report includes the axioms used by the named declaration and its dependencies. -/
 
 #print axioms Arxiv160803070AffinePollDeepen.customers_policy_independent
 #print axioms Arxiv160803070AffinePollDeepen.expectedCost_integrable

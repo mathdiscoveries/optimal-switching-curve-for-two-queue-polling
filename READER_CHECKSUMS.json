@@ -4,11 +4,28 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "ca29777c84f56cf9a39658052bb36ad6fa3dc18f9d8a07ed5357347143a2475d",
+      "source_sha256": "3dc267f6fc1cfb6b3df78df10a4c87a5a9a68fb584c0b2ac36e6011267487ab8",
       "source_lines": 88,
-      "reader_sha256": "3dc267f6fc1cfb6b3df78df10a4c87a5a9a68fb584c0b2ac36e6011267487ab8",
-      "reader_lines": 88,
-      "summary": "reader prose normalized"
+      "reader_sha256": "bc114057902571ceded9beaf6c7cf6db4f9b69412e95537b5394279f44246778",
+      "reader_lines": 93,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Arxiv160803070AffinePollDeepen/Verify.lean",
+      "source_sha256": "5c1b1504344cb70d34378e21aaf98b519dac7bbe1c744d11c970c2ffc1f86627",
+      "source_lines": 751,
+      "reader_sha256": "5c1b1504344cb70d34378e21aaf98b519dac7bbe1c744d11c970c2ffc1f86627",
+      "reader_lines": 751,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8ad4b5738b52e0b1ffadf2cc0db377c55bedbe41932d5954d8732ec0cfe17239",
+      "dossier_code_sha256": "3c2143f92df6a4035aa2259194b14536cc562d3c0eadaa051128e744cda7bb12",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "Arxiv160803070AffinePollDeepen/fidelity-packet-record.json",
@@ -22,16 +39,16 @@
       "path": "Arxiv160803070AffinePollDeepen/fidelity.json",
       "source_sha256": "3f9656f12fc4ad7d501b1a44de030f9daed7a63740004e259e5a1f28262438f8",
       "source_lines": 745,
-      "reader_sha256": "fe782f2f05b17aedb0959a437b939adebfc21457bf2d05da3ba8f8c8ffe291f3",
-      "reader_lines": 700,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "3914fe1066dea019df65b703a23c95009c4eb0b97edfc36f8cfcf9a2e12b0a3c",
+      "reader_lines": 701,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "Arxiv160803070AffinePollDeepen/receipt.json",
-      "source_sha256": "5366c83f4e4074d59a36dd0492455facdc259f778c4df658912f1a327d9356a0",
-      "source_lines": 5284,
-      "reader_sha256": "f28d5d99cfa2d21e23996b437e49e0cd20711473907bac71e0b16dec9ce5c778",
-      "reader_lines": 4878,
+      "source_sha256": "6309397e34ef2a4bc63d275d26904f2362650febba95b1b80165c664f7039af8",
+      "source_lines": 5297,
+      "reader_sha256": "c5ce26b5e85699466704ea69817e26aad75e33fb52c0216538a26f044466bd91",
+      "reader_lines": 4879,
       "summary": "standalone reader metadata export"
     },
     {
@@ -44,19 +61,19 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c2dca535c964f11b55fae05f3fdc25b7797c458f661aa76cad5c28e46edb786d",
+      "source_sha256": "14af180efc221f97be3405b9ef4a6189fb9f12c2eed4af1e8b3d499c7c471b09",
       "source_lines": 95,
-      "reader_sha256": "d43139e2e28147278d35f1968f79c0f9f6f2ba3fb2e22453b8d2294669340137",
+      "reader_sha256": "a74abb9bdd81f0f0c1e52c9bccad2ee07c638c2d3f0bb65510d7916103c9da41",
       "reader_lines": 97,
-      "summary": "reader prose normalized; reader checksum note added"
+      "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "43c2d12ef9f6028a40da1b3ec0f782d38998155714fe291df2864e5fc8fa45df",
+      "source_sha256": "49667ba595bf69fa7ef801463221585d735135e67b740d5fad333845efe01bea",
       "source_lines": 283,
-      "reader_sha256": "933d2b951d76e7a22d03881af4f36ca9ce34791ac5d78d88f4aebf92b02cde50",
+      "reader_sha256": "2e1d164e73c6d022faa8a2d1e79a0e2789f699019c5d151a1540b3db8a905f63",
       "reader_lines": 278,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "sources/litsearch.md",

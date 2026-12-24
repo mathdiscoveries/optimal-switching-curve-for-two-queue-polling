@@ -142,7 +142,7 @@ sources:
       - E. Altman
       - B. Gaujal
       - A. Hordijk
-    id: https://www.researchgate.net/publication/2457934_Balanced_Sequences_and_Optimal_Routing
+    id: https://doi.org/10.1145/347476.347482
     type: paper
     location: J. ACM 47 (2000)
     relationship: background
