@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "lower solution",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "upper solution",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "off line",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "margin": {
+      "auxiliary": false,
+      "key": "margin",
+      "note": "",
+      "ratio": null,
+      "raw": "1/1200",
+      "tex": "1/1200",
+      "word": null
+    }
+  }
+}
