@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "Arxiv160803070AffinePollDeepen",
+ "name": "OptimalSwitchingCurveForTwoQueuePolling",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

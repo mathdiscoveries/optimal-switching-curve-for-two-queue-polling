@@ -5,4 +5,4 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import Arxiv160803070AffinePollDeepen
+public import OptimalSwitchingCurveForTwoQueuePolling

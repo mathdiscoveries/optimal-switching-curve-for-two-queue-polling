@@ -32,7 +32,7 @@ is.
 
 @[expose] public section
 
-namespace Arxiv160803070AffinePollDeepen
+namespace OptimalSwitchingCurveForTwoQueuePolling
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -376,4 +376,4 @@ theorem polling_switching_curve (p c d : ℝ) (hp₀ : 0 < p) (hp₁ : p < 1 / 2
       ((∃ (A B : ℝ) (π : StationaryPolicy), IsAffineThreshold A B π ∧
           ∃ x₀, IsState x₀ ∧ MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)) := sorry
 
-end Arxiv160803070AffinePollDeepen
+end OptimalSwitchingCurveForTwoQueuePolling

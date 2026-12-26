@@ -1,6 +1,6 @@
-name = "Arxiv160803070AffinePollDeepen"
+name = "OptimalSwitchingCurveForTwoQueuePolling"
 version = "0.1.0"
-defaultTargets = ["Arxiv160803070AffinePollDeepen", "Challenge", "Solution"]
+defaultTargets = ["OptimalSwitchingCurveForTwoQueuePolling", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,7 +12,7 @@ scope = "leanprover-community"
 rev = "v4.35.0"
 
 [[lean_lib]]
-name = "Arxiv160803070AffinePollDeepen"
+name = "OptimalSwitchingCurveForTwoQueuePolling"
 
 [[lean_lib]]
 name = "Challenge"

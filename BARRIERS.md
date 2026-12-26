@@ -2,7 +2,7 @@
 
 External hypotheses: 0. Parts of the 4 compared theorems left unproved: 0.
 
-The 4 theorems listed in `comparator.json` are proved in `Arxiv160803070AffinePollDeepen/Main.lean` from Lean and Mathlib alone. No published result is assumed. In particular, the renewal limit behind the constant `K` is proved in `Arxiv160803070AffinePollDeepen/Limit.lean`, and the finite tables for the loads `10/29` and `270/829` are checked by the Lean kernel, without `native_decide`.
+The 4 theorems listed in `comparator.json` are proved in `OptimalSwitchingCurveForTwoQueuePolling/Main.lean` from Lean and Mathlib alone. No published result is assumed. In particular, the renewal limit behind the constant `K` is proved in `OptimalSwitchingCurveForTwoQueuePolling/Limit.lean`, and the finite tables for the loads `10/29` and `270/829` are checked by the Lean kernel, without `native_decide`.
 
 ## Conventions a reader should know
 

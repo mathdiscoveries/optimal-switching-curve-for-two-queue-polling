@@ -56,7 +56,7 @@ At `p = 10/29` and `p = 270/829` the written proof uses exact values and tail es
 
 ## 8. The lemmas and separate arguments of the written proof
 
-Each row names the Lean declarations that prove the statement on the left. All are in the namespace `Arxiv160803070AffinePollDeepen`. Where the last column says "another route", Lean proves the statement, or the conclusion that the argument serves, by the method of the section given.
+Each row names the Lean declarations that prove the statement on the left. All are in the namespace `OptimalSwitchingCurveForTwoQueuePolling`. Where the last column says "another route", Lean proves the statement, or the conclusion that the argument serves, by the method of the section given.
 
 | Written proof | Lean declarations | Remark |
 |---|---|---|

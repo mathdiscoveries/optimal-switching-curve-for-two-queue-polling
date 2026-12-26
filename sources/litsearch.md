@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit asymptote
-Pod: arxiv-1608-03070-affine-poll-deepen-e82e0231dff5; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -24,8 +24,8 @@ A. Scholar query `"polling" "switching curve" Markov decision optimal routing ex
 | 2026-12-23T13:10:12Z | hexagon |  |  | exhaustive polling switching curve | 0 | 0 | records/20261223T131012Z-hexagon-exhaustive-polling-switching-curve.json |
 | 2026-12-23T13:10:13Z | datacite |  |  | Adan AND (conjecture OR polling) | 16 | 10 | records/20261223T131013Z-datacite-adan-and-conjecture-or-polling.json |
 | 2026-12-23T13:10:18Z | oeis |  |  | Beatty sequence | 10+ | 10 | records/20261223T131018Z-oeis-beatty-sequence.json |
-| 2026-12-23T13:10:24Z | scholar | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T131024Z-scholar-polling-switching-curve-markov-decision.json |
-| 2026-12-23T13:10:27Z | core | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T131027Z-core-mechanical-words-rational-slope-periodic.json |
+| 2026-12-23T13:10:24Z | scholar |  | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T131024Z-scholar-polling-switching-curve-markov-decision.json |
+| 2026-12-23T13:10:27Z | core |  | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T131027Z-core-mechanical-words-rational-slope-periodic.json |
 | 2026-12-23T13:10:29Z | arxiv |  |  | all:"two-queue polling" AND all:"p = 2/5" | 0 | 0 | records/20261223T131029Z-arxiv-all-two-queue-polling-and-all-p-2-5.json |
 | 2026-12-23T13:10:31Z | arxiv |  |  | all:"two-queue polling" AND all:"p = 3/10" | 0 | 0 | records/20261223T131031Z-arxiv-all-two-queue-polling-and-all-p-3-10.json |
 | 2026-12-23T13:10:37Z | arxiv |  |  | all:"two-queue polling" AND all:"p = 10/29" | 0 | 0 | records/20261223T131037Z-arxiv-all-two-queue-polling-and-all-p-10-29.json |
@@ -36,14 +36,14 @@ A. Scholar query `"polling" "switching curve" Markov decision optimal routing ex
 | 2026-12-23T13:23:35Z | hexagon |  |  | two queue exhaustive polling optimal routing | 0 | 0 | records/20261223T132335Z-hexagon-two-queue-exhaustive-polling-optimal-rou.json |
 | 2026-12-23T13:23:37Z | datacite |  |  | Kulkarni AND (conjecture OR polling) | 88 | 10 | records/20261223T132337Z-datacite-kulkarni-and-conjecture-or-polling.json |
 | 2026-12-23T13:23:57Z | oeis |  |  | mechanical word | 10+ | 10 | records/20261223T132357Z-oeis-mechanical-word.json |
-| 2026-12-23T13:24:00Z | scholar | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T132359Z-scholar-polling-switching-curve-markov-decision.json |
-| 2026-12-23T13:24:02Z | core | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T132402Z-core-mechanical-words-rational-slope-periodic.json |
+| 2026-12-23T13:24:00Z | scholar |  | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T132359Z-scholar-polling-switching-curve-markov-decision.json |
+| 2026-12-23T13:24:02Z | core |  | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T132402Z-core-mechanical-words-rational-slope-periodic.json |
 | 2026-12-23T13:41:28Z | arxiv |  |  | all:"polling" AND all:"optimal routing" | 1 | 1 | records/20261223T134128Z-arxiv-all-polling-and-all-optimal-routing.json |
 | 2026-12-23T13:41:33Z | hexagon |  |  | exhaustive polling switching curve | 0 | 0 | records/20261223T134133Z-hexagon-exhaustive-polling-switching-curve.json |
 | 2026-12-23T13:41:37Z | datacite |  |  | Adan AND (conjecture OR polling) | 16 | 3 | records/20261223T134137Z-datacite-adan-and-conjecture-or-polling.json |
 | 2026-12-23T13:42:06Z | oeis |  |  | Beatty sequence | 10+ | 10 | records/20261223T134206Z-oeis-beatty-sequence.json |
-| 2026-12-23T13:42:11Z | scholar | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T134211Z-scholar-polling-switching-curve-markov-decision.json |
-| 2026-12-23T13:42:15Z | core | arxiv-1608-03070-affine-poll-deepen-e82e0231dff5 | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T134215Z-core-mechanical-words-rational-slope-periodic.json |
+| 2026-12-23T13:42:11Z | scholar |  | novelty | "polling" "switching curve" Markov decision optimal routing exhaustive |  | 10 | records/20261223T134211Z-scholar-polling-switching-curve-markov-decision.json |
+| 2026-12-23T13:42:15Z | core |  | novelty | abstract:(mechanical AND words) rational slope periodicity Beatty sequences | 0 | 0 | records/20261223T134215Z-core-mechanical-words-rational-slope-periodic.json |
 
 ## Candidates
 

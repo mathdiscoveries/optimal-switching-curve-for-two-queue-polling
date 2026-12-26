@@ -11,47 +11,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "Arxiv160803070AffinePollDeepen/Verify.lean",
-      "source_sha256": "5c1b1504344cb70d34378e21aaf98b519dac7bbe1c744d11c970c2ffc1f86627",
-      "source_lines": 751,
-      "reader_sha256": "5c1b1504344cb70d34378e21aaf98b519dac7bbe1c744d11c970c2ffc1f86627",
-      "reader_lines": 751,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "8ad4b5738b52e0b1ffadf2cc0db377c55bedbe41932d5954d8732ec0cfe17239",
-      "dossier_code_sha256": "3c2143f92df6a4035aa2259194b14536cc562d3c0eadaa051128e744cda7bb12",
-      "dossier_doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ]
-    },
-    {
-      "path": "Arxiv160803070AffinePollDeepen/fidelity-packet-record.json",
-      "source_sha256": "cef08735a342449723bc8a459b1a4066482bba52d7909529fb9fe0607fa641d4",
-      "source_lines": 135,
-      "reader_sha256": "78cef120db5785e7e89fd1b363c948df7a7956de73b316c5aeda9e3e76346657",
-      "reader_lines": 130,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "Arxiv160803070AffinePollDeepen/fidelity.json",
-      "source_sha256": "3f9656f12fc4ad7d501b1a44de030f9daed7a63740004e259e5a1f28262438f8",
-      "source_lines": 745,
-      "reader_sha256": "3914fe1066dea019df65b703a23c95009c4eb0b97edfc36f8cfcf9a2e12b0a3c",
-      "reader_lines": 701,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
-    },
-    {
-      "path": "Arxiv160803070AffinePollDeepen/receipt.json",
-      "source_sha256": "6309397e34ef2a4bc63d275d26904f2362650febba95b1b80165c664f7039af8",
-      "source_lines": 5297,
-      "reader_sha256": "c5ce26b5e85699466704ea69817e26aad75e33fb52c0216538a26f044466bd91",
-      "reader_lines": 4879,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "CITATION.cff",
       "source_sha256": "f2a3d07a7345cb07bede5d90182f7c2814561b81440e22899cca042ab2cd5e8a",
       "source_lines": 10,
@@ -60,18 +19,34 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "OptimalSwitchingCurveForTwoQueuePolling/fidelity.json",
+      "source_sha256": "220cbd125eef7518afe51fd09b1e221dc4bbabfa30a5d5a53b61397f4bc13cf6",
+      "source_lines": 755,
+      "reader_sha256": "20021e5edf543efa9c9e3a9753ef7e1293e8a709f2744afc760430e86990ec90",
+      "reader_lines": 700,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "OptimalSwitchingCurveForTwoQueuePolling/receipt.json",
+      "source_sha256": "7b54b076575c34e9bebf530aa5633bd3957f0af8d4220909f474506b64c98b81",
+      "source_lines": 5360,
+      "reader_sha256": "2fe50fcf73b75871e761421f6325cb4bd9d1e8bed56e99be7ef479e4f69818fb",
+      "reader_lines": 4879,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "README.md",
-      "source_sha256": "9b7ac9740e08e22ec102ec39d3d92cec376a4deced0c966e02e4f7613e843484",
+      "source_sha256": "c7262ac29a379b72e1c8d12fb07629ae9eb84eaaab8dd45a49f9c770fd5542c9",
       "source_lines": 111,
-      "reader_sha256": "de14516d558c32f64a4fa86265ecb38853b8b57e9b7ca51f58f9d68345a37239",
+      "reader_sha256": "792252206dbec7b383b840dc4a9548c91592e6a8213c6136ebbb77d853da8eeb",
       "reader_lines": 113,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "24cec13f2acf14d8d879419d842b7f80e48e85203882c732f7fc9d7d45a6745a",
+      "source_sha256": "049a38f19332bc87a2c4f9c119526f73d8db1e6076bedc108ba39db7cd7ec9de",
       "source_lines": 405,
-      "reader_sha256": "7cfb8bb8db07032c4e4b0bed8a032994149e07e7c775445315d9c101362ddc59",
+      "reader_sha256": "33f29c4427df7f52b5d61c5bd24daffce664d3fc51d08bc7b3120580058dfa21",
       "reader_lines": 398,
       "summary": "standalone reader metadata export"
     },
@@ -79,7 +54,7 @@
       "path": "sources/litsearch.md",
       "source_sha256": "897dda3a604246d0e530e2e646237d595bb50ffd685ed9163e1b04e3befc8473",
       "source_lines": 92,
-      "reader_sha256": "14e4069893a0737e3ee5b6e11e2df192ab205e65562bac015fd6eef6573c8515",
+      "reader_sha256": "b9fd35b7a73f4c496b3212ba6b4d9ffab2a85b78989f1c7d881ac4fad7c06b5d",
       "reader_lines": 94,
       "summary": "standalone reader metadata export"
     },

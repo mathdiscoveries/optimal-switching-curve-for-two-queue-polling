@@ -19,7 +19,7 @@ An affine threshold policy is a stationary policy with real numbers `A` and `B` 
 
 ## The compared theorems
 
-`Challenge.lean` states 4 theorems, and `comparator.json` lists them. The library proves all 4, with no external hypothesis. All names are in the namespace `Arxiv160803070AffinePollDeepen`.
+`Challenge.lean` states 4 theorems, and `comparator.json` lists them. The library proves all 4, with no external hypothesis. All names are in the namespace `OptimalSwitchingCurveForTwoQueuePolling`.
 
 1. `customers_policy_independent`. For all real `c`, `d`, any two policies, any initial pair, any sequence of events and any real time `u`, the number `i + j` of customers is the same under both policies. The two cost rates `c i + d j` differ by `c − d` times the difference of the busy queues.
 2. `expectedCost_integrable`. For real `p` with `0 ≤ p ≤ 1`, all real `c`, `d`, every policy, every initial pair and every `T ≥ 0`, the cost rate is almost surely integrable on `[0, T]`, and its integral over `[0, T]` has a finite expectation.
@@ -44,7 +44,7 @@ The model has equal service rates, no switching times and exhaustive service. Ot
 
 ## Files
 
-`Challenge.lean` contains the definitions and the 4 statements, with placeholders for the proofs. `Solution.lean` imports the library, which proves them. The library is in `Arxiv160803070AffinePollDeepen/`:
+`Challenge.lean` contains the definitions and the 4 statements, with placeholders for the proofs. `Solution.lean` imports the library, which proves them. The library is in `OptimalSwitchingCurveForTwoQueuePolling/`:
 
 - `Defs.lean`: the definitions of `Challenge.lean`.
 - `Gain.lean`, `Kernel.lean`, `Curve.lean`: the function `H`, the function built from a curve, and the equation of the switching curve.
@@ -66,7 +66,7 @@ The package uses Lean `v4.35.0` and Mathlib `v4.35.0`.
 ```sh
 lake exe cache get
 lake build
-lake env lean Arxiv160803070AffinePollDeepen/Verify.lean
+lake env lean OptimalSwitchingCurveForTwoQueuePolling/Verify.lean
 ```
 
 The library and `Solution.lean` contain no `sorry` and no `native_decide`. The reports for the queried declarations of the proved library list only `propext`, `Classical.choice` and `Quot.sound`.
@@ -74,7 +74,7 @@ The library and `Solution.lean` contain no `sorry` and no `native_decide`. The r
 ## Prior Work and Antecedents
 
 - I. J. B. F. Adan, V. G. Kulkarni, N. Lee, A. A. J. Lefeber, *[Optimal routing in two-queue polling systems](https://arxiv.org/abs/1608.03070)*, arXiv:1608.03070, Section 5, Theorem 6.4, Figure 2. Studies this exhaustive two-queue system. Theorem 6.4 proves that in a deterministic fluid version it is optimal to switch on a line through the origin, which is i = s j in the notation here. For the stochastic model the abstract conjectures that a linear switching curve is socially optimal, Section 5 gives numerical support, and the paper states that no structural result for the socially optimal policy could be derived. Preprint read.
-- I. J. B. F. Adan, V. G. Kulkarni, N. Lee, E. Lefeber, *[Optimal routeing in two-queue polling systems](https://doi.org/10.1017/jpr.2018.59)*, J. Appl. Probab. 55(3) (2018), 944-967. Journal version of the previous entry. Its abstract reports that the socially optimal policy is numerically well approximated by a linear switching curve. Only the abstract was read.
+- I. J. B. F. Adan, V. G. Kulkarni, N. Lee, E. Lefeber, *[Optimal routeing in two-queue polling systems](https://doi.org/10.1017/jpr.2018.59)*, J. Appl. Probab. 55(3) (2018), 944-967. Journal version of the previous entry. Its abstract reports that the socially optimal policy is numerically well approximated by a linear switching curve. Of the published version only the abstract was read. Parts of an accepted author manuscript, https://pure.tue.nl/ws/portalfiles/portal/116296297/smart_v5.pdf , were also read (the abstract, Section 5.3, equations (14)-(15), Theorem 6.5 and the conclusion). Its numbering is not attributed to the published version.
 - Mike Chen, Charuhas Pandit, Sean Meyn, *[In Search of Sensitivity in Network Optimization](https://doi.org/10.1023/A:1025130105303)*, Queueing Systems 44(4) (2003), 313-363. Its abstract describes stochastic optimal policies that are closely approximated by an affine shift of the fluid solution. Only the abstract was read.
 - S. H. Xu, H. Chen, *[On the asymptote of the optimal routing policy for two service stations](https://doi.org/10.1109/9.186338)*, IEEE Trans. Automat. Control 38(1) (1993), 187-189. Its abstract says when the switching curve of a two-station routing problem has a finite asymptote. Only the abstract was read, at https://api.openaire.eu/search/publications?doi=10.1109/9.186338&format=json .
 - Susan H. Xu, Rhonda Righter, J. George Shanthikumar, *[Optimal Dynamic Assignment of Customers to Heterogeneous Servers in Parallel](https://doi.org/10.1287/opre.40.6.1126)*, Oper. Res. 40(6) (1992), 1126-1138. Two parallel stations and two customer classes with different eligibility. Only the abstract was read.
@@ -100,11 +100,11 @@ These comparisons concern the models and controls. None supplies a premise of th
 - Yuanyuan Liu, Zhaozeng Yan, *[Strategic behavior in a time-limited Markovian polling queue with service rate regeneration](https://doi.org/10.1016/j.orl.2024.107236)*, Operations Research Letters 60 (2025) 107236. Title and indexed references only. The title specifies time-limited service with rate regeneration.
 - Wei Liu, V. G. Kulkarni, *[Joint Admission and Aggregate Service Rate Control of an Unobservable Queue](https://doi.org/10.1177/10591478261471260)*, Production and Operations Management (2026) 10591478261471260. Abstract. The controls include admission and staffing.
 - Zaiming Liu, Yuejiao Wang, *[Equilibrium Strategies of a Polling Network with Non-zero Switch-over Times](https://doi.org/10.1088/1742-6596/1168/6/062007)*, Journal of Physics: Conference Series 1168 (2019) 062007. Abstract. The model allows positive switchover times.
-- Chunhui Liu, Whenhui Zhou, Yulin Zhou, *[Pricing strategies of differentiated services in a single server system](https://doi.org/10.1109/ICSSSM.2017.7996133)*, 2017 International Conference on Service Systems and Service Management (2017) 1-5. OpenAIRE summary. The objective concerns pricing under randomized service scheduling.
+- Chunhui Liu, Wenhui Zhou, Yulin Zhou, *[Pricing strategies of differentiated services in a single server system](https://doi.org/10.1109/ICSSSM.2017.7996133)*, 2017 International Conference on Service Systems and Service Management (2017) 1-5. OpenAIRE summary. The objective concerns pricing under randomized service scheduling.
 
 ## Relation to the earlier work
 
-Adan, Kulkarni, Lee and Lefeber proved the fluid rule with slope `s`. Their preprint conjectured linear switching in the stochastic system. The published abstract describes a numerical approximation. The theorem here treats the stochastic model. The fluid slope is correct, the curve is displaced by the positive constant `K`, and a linear rule is exactly optimal at some loads and not at others. The source investigation read the journal abstract. The manuscript team also checked the accepted author copy separately. The published body was not read. The supplementary citation search for the journal article returned ten OpenAlex records and nine Semantic Scholar records, covering twelve distinct works after matching identifiers. Each record has a comparison in the paper’s prior-work/search.md. The survey distinguishes service disciplines, observations and controls and makes no priority claim.
+Adan, Kulkarni, Lee and Lefeber proved the fluid rule with slope `s`. Their preprint conjectured linear switching in the stochastic system. The published abstract describes a numerical approximation. The theorem here treats the stochastic model. The fluid slope is correct, the curve is displaced by the positive constant `K`, and a linear rule is exactly optimal at some loads and not at others. AI systems did the reading and the searches behind this section; the human author chose the scope and operated them. Of the journal article they read only the published abstract, and separately parts of an accepted author manuscript, as its entry above states. The published body was not read. The searches logged in `sources/litsearch.md` ran on 2026-12-23 between 13:10 and 13:42 UTC and left out OpenAlex, which was in a cooldown until 19:53 UTC. A later citation search for the journal article ran the same day at 20:13 UTC, after the cooldown, and queried OpenAlex and Semantic Scholar. OpenAlex returned ten citing records and Semantic Scholar nine. Seven works appear in both, so the two searches found twelve distinct works. Eleven are listed above, each with its comparison. The twelfth is a 2020 TU/e thesis by Mayank Saxena, *Two-dimensional queueing models: exact and asymptotic methods* (OpenAlex W2990176722). It cites the article in Chapter 4, which treats a random time-limited Markov-modulated fluid queue, as does the Kapodistria, Saxena, Boxma and Kella entry above. This survey distinguishes service disciplines, observations and controls and makes no priority claim.
 
 ## License
 

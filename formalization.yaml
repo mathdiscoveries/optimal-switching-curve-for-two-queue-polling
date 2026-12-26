@@ -65,8 +65,8 @@ sources:
     location: J. Appl. Probab. 55(3) (2018), 944-967
     relationship: background
     author_endorsement: not-contacted
-    note: Journal version of the previous entry. Its abstract reports that the socially optimal policy
-      is numerically well approximated by a linear switching curve. Only the abstract was read.
+    note: 'Journal version of the previous entry. Its abstract reports that the socially optimal
+      policy is numerically well approximated by a linear switching curve. Of the published version only the abstract was read. Parts of an accepted author manuscript, https://pure.tue.nl/ws/portalfiles/portal/116296297/smart_v5.pdf , were also read (the abstract, Section 5.3, equations (14)-(15), Theorem 6.5 and the conclusion). Its numbering is not attributed to the published version.'
   - title: In Search of Sensitivity in Network Optimization
     authors:
       - Mike Chen
@@ -296,7 +296,7 @@ sources:
   - title: Pricing strategies of differentiated services in a single server system
     authors:
     - Chunhui Liu
-    - Whenhui Zhou
+    - Wenhui Zhou
     - Yulin Zhou
     id: https://doi.org/10.1109/ICSSSM.2017.7996133
     type: paper
@@ -344,7 +344,7 @@ review:
   reviewers: []
   notes: No human mathematician has yet refereed the proof.
 alignment:
-  namespace: Arxiv160803070AffinePollDeepen
+  namespace: OptimalSwitchingCurveForTwoQueuePolling
   theorems:
     - name: customers_policy_independent
       informal: For all real c and d, any two policies, any initial pair, any sequence of events and any
