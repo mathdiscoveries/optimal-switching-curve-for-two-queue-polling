@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -36,17 +36,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c7262ac29a379b72e1c8d12fb07629ae9eb84eaaab8dd45a49f9c770fd5542c9",
+      "source_sha256": "78e3cedb2606c81563e8b6965118d15feef9d346fc3a53a984aec8e4c6208e60",
       "source_lines": 111,
-      "reader_sha256": "792252206dbec7b383b840dc4a9548c91592e6a8213c6136ebbb77d853da8eeb",
+      "reader_sha256": "e3f89e31b0eaf3f842fb473adc1c7820bfc0722da7c9313440189a2edc1c2ed6",
       "reader_lines": 113,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "049a38f19332bc87a2c4f9c119526f73d8db1e6076bedc108ba39db7cd7ec9de",
+      "source_sha256": "5246be6027a9ac77f2f42792a633ea422c40acad2255660b1c66afd39ecea89c",
       "source_lines": 405,
-      "reader_sha256": "33f29c4427df7f52b5d61c5bd24daffce664d3fc51d08bc7b3120580058dfa21",
+      "reader_sha256": "3c60f343d2152111a7e414c3de378658e046f03ee5bc24e12bfee561ae945d13",
       "reader_lines": 398,
       "summary": "standalone reader metadata export"
     },
