@@ -5,9 +5,11 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import OptimalSwitchingCurveForTwoQueuePolling.Enclosures
 public import OptimalSwitchingCurveForTwoQueuePolling.Iterate
 public import OptimalSwitchingCurveForTwoQueuePolling.Main
 public import OptimalSwitchingCurveForTwoQueuePolling.Moments
+public import OptimalSwitchingCurveForTwoQueuePolling.Queries
 public import OptimalSwitchingCurveForTwoQueuePolling.Sanity
 public import OptimalSwitchingCurveForTwoQueuePolling.Trials
 public import OptimalSwitchingCurveForTwoQueuePolling.Values

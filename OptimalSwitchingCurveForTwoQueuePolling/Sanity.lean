@@ -160,7 +160,7 @@ theorem stationaryPolicy_fails : ¬ ∃ π : StationaryPolicy, π.busyProb (1, 0
   have := π.le_one (1, 0)
   linarith
 
-/-- At every event a stationary policy chooses busy in state `x` with probability `busyProb x`. -/
+/-- Test `prob_toPolicy_busy` at load `1/4` with `x` as the fixed state input. -/
 theorem toPolicy_holds (π : StationaryPolicy) (n : ℕ) (x₀ x : ℕ × ℕ) :
     pathLaw (1 / 4) {ω | π.toPolicy.act n x₀ x (fun k => ω k) = true} =
       ENNReal.ofReal (π.busyProb x) :=
@@ -424,5 +424,55 @@ theorem minimizesFrom_holds (π : Policy) (x₀ : ℕ × ℕ) : MinimizesFrom 0 
   minimizesFrom_zero 1 0 π x₀
 
 theorem minimizesFrom_fails : ¬ MinimizesFrom 1 1 0 onceBusy (1, 0) := not_minimizesFrom_onceBusy
+
+/-! ### The numerical comparison -/
+
+theorem averageCost_definition_witness :
+    ∃ (_ _ _ : ℝ) (_ : Policy) (_ : ℕ × ℕ), True :=
+  ⟨1/4, 1, 0, constPolicy true, (1,0), trivial⟩
+
+theorem polling_approximation_witness :
+    ∃ (p : ℝ) (_ : 0 < p) (_ : p < 1/2) (i _ : ℕ) (_ : 1 ≤ i) (oracle : ℚ → ℚ)
+      (_ : ∀ ε : ℚ, 0 < ε → |p - (oracle ε : ℝ)| < (ε : ℝ)) (δ : ℚ) (_ : 0 < δ), True :=
+  ⟨1/4, by norm_num, by norm_num, 1, 0, le_rfl, fun _ => 1/4,
+    by intro ε h; norm_num; exact_mod_cast h, 1, one_pos, trivial⟩
+
+theorem tick_holds : Approx.tick 1 = 1/2 := by decide +kernel
+theorem tick_fails : Approx.tick 2 ≠ 1/2 := by decide +kernel
+
+theorem tailQ_holds : Approx.tailQ 2 (1/2) 1 0 = 8 := by decide +kernel
+theorem tailQ_fails : Approx.tailQ 2 (1/2) 1 0 ≠ 0 := by decide +kernel
+
+theorem treeQ_holds : treeQ (1/4) (3/4) 1 (2,1) = 2 := by decide +kernel
+theorem treeQ_fails : treeQ (1/4) (3/4) 1 (2,1) ≠ 3 := by decide +kernel
+
+theorem gridQ_holds : gridQ (1/4) 1 = 4/3 := by decide +kernel
+theorem gridQ_fails : gridQ (1/4) 1 ≠ 1 := by decide +kernel
+
+theorem gainQ_holds : gainQ (1/4) (1/2) = 2/3 := by decide +kernel
+theorem gainQ_fails : gainQ (1/4) (1/2) ≠ 1/2 := by decide +kernel
+
+theorem offsetQ_holds : offsetQ (1/2) = 17/16 := by decide +kernel
+theorem offsetQ_fails : offsetQ (1/2) ≠ 1 := by decide +kernel
+
+theorem certified_holds : Certified 0 0 1 := Bounds.certified (by norm_num) (by norm_num)
+theorem certified_fails : ¬ Certified 0 1 1 := fun h => absurd h.1 (by norm_num)
+
+theorem pollingTest_holds :
+    ∃ (L U a θ : ℚ) (n : ℕ) (l u v w d y z : ℚ),
+      pollingTest 1 0 1 L U a θ n l u v w d y z = true := by
+  obtain ⟨m, a, θ, n, l, u, v, w, d, y, z, ht⟩ :=
+    Bounds.complete (i := 1) (j := 0) (by norm_num) (by norm_num) (Approx.rat (1/4)) le_rfl one_pos
+  exact ⟨_, _, a, θ, n, l, u, v, w, d, y, z, ht⟩
+
+theorem pollingTest_fails : pollingTest 1 0 1 0 1 2 1 0 0 1 0 1 0 0 0 ≠ true := by decide +kernel
+
+theorem pollingTrial_holds :
+    ∃ (k : ℕ) (d y z : ℚ), pollingTrial (fun _ => 1/4) 1 0 1 k = some (d,y,z) :=
+  (polling_approximation (1/4) (by norm_num) (by norm_num) 1 0 le_rfl _
+    (by intro ε h; norm_num; exact_mod_cast h) 1 one_pos).1
+
+theorem pollingTrial_fails :
+    pollingTrial (fun _ => 1/4) 1 0 1 0 ≠ some (0,0,0) := by decide +kernel
 
 end OptimalSwitchingCurveForTwoQueuePolling.Sanity

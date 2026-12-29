@@ -5,7 +5,9 @@
     "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent",
     "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable",
     "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison",
-    "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve"
+    "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve",
+    "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition",
+    "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation"
   ],
   "permitted_axioms": [
     "propext",

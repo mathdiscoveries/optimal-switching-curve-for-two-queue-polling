@@ -135,8 +135,8 @@ noncomputable def emptyCost (p : ℝ) (π : Policy) (x₀ : ℕ × ℕ) : ℝ≥
 /-- The infimum of `emptyCost` over all policies, as an element of `[0, ∞]`. -/
 noncomputable def optCost (p : ℝ) (x : ℕ × ℕ) : ℝ≥0∞ := ⨅ π : Policy, emptyCost p π x
 
-/-- The number `v(i, j)`. The main theorem states that `optCost` is finite at every state, so no
-information is lost. -/
+/-- The number `v(i, j)`. For `0 < p < 1/2` and `IsState x`, the main theorem gives finiteness
+of `optCost p x`, so conversion to `ℝ` preserves its value. -/
 noncomputable def value (p : ℝ) (x : ℕ × ℕ) : ℝ := (optCost p x).toReal
 
 /-- The difference `D(i, j) = v(i + 1, j) - v(i, j + 1)`. -/

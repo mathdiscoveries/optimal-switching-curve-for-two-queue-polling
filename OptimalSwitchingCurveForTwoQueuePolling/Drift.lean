@@ -199,7 +199,8 @@ lemma mark_mean (h0 : 0 ≤ p) (h1 : p ≤ 1) {f : Bool × ℝ → ℝ} (hf : In
     integral_dirac, ENNReal.toReal_ofReal h0, ENNReal.toReal_ofReal (by linarith)]
   rfl
 
-/-- The drift inequality, for a choice rule `b` that is no larger than the policy. -/
+/-- For the drift inequality, compare `b` with the policy by evaluating `F` at their respective
+successor states after an arrival. -/
 lemma drift_le (h0 : 0 ≤ p) (h1 : p ≤ 1) (ha : 1 ≤ a) (ha2 : a < 2) (hF : Grows a F) (π : Policy)
     {x₀ : ℕ × ℕ} (hx : IsState x₀) {T : ℝ} (hT : 0 ≤ T) {b : ℕ × ℕ → ℝ → Bool}
     (hb : ∀ x, Measurable (b x)) {θ : ℕ × ℕ → ℝ} (hθ : ∀ x, 0 ≤ θ x ∧ θ x ≤ 1)

@@ -19,7 +19,7 @@ An affine threshold policy is a stationary policy with real numbers `A` and `B` 
 
 ## The compared theorems
 
-`Challenge.lean` states 4 theorems, and `comparator.json` lists them. The library proves all 4, with no external hypothesis. All names are in the namespace `OptimalSwitchingCurveForTwoQueuePolling`.
+`Challenge.lean` states 6 theorems, and `comparator.json` lists them. The library proves all 6, with no external hypothesis. All names are in the namespace `OptimalSwitchingCurveForTwoQueuePolling`.
 
 1. `customers_policy_independent`. For all real `c`, `d`, any two policies, any initial pair, any sequence of events and any real time `u`, the number `i + j` of customers is the same under both policies. The two cost rates `c i + d j` differ by `c − d` times the difference of the busy queues.
 2. `expectedCost_integrable`. For real `p` with `0 ≤ p ≤ 1`, all real `c`, `d`, every policy, every initial pair and every `T ≥ 0`, the cost rate is almost surely integrable on `[0, T]`, and its integral over `[0, T]` has a finite expectation.
@@ -38,15 +38,19 @@ An affine threshold policy is a stationary policy with real numbers `A` and `B` 
    - **(d)** If `s = 1 − k / b` for positive integers `k`, `b` with `b ≥ 3 k²`, then the fluid rule with busy at every state of the line `i = s j` takes an optimal action at every possible state and minimizes long-run average cost from every possible initial state.
    - **(d), `p = m / (m² + 1)`** with an integer `m ≥ 2`. Some affine threshold policy minimizes long-run average cost from every possible initial state if and only if `m ≥ 3`. The same holds with "from at least one possible initial state".
 
+5. `averageCost_definition`. For all real `p, c, d`, every policy and every initial pair, the long-run average cost is the limit superior of the expected cost up to time `T` divided by `T` as `T → ∞`. A policy minimizes it exactly when no policy has a smaller average cost from that pair.
+6. `polling_approximation`. Let `0 < p < 1/2`, `i ≥ 1` and `j ≥ 0`. Suppose a procedure returns a rational within each requested positive rational distance of `p`. For any positive rational width, searching successive indices in `pollingTrial` terminates. Every success gives rational lower bounds for `D(i,j)`, `W(j) − s j` and `W(j) − s j − K` with errors strictly below that width. Each interval certifies a strict sign when it excludes zero. This occurs whenever the width is less than the absolute value of the quantity. At equality the interval contains zero.
+
 ## Scope
 
 The model has equal service rates, no switching times and exhaustive service. Other service disciplines are not covered. The expansion of `W` is for fixed `p`, and no rate is stated for the `o(1)` term. [BARRIERS.md](BARRIERS.md) says what is assumed (nothing beyond Lean and Mathlib) and which conventions the statements use.
 
 ## Files
 
-`Challenge.lean` contains the definitions and the 4 statements, with placeholders for the proofs. `Solution.lean` imports the library, which proves them. The library is in `OptimalSwitchingCurveForTwoQueuePolling/`:
+`Challenge.lean` contains the definitions and the 6 statements, with placeholders for the proofs. `Solution.lean` imports the library, which proves them. The library is in `OptimalSwitchingCurveForTwoQueuePolling/`:
 
-- `Defs.lean`: the definitions of `Challenge.lean`.
+- `Defs.lean` contains the model definitions of `Challenge.lean`.
+- `Approximation.lean`, `Horizon.lean` and `Enclosures.lean` give rational approximations and the truncation bound. `Bounds.lean` and `Certificates.lean` implement and justify the finite search using the rational interpolation from `Table.lean`.
 - `Gain.lean`, `Kernel.lean`, `Curve.lean`: the function `H`, the function built from a curve, and the equation of the switching curve.
 - `Potential.lean`, `Value.lean`, `Switch.lean`: from a solution of that equation to the least expected cost `v` and to the optimal actions.
 - `Renewal.lean`, `Limit.lean`, `Asymptote.lean`: the renewal function, its limit, and `W(j) − s j → K`.
@@ -55,9 +59,9 @@ The model has equal service rates, no switching times and exhaustive service. Ot
 - `Table.lean`, `LoadA.lean`, `LoadB.lean`, `Loads.lean`: the loads `10/29`, `270/829` and `m / (m² + 1)`. The finite tables are rational and are checked by the kernel.
 - `Degenerate.lean`, `Policies.lean`: example policies and the loads 0 and 1, used in the tests.
 - `Shape.lean`, `Values.lean`, `Iterate.lean`, `Trials.lean`, `Moments.lean`: supporting facts of the written proof that the main line does not use: convexity of `H`, exact first values of `W`, the iteration of the curve equation, means over trials, and the number of customers in time.
-- `Main.lean`: the four compared theorems.
+- `Main.lean`: the six compared theorems.
 - `Sanity.lean`: a witness for the hypotheses of each compared theorem, and one holding and one failing test for each definition of `Challenge.lean`.
-- `Verify.lean` runs `#print axioms` on 739 distinct targets, the four compared theorems and 735 other declarations. Each report includes the axioms used by the named declaration and its dependencies. For example, the projections `Policy.act` and `StationaryPolicy.busyProb` have no individual reports.
+- `Verify.lean` runs `#print axioms` on 804 distinct declarations. These include the six compared theorems and 798 other declarations. Each report includes the axioms used by the named declaration and its dependencies. For example, the projections `Policy.act` and `StationaryPolicy.busyProb` have no individual reports.
 
 ## Checking
 
@@ -110,4 +114,4 @@ Adan, Kulkarni, Lee and Lefeber proved the fluid rule with slope `s`. Their prep
 
 Apache 2.0, see [LICENSE](LICENSE).
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

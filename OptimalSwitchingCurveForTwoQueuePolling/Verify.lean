@@ -7,7 +7,8 @@ module
 
 public import OptimalSwitchingCurveForTwoQueuePolling
 
-/-! The 739 distinct axiom queries cover the four compared theorems and 735 other targets.
+/-! This file runs `#print axioms` for each declaration explicitly listed below.
+The 804 distinct queries cover the six compared theorems and 798 other declarations.
 Each report includes the axioms used by the named declaration and its dependencies. -/
 
 #print axioms OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent
@@ -749,3 +750,69 @@ Each report includes the axioms used by the named declaration and its dependenci
 #print axioms OptimalSwitchingCurveForTwoQueuePolling.threshold_sharp
 #print axioms OptimalSwitchingCurveForTwoQueuePolling.expectedCost_equal
 #print axioms OptimalSwitchingCurveForTwoQueuePolling.minimizesFrom_equal
+
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Admissible.nearby
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.cast_tailQ
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_neg
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_pos
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.effective_enclosures
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.equality
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.interval_sign
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.negative
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.positive
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_lim
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_spec
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_lim
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_pos
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.busy_bound
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.continuous_horizon
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.continuous_value
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.first_tie
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_attain
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_empty
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_eq_enn
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_error
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_lower
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_nonneg
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.horizon_step
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.no_finite_sign_test
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.remainder_sum
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.remainder_zero
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.tie_left
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.tie_right
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.uniform_factor
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.uniform_horizon_error
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.polling_approximation
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.certified
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.cast_gain
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_mono
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_mono
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.trees
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.tree_limit
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.sound
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_limit
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.brackets
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.iterated
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_limit
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Bounds.complete
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds
+#print axioms OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails

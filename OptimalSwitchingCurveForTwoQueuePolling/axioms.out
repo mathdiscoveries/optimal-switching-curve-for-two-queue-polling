@@ -901,3 +901,102 @@
 'OptimalSwitchingCurveForTwoQueuePolling.threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalSwitchingCurveForTwoQueuePolling.expectedCost_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalSwitchingCurveForTwoQueuePolling.minimizesFrom_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Admissible.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.cast_tailQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.effective_enclosures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.interval_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.busy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.continuous_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.continuous_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.first_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_eq_enn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.horizon_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.no_finite_sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.remainder_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.remainder_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.tie_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.tie_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.uniform_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.uniform_horizon_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.polling_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.cast_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.tree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Bounds.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

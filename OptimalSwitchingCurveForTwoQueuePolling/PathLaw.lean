@@ -15,9 +15,9 @@ public import Mathlib.Probability.Independence.Integration
 /-!
 # The law of the events and the time integral of the cost
 
-Basic facts about `eventLaw` and `pathLaw`: they are probability measures, a gap has mean one, the
-event epochs increase to infinity almost surely, and the cost until the system empties is a sum
-over the events.
+For `0 ≤ p ≤ 1`, `eventLaw p` and `pathLaw p` are probability measures. A gap has mean one.
+Almost surely the event epochs increase to infinity and the cost until the system empties is
+a sum over the intervals between events.
 -/
 
 public section

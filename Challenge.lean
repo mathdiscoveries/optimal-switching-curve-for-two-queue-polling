@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.Rat.Encodable
 public import Mathlib.Data.Set.Card
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.NumberTheory.Real.Irrational
@@ -145,8 +146,8 @@ noncomputable def emptyCost (p : ℝ) (π : Policy) (x₀ : ℕ × ℕ) : ℝ≥
 /-- The infimum of `emptyCost` over all policies, as an element of `[0, ∞]`. -/
 noncomputable def optCost (p : ℝ) (x : ℕ × ℕ) : ℝ≥0∞ := ⨅ π : Policy, emptyCost p π x
 
-/-- The number `v(i, j)`. The main theorem states that `optCost` is finite at every state, so no
-information is lost. -/
+/-- The number `v(i, j)`. For `0 < p < 1/2` and `IsState x`, the main theorem gives finiteness
+of `optCost p x`, so conversion to `ℝ` preserves its value. -/
 noncomputable def value (p : ℝ) (x : ℕ × ℕ) : ℝ := (optCost p x).toReal
 
 /-- The difference `D(i, j) = v(i + 1, j) - v(i, j + 1)`. -/
@@ -237,6 +238,67 @@ has a smaller long-run average cost from `x₀`. -/
 def MinimizesFrom (p c d : ℝ) (π : Policy) (x₀ : ℕ × ℕ) : Prop :=
   ∀ π' : Policy, averageCost p c d π x₀ ≤ averageCost p c d π' x₀
 
+
+/-! ### Rational certificate search -/
+
+namespace Approx
+
+/-- Precision used in unbounded searches. -/
+def tick (n : ℕ) : ℚ := 1 / ((n : ℚ) + 1)
+
+/-- Evaluate the closed tail bound in rational arithmetic. -/
+def tailQ (a t : ℚ) (N n : ℕ) : ℚ :=
+  a^N * t^n * (((N : ℚ)+n)/(1-t) + t/(1-t)^2)
+
+end Approx
+
+/-- Bellman recursion with rational arrival and service weights and zero terminal cost. -/
+def treeQ (a b : ℚ) : ℕ → ℕ × ℕ → ℚ
+  | 0, _ => 0
+  | n + 1, x => if x.1 = 0 then 0 else
+      x.1 + (a * min (treeQ a b n (arrive x true)) (treeQ a b n (arrive x false)) +
+        b * treeQ a b n (serve x))
+
+/-- `gridH` at a rational load. -/
+def gridQ (P : ℚ) (k : ℕ) : ℚ := (k - P / (1 - 2 * P) * (1 - (P / (1 - P)) ^ k)) / (1 - 2 * P)
+
+/-- Rational interpolation for positive arguments, extended by zero on the left. -/
+def gainQ (P x : ℚ) : ℚ :=
+  if x ≤ 0 then 0 else (1 - (x - ⌊x⌋₊)) * gridQ P ⌊x⌋₊ + (x - ⌊x⌋₊) * gridQ P (⌊x⌋₊ + 1)
+
+/-- The formula for K evaluated at a rational candidate for t. -/
+def offsetQ (t : ℚ) : ℚ := t^2/(1-t)^2 + t^3/2
+
+/-- A finite test with load bounds L and U, tail parameters a and θ, horizon n,
+brackets [l,u] for t and [v,w] for W(j), and proposed lower endpoints d, y, z
+for D, the displacement and the displacement minus K. Each output interval has width δ. -/
+def pollingTest (i j : ℕ) (δ L U a θ : ℚ) (n : ℕ) (l u v w d y z : ℚ) : Bool :=
+  let lo := treeQ L (1-U) n
+  let hi := fun x : ℕ × ℕ => treeQ U (1-L) n x + Approx.tailQ a θ (x.1+x.2) n
+  decide (0 < L ∧ U < 1/2 ∧ 1 < a ∧ 0 ≤ θ ∧ θ < 1 ∧ ((1-U)+U*a^2)/a ≤ θ ∧
+    0 < l ∧ l < u ∧ u < 1 ∧ l/(1+l^2) < L ∧ U < u/(1+u^2) ∧ 0 ≤ v ∧ 0 ≤ w ∧
+    (v = 0 ∨ gainQ U v < lo (j+1,0) - hi (1,j)) ∧ hi (j+1,0) - lo (1,j) < gainQ L w ∧
+    d = lo (i+1,j) - hi (i,j+1) ∧ hi (i+1,j) - lo (i,j+1) < d + δ ∧
+    y = v - (1-l)*j ∧ w - (1-u)*j < y + δ ∧
+    z = y - offsetQ u ∧ w - (1-u)*j - offsetQ l < z + δ)
+
+/-- A rational approximation from below, including strict sign certificates,
+separation for sufficiently small width and nonseparation at equality. -/
+def Certified (x : ℝ) (d δ : ℚ) : Prop :=
+  (d : ℝ) ≤ x ∧ x < ↑(d+δ) ∧ |x - d| < δ ∧
+    (d+δ < 0 → x < 0) ∧ (0 < d → 0 < x) ∧
+    ((δ : ℝ) < |x| → d+δ < 0 ∨ 0 < d) ∧ (x = 0 → d ≤ 0 ∧ 0 ≤ d+δ)
+
+/-- Search step k. Decode a precision index, tail parameters, horizon, two brackets and
+three outputs. Only a successful rational test returns the three lower endpoints. -/
+def pollingTrial (oracle : ℚ → ℚ) (i j : ℕ) (δ : ℚ) (k : ℕ) : Option (ℚ × ℚ × ℚ) :=
+  (@Encodable.decode ((ℕ × ℚ × ℚ × ℕ) × (ℚ × ℚ × ℚ × ℚ) × (ℚ × ℚ × ℚ)) _ k).bind fun c =>
+    let e := Approx.tick c.1.1
+    let r := oracle e
+    let b := c.2.1
+    let o := c.2.2
+    if pollingTest i j δ (r-e) (r+e) c.1.2.1 c.1.2.2.1 c.1.2.2.2
+      b.1 b.2.1 b.2.2.1 b.2.2.2 o.1 o.2.1 o.2.2 then some o else none
 
 /-! ### The results -/
 
@@ -375,5 +437,24 @@ theorem polling_switching_curve (p c d : ℝ) (hp₀ : 0 < p) (hp₁ : p < 1 / 2
           ∀ x₀, IsState x₀ → MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m) ∧
       ((∃ (A B : ℝ) (π : StationaryPolicy), IsAffineThreshold A B π ∧
           ∃ x₀, IsState x₀ ∧ MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)) := sorry
+
+/-- The average is the limit superior of the expected cost per unit time.
+Minimization from a given initial pair means that no policy has smaller average cost there. -/
+theorem averageCost_definition (p c d : ℝ) (π : Policy) (x₀ : ℕ × ℕ) :
+    averageCost p c d π x₀ =
+      limsup (fun T : ℝ => ((expectedCost p c d π x₀ T / T : ℝ) : EReal)) atTop ∧
+    (MinimizesFrom p c d π x₀ ↔
+      ¬ ∃ π' : Policy, averageCost p c d π' x₀ < averageCost p c d π x₀) := sorry
+
+/-- For any load oracle answering positive rational tolerances, searching successive
+indices terminates at every positive rational accuracy. Every successful trial certifies
+D, W(j) − s j and W(j) − s j − K, including sign separation and the equality case. -/
+theorem polling_approximation (p : ℝ) (h0 : 0 < p) (h1 : p < 1/2)
+    (i j : ℕ) (hi : 1 ≤ i) (oracle : ℚ → ℚ)
+    (ho : ∀ ε : ℚ, 0 < ε → |p - (oracle ε : ℝ)| < (ε : ℝ)) (δ : ℚ) (hδ : 0 < δ) :
+    (∃ (k : ℕ) (d y z : ℚ), pollingTrial oracle i j δ k = some (d,y,z)) ∧
+    (∀ (k : ℕ) (d y z : ℚ), pollingTrial oracle i j δ k = some (d,y,z) →
+      Certified (diffD p i j) d δ ∧ Certified (curveW p j - slopeS p * j) y δ ∧
+      Certified (curveW p j - slopeS p * j - interceptK p) z δ) := sorry
 
 end OptimalSwitchingCurveForTwoQueuePolling

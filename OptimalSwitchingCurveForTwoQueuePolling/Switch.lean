@@ -130,7 +130,7 @@ theorem upd_le_linear (h0 : 0 < p) (h1 : p < 1 / 2) {M B : ℝ} (hM : 1 ≤ M * 
   have e := mul_nonneg h0.le c
   nlinarith
 
-/-- For each curve there are arbitrarily large admissible lines above it. -/
+/-- Supplies the linear majorant used to control growth under iteration. -/
 lemma exists_major (h0 : 0 < p) (h1 : p < 1 / 2) {w : ℕ → ℝ} (c : IsCurve w) :
     ∃ M B, 1 ≤ M * (1 - 2 * p) ∧ p * M ≤ B * (1 - 2 * p) ∧ 0 ≤ M ∧ 0 ≤ B ∧
       ∀ j : ℕ, gainX p (w j) ≤ M * j + B := by

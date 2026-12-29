@@ -11,7 +11,7 @@ project:
     translation and when the fluid rule, with suitable ties, is optimal at all but finitely many states.
     No affine threshold policy with a uniform tie rule minimizes long-run average cost when p > p*
     (about 0.3254). For p = m/(m^2+1) with an integer m >= 2, some affine threshold policy minimizes it
-    if and only if m >= 3. All 4 compared theorems are proved with no external hypothesis. Generated and
+    if and only if m >= 3. All 6 compared theorems are proved with no external hypothesis. Generated and
     checked by AI systems. No human mathematician has yet refereed the proof.
     https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling
   authors:
@@ -37,7 +37,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25628297"
     relationship: formalizes
     author_endorsement: participated
-    note: "The written statement and proof that this package formalizes. The Lean proof replaces several steps, among them the key renewal theorem and the use of stationary distributions, by direct arguments. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling."
+    note: "The written statement and proof that this package formalizes. The Lean proof replaces several steps, among them the key renewal theorem and the positive recurrence argument in Lemma 6, by direct arguments. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling."
   - title: Optimal routing in two-queue polling systems
     authors:
       - I. J. B. F. Adan
@@ -306,11 +306,13 @@ sources:
     note: OpenAIRE summary. The objective concerns pricing under randomized service scheduling.
 related_formalizations: []
 status:
-  scope: All 4 compared theorems are proved in full, with no external hypothesis. They cover the symmetric
+  scope: All 6 compared theorems are proved in full, with no external hypothesis. They cover the symmetric
     two-queue model with exhaustive service and no switching times, for every real load 0 < p < 1/2 and
     all real c > d; expectedCost_integrable holds for 0 <= p <= 1 and all real c, d, and customers_policy_independent
-    for all real c, d. The library and Solution.lean contain no sorry and no native_decide. Challenge.lean
-    holds the 4 statements with placeholders for the proofs.
+    for all real c, d. The definition theorem holds for all real p, c, d. The approximation theorem
+    assumes a procedure returning rational approximations to p at any positive rational tolerance.
+    The library and Solution.lean contain no sorry and no native_decide. Challenge.lean
+    holds the 6 statements with placeholders for the proofs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -335,8 +337,20 @@ automation:
   spend_usd: not tracked
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed cloud mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: 'None in the statements. The proof differs from the written one in several steps: a renewal
-    limit proved directly, and a Dynkin inequality at finite horizon in place of stationary distributions.
+  divergences: 'None in the theorem statements. The separate numerical discussion in Section 12
+    of the written proof includes the compared result polling_approximation. For 0 < p < 1/2, suppose each query with
+    rational tolerance δ > 0 returns a rational number at distance strictly less than δ from p.
+    Section 12 explains how to approximate D(i, j) for i ≥ 1 and W(j) − s j to any prescribed
+    accuracy in a finite computation for each j ≥ 0. Sufficiently narrow bounds certify the sign
+    of D(i, j) when it is nonzero and any strict inequality between W(j) − s j and K. At equality
+    these bounds leave the comparison unresolved. The theorem makes no algorithmic assertion.
+    Lemma 11 bounds the error of truncation at n events with zero terminal cost uniformly for
+    0 < p ≤ p₂ < 1/2 at fixed p₂ and starting state. Section 12 also gives a first zero p₀ of
+    D(2, 3) on [3/10, 2/5], with 3/10 < p₀ < 2/5 and D(2, 3) < 0 on [3/10, p₀). It uses this
+    tie to rule out a test that returns the correct sign of D(2, 3) after finitely many queries
+    for every load in (0, 1/2) and every admissible sequence of replies. The Lean proof derives the renewal limit
+    directly. For Lemma 6 it uses a finite-horizon Dynkin inequality and lower bounds on expected
+    occupation times in place of the positive recurrence argument.
     The two decimal approximations in part (c) are stated as intervals, 0.32535 < p* < 0.32545 and 0.36985
     < tau < 0.36995.'
 review:
@@ -395,4 +409,15 @@ alignment:
         every possible initial state. (d), p = m / (m² + 1) with an integer m ≥ 2. Some affine threshold
         policy minimizes long-run average cost from every possible initial state if and only if m ≥ 3.
         The same holds with "from at least one possible initial state".
+    - name: averageCost_definition
+      informal: For all real p, c, d, every policy and every initial pair, the average cost is the
+        limit superior as T tends to infinity of the expected cost up to T divided by T. A policy
+        minimizes it exactly when no policy has smaller average cost from the same pair.
+    - name: polling_approximation
+      informal: For 0 < p < 1/2 and integers i ≥ 1 and j ≥ 0, suppose an oracle gives a rational
+        within each positive rational tolerance of p. For each rational δ > 0 some natural index
+        gives a successful pollingTrial. Every success gives rational lower endpoints with error
+        strictly below δ for D(i,j), W(j) − s j and W(j) − s j − K. Each interval of width δ
+        certifies a strict sign if it excludes zero. It excludes zero whenever δ is less than the
+        absolute value of the quantity, and contains zero at equality.
 acknowledgements: Built on Lean 4 and Mathlib.

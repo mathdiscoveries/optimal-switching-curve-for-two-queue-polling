@@ -6,11 +6,12 @@ Authors: Tyler B. Hughes
 module
 
 public import OptimalSwitchingCurveForTwoQueuePolling.Loads
+public import OptimalSwitchingCurveForTwoQueuePolling.Certificates
 
 /-!
 # The main results
 
-The four theorems of `Challenge.lean`, with proofs. The statements and the comments in them are
+The six theorems of `Challenge.lean`, with proofs. The statements and the comments in them are
 those of `Challenge.lean`.
 -/
 
@@ -231,5 +232,46 @@ theorem polling_switching_curve (p c d : ℝ) (hp₀ : 0 < p) (hp₁ : p < 1 / 2
       exact no A B π x₀ hA hx₀ h
     · obtain ⟨A, B, π, hA, h⟩ := yes h3
       exact ⟨A, B, π, hA, (0, 0), isState_edge 0, h _ (isState_edge 0)⟩
+
+/-- The average is the limit superior of the expected cost per unit time.
+Minimization from a given initial pair means that no policy has smaller average cost there. -/
+theorem averageCost_definition (p c d : ℝ) (π : Policy) (x₀ : ℕ × ℕ) :
+    averageCost p c d π x₀ =
+      limsup (fun T : ℝ => ((expectedCost p c d π x₀ T / T : ℝ) : EReal)) atTop ∧
+    (MinimizesFrom p c d π x₀ ↔
+      ¬ ∃ π' : Policy, averageCost p c d π' x₀ < averageCost p c d π x₀) := by
+  exact ⟨rfl, by simp [MinimizesFrom]⟩
+
+/-- For any load oracle answering positive rational tolerances, searching successive
+indices terminates at every positive rational accuracy. Every successful trial certifies
+D, W(j) − s j and W(j) − s j − K, including sign separation and the equality case. -/
+theorem polling_approximation (p : ℝ) (h0 : 0 < p) (h1 : p < 1/2)
+    (i j : ℕ) (hi : 1 ≤ i) (oracle : ℚ → ℚ)
+    (ho : ∀ ε : ℚ, 0 < ε → |p - (oracle ε : ℝ)| < (ε : ℝ)) (δ : ℚ) (hδ : 0 < δ) :
+    (∃ (k : ℕ) (d y z : ℚ), pollingTrial oracle i j δ k = some (d,y,z)) ∧
+    (∀ (k : ℕ) (d y z : ℚ), pollingTrial oracle i j δ k = some (d,y,z) →
+      Certified (diffD p i j) d δ ∧ Certified (curveW p j - slopeS p * j) y δ ∧
+      Certified (curveW p j - slopeS p * j - interceptK p) z δ) := by
+  let P : Approx p := fun ε he => ⟨oracle ε, ho ε he⟩
+  constructor
+  · obtain ⟨m,a,θ,n,l,u,v,w,d,y,z,ht⟩ := Bounds.complete (j := j) h0 h1 P hi hδ
+    refine ⟨Encodable.encode ((m,a,θ,n),(l,u,v,w),(d,y,z)),d,y,z,?_⟩
+    unfold pollingTrial
+    rw [Encodable.encodek]
+    change (if pollingTest i j δ _ _ a θ n l u v w d y z then some (d,y,z) else none) = _
+    exact ite_eq_left ht
+  · intro k d y z he
+    unfold pollingTrial at he
+    cases h : @Encodable.decode ((ℕ × ℚ × ℚ × ℕ) × (ℚ × ℚ × ℚ × ℚ) × (ℚ × ℚ × ℚ)) _ k with
+    | none => simp [h] at he
+    | some c =>
+      rcases c with ⟨⟨m,a,θ,n⟩,⟨l,u,v,w⟩,d',y',z'⟩
+      simp only [h, Option.bind_some] at he
+      split at he
+      · rename_i ht
+        obtain ⟨rfl,rfl,rfl⟩ := show d' = d ∧ y' = y ∧ z' = z by simpa using he
+        have e := abs_lt.mp (ho _ (Approx.tick_pos m))
+        exact Bounds.sound h0 h1 hi (by push_cast; linarith) (by push_cast; linarith) ht
+      · contradiction
 
 end OptimalSwitchingCurveForTwoQueuePolling

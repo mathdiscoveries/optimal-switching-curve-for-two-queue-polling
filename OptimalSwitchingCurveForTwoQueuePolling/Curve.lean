@@ -12,8 +12,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 # The constants and the fixed point
 
 This file gives the elementary facts about `t` and `s`. It then introduces the one-dimensional
-equation of the switching curve and produces a solution between a lower and an upper solution, by
-taking the supremum of all lower solutions.
+equation of the switching curve. For `0 < p < 1/2` and an ordered pair of lower and upper solutions
+satisfying `IsCurve`, `exists_fixed` constructs a solution between them by taking the pointwise
+supremum of all lower solutions satisfying `IsCurve` and bounded above by the given upper solution.
 -/
 
 @[expose] public section

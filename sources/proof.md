@@ -298,11 +298,11 @@ For p = m/(m²+1) with m ≥ 2 we have t = 1/m. If m ≥ 3, take k = 1 and b = m
 
 Here t = 2/5, s = 3/5, b = 5 and K = 4/9 + 4/125 = 0.4764..., so 2/5 < K < 3/5.
 
-*Upper bound for every j.* Proposition 9 gives W(j) ≤ 3j/5 + κ with κ = 4/9 + 2·(10/29)·(4/25) = 0.5548... < 3/5.
+*Upper bound for every j.* Proposition 9 gives W(j) ≤ 3j/5 + κ with κ = 4/9 + 2·(10/29)·(4/25) = 724/1305 = 0.5547... < 3/5.
 
 *Lower bound for every j.* Let w(0), w(1), w(2), w(3) = 0, 3/5, 13/10, 2 and w(j) = (3j+1)/5 for j ≥ 4 (this also holds at j = 3). We show U_Z(j) > Z(j) for all j ≥ 1. Then W ≥ w by Lemma 3(ii).
 
-- For j = 1, 2, 3 this is a finite rational calculation, since only the finitely many pairs (S_n, A_n) with S_n ≤ j and w(A_n) < j+1 contribute to P_w(j+1,0). The values of U_Z(j) − Z(j) are 0.0708..., 0.0941... and 0.0130... (the external script, exact rationals).
+- For j = 1, 2, 3 this is a finite rational calculation, since only the finitely many pairs (S_n, A_n) with S_n ≤ j and w(A_n) < j+1 contribute to P_w(j+1,0). The values of U_Z(j) − Z(j) are 0.0708..., 0.0940... and 0.0129..., all positive (the external script, exact rationals).
 - For j ≥ 4 use (8.1) with κ = 1/5. We have w(a) = sa + κ except at a = 0, 1, 2, where w(a) is smaller by 1/5, 1/5 and 1/10. Consider ρ_j with x = j + 1. A term with a arrivals and k services contributes C(x−k−w(a)) − C(x−k−sa−1/5). This is nonzero only for k = j when a = 0 or a = 1, with value 1/5, and for k = j−1 when a = 2, with value 1/10. So
 
  ρ_j = q^j/5 + (j+1) p q^j/5 + j(j+1) p² q^{j−1}/20.
@@ -369,3 +369,45 @@ Diagnostic comparison of W(100) − 100s with K:
 | 9/20 | 2.7491 | 2.9437 |
 | 10/29 | 0.4690 | 0.4764 |
 | 270/829 | 0.3663 | 0.3714 |
+
+## 12. Finite computation of D and of the displacement
+
+This section makes precise what a finite computation can say about D(i,j) and about the displacement W(j) − sj. The proof of the Theorem does not use it.
+
+A load p in (0, 1/2) is *effectively given* if a procedure returns, for every rational δ > 0, a rational number at distance less than δ from p. Taking δ small enough, one then finds a rational p₂ with p < p₂ < 1/2.
+
+**Finite horizons.** Let v_0 = 0 at all states, v_n(0,0) = 0, and for i ≥ 1
+
+v_{n+1}(i,j) = i + q v_n(S(i,j)) + p min{v_n(i+1,j), v_n(i,j+1)}.
+
+**Lemma 11.** Let 0 < p ≤ p₂ < 1/2, a = ((1−p₂)/p₂)^{1/2} > 1 and θ = 2(p₂(1−p₂))^{1/2} < 1. Then for N = i + j
+
+0 ≤ v(i,j) − v_n(i,j) ≤ a^N Σ_{m≥n} (N+m) θ^m = a^N θ^n [(N+n)/(1−θ) + θ/(1−θ)²].
+
+*Proof.* By induction on n, v_n is the least expected value of Σ_{m<min(τ_0,n)} i_m over all policies. So v_n ≤ v. Follow a policy that attains v_n for n events and any policy afterwards. With Z_m the total population after m events, its cost is at most v_n(i,j) + Σ_{m≥n} E[Z_m; τ_0 > m], and Z_m ≤ N + m. While Z_m > 0, the conditional mean of a^{Z_{m+1}} is (pa + q/a) a^{Z_m}. Here pa + q/a = 1/a + p(a − 1/a) is increasing in p and equals θ at p = p₂. Hence P(τ_0 > m) ≤ E[a^{Z_m}; τ_0 > m] ≤ a^N θ^m. ∎
+
+**Enclosures.** Let p be effectively given. The number v_n(i,j) is obtained from p by finitely many additions, multiplications and minima. So interval arithmetic with rational endpoints encloses it as narrowly as desired. By Lemma 11 the same is true of v(i,j), hence of D(i,j) and of X(j) = v(j+1,0) − v(1,j). For rational x ≥ 0, H(x) is an explicit rational expression in p with denominators q and h ≥ 1 − 2p₂ > 0, so it can be enclosed too. By Lemma 1 the slopes of H lie in [1/q, 1/h), so |H(x) − X(j)| ≤ δ implies |x − W(j)| ≤ δ. Since H(x) ≥ x, such an x is found on a fine enough rational grid in [0, X(j) + 1]. So W(j) can be enclosed as narrowly as desired. The numbers t, s and K are explicit continuous functions of p, so the same holds for the displacement W(j) − sj and for its difference from K.
+
+If D(i,j) ≠ 0, an enclosure of width less than |D(i,j)| excludes 0 and certifies the sign, and with it the unique optimal action at (i,j). In the same way a strict inequality between W(j) − sj and K is certified by a narrow enough enclosure. If D(i,j) = 0, or if W(j) − sj = K, every enclosure of the difference contains 0, and these bounds leave the comparison unresolved.
+
+**Ties occur.** There is a load p₀ in (3/10, 2/5) with D(2,3) = 0 at p₀ and D(2,3) < 0 at every load in [3/10, p₀).
+
+*Proof.* At p = 3/10 we have s = 2/3, and Proposition 10 gives W(3) > 3s = 2. So D(2,3) < 0.
+
+At p = 2/5 we show W(3) < 2, so that D(2,3) > 0. Here q = 3/5, H(1) = 5/3 and H(2) = 40/9. By §3, W(1) < 1 < W(2) and P(1,1) = p/(1+pq) = 10/31. Suppose W(3) ≥ 2. Then P(1,2) = P(2,3) = 0. Put x = C(2 − W(2)). The recursion P(i,j) = C(i − W(j)) + q P(i−1,j) + p P(i,j+1) gives in turn
+
+P(1,0) = 35/31, P(2,2) = x, P(2,1) = 37/31 + 2x/5, P(2,0) = 334/155 + 4x/25.
+
+From R_2 = 0, X(2) = P(1,1) + P(2,0) = 384/155 + 4x/25. As x ≤ 1, this is below 40/9 = H(2). So W(2) < 2, x = 2 − W(2), and X(2) = H(W(2)) = 40/9 − 25x/9. Comparing the two expressions gives x = 13720/20491 < 0.67. Hence P(2,1) < 1.4616 and P(2,0) < 2.2621. In P(3,3) only terms with S_n = 0 are nonzero, because W(j) ≥ 2 for j ≥ 3. So P(3,3) ≤ 1/q = 5/3, and the recursion gives
+
+P(3,2) ≤ 1 + 3x/5 + 2/3 < 2.0687, P(3,1) = 1 + (3/5) P(2,1) + (2/5) P(3,2) < 2.7045, P(3,0) = 1 + (3/5) P(2,0) + (2/5) P(3,1) < 3.4391.
+
+Also Y(1,2) = H(W(2) − 1) = (5/3)(1 − x) > 0.55. From R_3 = 0,
+
+X(3) = D(1,2) + D(2,1) + D(3,0) = −Y(1,2) + P(2,1) + P(3,0) < −0.55 + 1.4616 + 3.4391 = 4.3507 < 40/9 = H(2).
+
+So W(3) < 2, a contradiction.
+
+Finally, each v_n(i,j) is continuous in p. By Lemma 11 with p₂ = 2/5, v_n(i,j) → v(i,j) uniformly for p in [3/10, 2/5]. So D(2,3) is continuous in p on this interval. It is negative at the left end and positive at the right end. Let p₀ be its smallest zero there. ∎
+
+Consequently no procedure that reads finitely many rational approximations of p returns the correct sign (negative, zero or positive) of D(2,3) at every load. Suppose that it stops at p₀. The approximations of p₀ that it has read are at distances strictly less than the prescribed δ's, so they are also admissible for every p < p₀ close enough to p₀. There the procedure can receive the same data and gives the same answer, although D(2,3) is 0 at p₀ and negative at p.

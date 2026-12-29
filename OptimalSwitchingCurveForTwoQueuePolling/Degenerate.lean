@@ -11,8 +11,7 @@ public import OptimalSwitchingCurveForTwoQueuePolling.PathLaw
 # The two extreme loads
 
 At load `p = 0` every event is a service and at load `p = 1` every event is an arrival, almost
-surely. All quantities of the model can then be computed exactly. The tests of the definitions in
-`Sanity.lean` use these values.
+surely. The formulas and bounds below supply examples for the definition tests in `Sanity.lean`.
 -/
 
 @[expose] public section

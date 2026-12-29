@@ -131,8 +131,8 @@ lemma aff_upper (h0 : 0 < p) (h1 : p < 1 / 2) (c : Consts p t s) {κ m : ℝ} (h
   upd_le_of_affine h0 h1 c hκ hm h (aff_le hκ) (by rw [aff, ite_eq_right (by omega)])
     (by rw [aff, ite_eq_right (by omega)])
 
-/-- The lower bound for the equation at an index where the curve is `s j + κ`, if it is above that
-line everywhere. -/
+/-- Use the renewal estimate where the curve meets an affine lower bound at two consecutive
+indices. -/
 lemma le_upd_of_affine (h0 : 0 < p) (h1 : p < 1 / 2) (c : Consts p t s) {κ : ℝ}
     {w : ℕ → ℝ} (hw : Monotone w) {j : ℕ}
     (hle : ∀ a : ℕ, s * a + κ ≤ w a) (e0 : 0 ≤ s * j + κ) (hκ : κ ≤ j + 1) (e1 : w j = s * j + κ)

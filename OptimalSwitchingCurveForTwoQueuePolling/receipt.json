@@ -1,13 +1,54 @@
 {
   "status": "PASS",
   "verify_file": "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean",
-  "declarations_verified": 739,
-  "axioms_stdout_sha256": "abeba13a7b62d53dbb5bf7070cfd1c146fc0b6bce99135facb135680da90e0c4",
+  "declarations_verified": 804,
+  "axioms_stdout_sha256": "bb4b4fbbf4fac3219347a00e037b329cde97ea07af50e580b4334102ccb5255d",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 233,
+      "line": 251,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ",
+      "snippet": "a^N * t^n * (((N : ℚ)+n)/(1-t) + t/(1-t)^2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 251,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ",
+      "snippet": "a^N * t^n * (((N : ℚ)+n)/(1-t) + t/(1-t)^2)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 247,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick",
+      "snippet": "def tick (n : ℕ) : ℚ := 1 / ((n : ℚ) + 1)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 234,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost",
       "snippet": "limsup (fun T : ℝ => ((expectedCost p c d π x₀ T / T : ℝ) : EReal)) atTop",
@@ -22,7 +63,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 271,
+      "line": 333,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison",
       "snippet": "theorem averageCost_comparison (p c d : ℝ) (hp₀ : 0 < p) (hp₁ : p < 1 / 2) (hcd : d < c)",
@@ -37,7 +78,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 273,
+      "line": 335,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison",
       "snippet": "Tendsto (fun T : ℝ => expectedCost p 1 1 π x₀ T / T) atTop (𝓝 (p / (1 - 2 * p))) ∧",
@@ -48,7 +89,22 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 192,
+      "line": 445,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition",
+      "snippet": "limsup (fun T : ℝ => ((expectedCost p c d π x₀ T / T : ℝ) : EReal)) atTop ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 193,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.curveW",
       "snippet": "Function.invFunOn (gainH p) (Ici 0) (value p (j + 1, 0) - value p (1, j))",
@@ -59,7 +115,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 250,
+      "line": 312,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent",
       "snippet": "(c * (stateAt π x₀ ω u).1 + d * (stateAt π x₀ ω u).2) -",
@@ -70,7 +126,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 153,
+      "line": 154,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.diffD",
       "snippet": "noncomputable def diffD (p : ℝ) (i j : ℕ) : ℝ := value p (i + 1, j) - value p (i, j + 1)",
@@ -81,7 +137,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 88,
+      "line": 89,
       "kind": "junk_value_api",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.eventCount",
       "api": "Set.ncard",
@@ -96,7 +152,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 72,
+      "line": 73,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.eventLaw",
       "snippet": "((ENNReal.ofReal p • Measure.dirac true + ENNReal.ofReal (1 - p) • Measure.dirac false).prod",
@@ -134,7 +190,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 181,
+      "line": 182,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.gridH",
       "snippet": "(k - p / (1 - 2 * p) * (1 - (p / (1 - p)) ^ k)) / (1 - 2 * p)",
@@ -149,7 +205,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 181,
+      "line": 182,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.gridH",
       "snippet": "(k - p / (1 - 2 * p) * (1 - (p / (1 - p)) ^ k)) / (1 - 2 * p)",
@@ -160,13 +216,54 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 177,
+      "line": 263,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.gridQ",
+      "snippet": "def gridQ (P : ℚ) (k : ℕ) : ℚ := (k - P / (1 - 2 * P) * (1 - (P / (1 - P)) ^ k)) / (1 - 2 * P)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 263,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.gridQ",
+      "snippet": "def gridQ (P : ℚ) (k : ℕ) : ℚ := (k - P / (1 - 2 * P) * (1 - (P / (1 - P)) ^ k)) / (1 - 2 * P)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 178,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.interceptK",
       "snippet": "noncomputable def interceptK (p : ℝ) : ℝ := rootT p ^ 2 / slopeS p ^ 2 + rootT p ^ 3 / 2",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 270,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.offsetQ",
+      "snippet": "def offsetQ (t : ℚ) : ℚ := t^2/(1-t)^2 + t^3/2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
       ],
       "sources": [
         "static",
@@ -188,7 +285,70 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 281,
+      "line": 278,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.pollingTest",
+      "snippet": "decide (0 < L ∧ U < 1/2 ∧ 1 < a ∧ 0 ≤ θ ∧ θ < 1 ∧ ((1-U)+U*a^2)/a ≤ θ ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 276,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.pollingTest",
+      "snippet": "let lo := treeQ L (1-U) n",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 300,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial",
+      "snippet": "if pollingTest i j δ (r-e) (r+e) c.1.2.1 c.1.2.2.1 c.1.2.2.2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 452,
+      "kind": "division_operator",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation",
+      "snippet": "theorem polling_approximation (p : ℝ) (h0 : 0 < p) (h1 : p < 1/2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 454,
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation",
+      "snippet": "(ho : ∀ ε : ℚ, 0 < ε → |p - (oracle ε : ℝ)| < (ε : ℝ)) (δ : ℚ) (hδ : 0 < δ) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 343,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve",
       "snippet": "theorem polling_switching_curve (p c d : ℝ) (hp₀ : 0 < p) (hp₁ : p < 1 / 2) (hcd : d < c) :",
@@ -203,7 +363,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 286,
+      "line": 348,
       "kind": "nat_truncating_sub",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve",
       "snippet": "i + (1 - p) * value p (serve (i, j)) + p * min (value p (i + 1, j)) (value p (i, j + 1))) ∧",
@@ -214,7 +374,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 171,
+      "line": 172,
       "kind": "division_operator",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.rootT",
       "snippet": "noncomputable def rootT (p : ℝ) : ℝ := (1 - √(1 - 4 * p ^ 2)) / (2 * p)",
@@ -242,7 +402,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 196,
+      "line": 197,
       "kind": "junk_value_api",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.staircase",
       "api": "Set.ncard",
@@ -257,7 +417,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 150,
+      "line": 151,
       "kind": "junk_value_api",
       "declaration": "OptimalSwitchingCurveForTwoQueuePolling.value",
       "api": ".toReal",
@@ -278,11 +438,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 19,
-    "exact_lean_claims": 19,
+    "total_claims": 21,
+    "exact_lean_claims": 21,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 19,
+      "exact": 21,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
@@ -1030,19 +1190,194 @@
       "OptimalSwitchingCurveForTwoQueuePolling.upd_on_line": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ {w : Nat → Real} {κ : Real} {j : Nat},         Real.instLE.le 0 κ →           Real.instLE.le κ (instHAdd.hAdd j.cast 1) →             Eq (w j) (instHAdd.hAdd (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast) κ) →               Eq (w (instHAdd.hAdd j 1))                   (instHAdd.hAdd                     (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) (instHAdd.hAdd j 1).cast) κ) →                 Eq                   (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.upd p w j)                     (OptimalSwitchingCurveForTwoQueuePolling.gainX p (w j)))                   (instHSub.hSub                     (instHSub.hSub                       (instHSub.hSub                         (instHSub.hSub                           (instHDiv.hDiv (instHPow.hPow (OptimalSwitchingCurveForTwoQueuePolling.rootT p) 2)                             (OptimalSwitchingCurveForTwoQueuePolling.slopeS p))                           (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) κ))                         (instHMul.hMul p                           (OptimalSwitchingCurveForTwoQueuePolling.drop p                             (OptimalSwitchingCurveForTwoQueuePolling.slopeS p)                             (instHAdd.hAdd (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast)                               κ))))                       (instHMul.hMul p                         (OptimalSwitchingCurveForTwoQueuePolling.gap p (OptimalSwitchingCurveForTwoQueuePolling.rootT p)                           (instHSub.hSub (instHAdd.hAdd j.cast 1) κ))))                     (instHMul.hMul p                       (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.loss p w (instHAdd.hAdd j 1) 0)                         (OptimalSwitchingCurveForTwoQueuePolling.ren p                           (OptimalSwitchingCurveForTwoQueuePolling.slopeS p)                           (instHSub.hSub (instHAdd.hAdd j.cast 1) κ)))))",
       "OptimalSwitchingCurveForTwoQueuePolling.threshold_sharp": "∀ {τ : Real},   Real.instLT.lt 0 τ →     Real.instLT.lt τ 1 →       Eq (instHAdd.hAdd (instHDiv.hDiv τ (instHPow.hPow (instHSub.hSub 1 τ) 2)) (instHDiv.hDiv (instHPow.hPow τ 2) 2))           1 →         And (Real.instLT.lt 0.36988 τ)           (And (Real.instLT.lt τ 0.36989)             (And (Real.instLT.lt 0.32536 (instHDiv.hDiv τ (instHAdd.hAdd 1 (instHPow.hPow τ 2))))               (Real.instLT.lt (instHDiv.hDiv τ (instHAdd.hAdd 1 (instHPow.hPow τ 2))) 0.32538)))",
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_equal": "∀ (p c : Real) (π π' : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : Prod Nat Nat) (T : Real),   Eq (OptimalSwitchingCurveForTwoQueuePolling.expectedCost p c c π x₀ T)     (OptimalSwitchingCurveForTwoQueuePolling.expectedCost p c c π' x₀ T)",
-      "OptimalSwitchingCurveForTwoQueuePolling.minimizesFrom_equal": "∀ (p c : Real) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : Prod Nat Nat),   OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c c π x₀"
+      "OptimalSwitchingCurveForTwoQueuePolling.minimizesFrom_equal": "∀ (p c : Real) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : Prod Nat Nat),   OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c c π x₀",
+      "OptimalSwitchingCurveForTwoQueuePolling.Admissible.nearby": "∀ {p : Real} {t : List (Prod Rat Rat)},   OptimalSwitchingCurveForTwoQueuePolling.Admissible p t →     Filter.Eventually (fun q => OptimalSwitchingCurveForTwoQueuePolling.Admissible q t) (nhds p)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.cast_tailQ": "∀ (a t : Rat) (N n : Nat),   Eq (OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ a t N n).cast     (OptimalSwitchingCurveForTwoQueuePolling.remainder a.cast t.cast N n)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_neg": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x) {n : Nat},   Rat.instLT.lt (X.sample n) (Rat.instNeg.neg (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n)) →     Real.instLT.lt x 0",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.certifies_pos": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x) {n : Nat},   Rat.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n) (X.sample n) → Real.instLT.lt 0 x",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.effective_enclosures": "∀ {p : Real} (P : OptimalSwitchingCurveForTwoQueuePolling.Approx p) (h0 : Real.instLT.lt 0 p)   (h1 : Real.instLT.lt p (1 / 2)) {i : Nat} (hi : instLENat.le 1 i) (j : Nat) (δ : Rat) (hδ : Rat.instLT.lt 0 δ),   And     (Real.instLT.lt       (abs         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.diffD p i j) (P.difference h0 h1 hi j δ hδ).val.cast))       δ.cast)     (And       (Real.instLT.lt         (abs           (instHSub.hSub             (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)               (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))             (P.displacement h0 h1 j δ hδ).val.cast))         δ.cast)       (Real.instLT.lt         (abs           (instHSub.hSub             (instHSub.hSub               (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)                 (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))               (OptimalSwitchingCurveForTwoQueuePolling.interceptK p))             (P.comparison h0 h1 j δ hδ).val.cast))         δ.cast))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.equality": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x),   Eq x 0 →     ∀ (n : Nat),       And (Rat.instLT.lt (Rat.instNeg.neg (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n)) (X.sample n))         (Rat.instLT.lt (X.sample n) (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.interval_sign": "∀ {l x u : Real},   Real.instLE.le l x →     Real.instLE.le x u →       And (Real.instLT.lt (instHSub.hSub u l) (abs x) → Or (Real.instLT.lt u 0) (Real.instLT.lt 0 l))         (Eq x 0 → And (Real.instLE.le l 0) (Real.instLE.le 0 u))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.negative": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x),   Real.instLT.lt x 0 →     Filter.Eventually       (fun n => Rat.instLT.lt (X.sample n) (Rat.instNeg.neg (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n)))       Filter.atTop",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.positive": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x),   Real.instLT.lt 0 x →     Filter.Eventually (fun n => Rat.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n) (X.sample n))       Filter.atTop",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_lim": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x),   Filter.Tendsto (fun n => (X.sample n).cast) Filter.atTop (nhds x)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sample_spec": "∀ {x : Real} (X : OptimalSwitchingCurveForTwoQueuePolling.Approx x) (n : Nat),   Real.instLT.lt (abs (instHSub.hSub x (X.sample n).cast)) (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n).cast",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_lim": "Filter.Tendsto (fun n => (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n).cast) Filter.atTop (nhds 0)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick_pos": "∀ (n : Nat), Rat.instLT.lt 0 (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick n)",
+      "OptimalSwitchingCurveForTwoQueuePolling.busy_bound": "∀ {p a θ : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       Real.instLT.lt 1 a →         Real.instLE.le (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub 1 p) (instHMul.hMul p (instHPow.hPow a 2))) a) θ →           ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) {x : Prod Nat Nat},             OptimalSwitchingCurveForTwoQueuePolling.IsState x →               ∀ (m : Nat),                 ENNReal.instLE.le (OptimalSwitchingCurveForTwoQueuePolling.aliveMean p π x (fun z => z.fst.cast) m)                   (ENNReal.ofReal                     (instHMul.hMul (instHAdd.hAdd (OptimalSwitchingCurveForTwoQueuePolling.size x).cast m.cast)                       (instHMul.hMul (instHPow.hPow θ m)                         (instHPow.hPow a (OptimalSwitchingCurveForTwoQueuePolling.size x)))))",
+      "OptimalSwitchingCurveForTwoQueuePolling.continuous_horizon": "∀ (n : Nat) (x : Prod Nat Nat), Continuous fun p => OptimalSwitchingCurveForTwoQueuePolling.horizon p n x",
+      "OptimalSwitchingCurveForTwoQueuePolling.continuous_value": "∀ {a b : Real},   Real.instLT.lt 0 a →     Real.instLE.le a b →       Real.instLT.lt b (1 / 2) →         ∀ {x : Prod Nat Nat},           OptimalSwitchingCurveForTwoQueuePolling.IsState x →             ContinuousOn (fun p => OptimalSwitchingCurveForTwoQueuePolling.value p x) (Set.Icc a b)",
+      "OptimalSwitchingCurveForTwoQueuePolling.first_tie": "Exists fun z =>   And (Set.instMembership.mem (Set.Ioo (3 / 10) (2 / 5)) z)     (And (Eq (OptimalSwitchingCurveForTwoQueuePolling.diffD z 2 3) 0)       (∀ (p : Real),         Set.instMembership.mem (Set.Ico (3 / 10) z) p →           Real.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.diffD p 2 3) 0))",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_attain": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (N : Nat) {x₀ : Prod Nat Nat},         OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ →           Eq (ENNReal.ofReal (OptimalSwitchingCurveForTwoQueuePolling.horizon p N x₀))             ((Finset.range N).sum fun m =>               OptimalSwitchingCurveForTwoQueuePolling.aliveMean p                 (OptimalSwitchingCurveForTwoQueuePolling.countdown p N) x₀ (fun x => x.fst.cast) m)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_empty": "∀ {p : Real} (n : Nat), Eq (OptimalSwitchingCurveForTwoQueuePolling.horizon p n { fst := 0, snd := 0 }) 0",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_eq_enn": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (k i j : Nat),         Eq           (ENNReal.ofReal             (OptimalSwitchingCurveForTwoQueuePolling.horizon p (instHAdd.hAdd k 1)               { fst := instHAdd.hAdd i 1, snd := j }))           (instHAdd.hAdd (instHAdd.hAdd i 1).cast             (instHAdd.hAdd               (instHMul.hMul (ENNReal.ofReal p)                 (ENNReal.instMin.min                   (ENNReal.ofReal                     (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                       (OptimalSwitchingCurveForTwoQueuePolling.arrive { fst := instHAdd.hAdd i 1, snd := j }                         Bool.true)))                   (ENNReal.ofReal                     (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                       (OptimalSwitchingCurveForTwoQueuePolling.arrive { fst := instHAdd.hAdd i 1, snd := j }                         Bool.false)))))               (instHMul.hMul (ENNReal.ofReal (instHSub.hSub 1 p))                 (ENNReal.ofReal                   (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                     (OptimalSwitchingCurveForTwoQueuePolling.serve { fst := instHAdd.hAdd i 1, snd := j }))))))",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_error": "∀ {p a θ : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       Real.instLT.lt 1 a →         Real.instLE.le 0 θ →           Real.instLT.lt θ 1 →             Real.instLE.le (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub 1 p) (instHMul.hMul p (instHPow.hPow a 2))) a)                 θ →               ∀ {x : Prod Nat Nat},                 OptimalSwitchingCurveForTwoQueuePolling.IsState x →                   ∀ (n : Nat),                     And                       (Real.instLE.le 0                         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.value p x)                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x)))                       (Real.instLE.le                         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.value p x)                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x))                         (OptimalSwitchingCurveForTwoQueuePolling.remainder a θ                           (OptimalSwitchingCurveForTwoQueuePolling.size x) n))",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_lower": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (N : Nat) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) {x₀ : Prod Nat Nat},         OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ →           ENNReal.instLE.le (ENNReal.ofReal (OptimalSwitchingCurveForTwoQueuePolling.horizon p N x₀))             ((Finset.range N).sum fun m =>               OptimalSwitchingCurveForTwoQueuePolling.aliveMean p π x₀ (fun x => x.fst.cast) m)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_nonneg": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (n : Nat) (x : Prod Nat Nat), Real.instLE.le 0 (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon_step": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (k : Nat) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) {x₀ : Prod Nat Nat},         OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ →           ∀ (n : Nat),             Eq               (OptimalSwitchingCurveForTwoQueuePolling.aliveMean p π x₀                 (fun x => ENNReal.ofReal (OptimalSwitchingCurveForTwoQueuePolling.horizon p (instHAdd.hAdd k 1) x)) n)               (instHAdd.hAdd (OptimalSwitchingCurveForTwoQueuePolling.aliveMean p π x₀ (fun x => x.fst.cast) n)                 (MeasureTheory.lintegral (OptimalSwitchingCurveForTwoQueuePolling.pathLaw p) fun ω =>                   ite (OptimalSwitchingCurveForTwoQueuePolling.Alive π x₀ n ω)                     (ite (Eq (ω n).snd.fst Bool.true)                       (ENNReal.instMin.min                         (ENNReal.ofReal                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                             (OptimalSwitchingCurveForTwoQueuePolling.arrive                               (OptimalSwitchingCurveForTwoQueuePolling.stateAfter π x₀ ω n) Bool.true)))                         (ENNReal.ofReal                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                             (OptimalSwitchingCurveForTwoQueuePolling.arrive                               (OptimalSwitchingCurveForTwoQueuePolling.stateAfter π x₀ ω n) Bool.false))))                       (ENNReal.ofReal                         (OptimalSwitchingCurveForTwoQueuePolling.horizon p k                           (OptimalSwitchingCurveForTwoQueuePolling.serve                             (OptimalSwitchingCurveForTwoQueuePolling.stateAfter π x₀ ω n)))))                     0))",
+      "OptimalSwitchingCurveForTwoQueuePolling.no_finite_sign_test": "Not   (Exists fun runs =>     ∀ (p : Real),       Set.instMembership.mem (Set.Ioo 0 (1 / 2)) p →         And (Exists fun t => Exists fun s => And (runs t s) (OptimalSwitchingCurveForTwoQueuePolling.Admissible p t))           (∀ (t : List (Prod Rat Rat)) (s : Real),             runs t s →               OptimalSwitchingCurveForTwoQueuePolling.Admissible p t →                 Eq s (OptimalSwitchingCurveForTwoQueuePolling.diffD p 2 3).sign))",
+      "OptimalSwitchingCurveForTwoQueuePolling.remainder_sum": "∀ {θ : Real},   Real.instLE.le 0 θ →     Real.instLT.lt θ 1 →       ∀ (a : Real) (N n : Nat),         HasSum           (fun m =>             instHMul.hMul (instHAdd.hAdd N.cast (instHAdd.hAdd m n).cast)               (instHMul.hMul (instHPow.hPow θ (instHAdd.hAdd m n)) (instHPow.hPow a N)))           (OptimalSwitchingCurveForTwoQueuePolling.remainder a θ N n)",
+      "OptimalSwitchingCurveForTwoQueuePolling.remainder_zero": "∀ {θ : Real},   Real.instLE.le 0 θ →     Real.instLT.lt θ 1 →       ∀ (a : Real) (N : Nat),         Filter.Tendsto (OptimalSwitchingCurveForTwoQueuePolling.remainder a θ N) Filter.atTop (nhds 0)",
+      "OptimalSwitchingCurveForTwoQueuePolling.tie_left": "Real.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.diffD (3 / 10) 2 3) 0",
+      "OptimalSwitchingCurveForTwoQueuePolling.tie_right": "Real.instLT.lt 0 (OptimalSwitchingCurveForTwoQueuePolling.diffD (2 / 5) 2 3)",
+      "OptimalSwitchingCurveForTwoQueuePolling.uniform_factor": "∀ {p b a : Real},   Real.instLE.le p b →     Real.instLT.lt 1 a →       Real.instLE.le (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub 1 p) (instHMul.hMul p (instHPow.hPow a 2))) a)         (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub 1 b) (instHMul.hMul b (instHPow.hPow a 2))) a)",
+      "OptimalSwitchingCurveForTwoQueuePolling.uniform_horizon_error": "∀ {p b : Real},   Real.instLT.lt 0 p →     Real.instLE.le p b →       Real.instLT.lt b (1 / 2) →         ∀ {x : Prod Nat Nat},           OptimalSwitchingCurveForTwoQueuePolling.IsState x →             ∀ (n : Nat),               have a := (instHDiv.hDiv (instHSub.hSub 1 b) b).sqrt;               have θ := instHMul.hMul 2 (instHMul.hMul b (instHSub.hSub 1 b)).sqrt;               And (Real.instLT.lt 1 a)                 (And (Real.instLE.le 0 θ)                   (And (Real.instLT.lt θ 1)                     (And                       (Real.instLE.le 0                         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.value p x)                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x)))                       (Real.instLE.le                         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.value p x)                           (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x))                         (OptimalSwitchingCurveForTwoQueuePolling.remainder a θ                           (OptimalSwitchingCurveForTwoQueuePolling.size x) n)))))",
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": "∀ (p c d : Real) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : Prod Nat Nat),   And     (Eq (OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π x₀)       (Filter.limsup         (fun T => (instHDiv.hDiv (OptimalSwitchingCurveForTwoQueuePolling.expectedCost p c d π x₀ T) T).toEReal)         Filter.atTop))     (Iff (OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π x₀)       (Not         (Exists fun π' =>           instPartialOrderEReal.lt (OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π' x₀)             (OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π x₀))))",
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": "∀ (p : Real),   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (i j : Nat),         instLENat.le 1 i →           ∀ (oracle : Rat → Rat),             (∀ (ε : Rat), Rat.instLT.lt 0 ε → Real.instLT.lt (abs (instHSub.hSub p (oracle ε).cast)) ε.cast) →               ∀ (δ : Rat),                 Rat.instLT.lt 0 δ →                   And                     (Exists fun k =>                       Exists fun d =>                         Exists fun y =>                           Exists fun z =>                             Eq (OptimalSwitchingCurveForTwoQueuePolling.pollingTrial oracle i j δ k)                               (Option.some { fst := d, snd := { fst := y, snd := z } }))                     (∀ (k : Nat) (d y z : Rat),                       Eq (OptimalSwitchingCurveForTwoQueuePolling.pollingTrial oracle i j δ k)                           (Option.some { fst := d, snd := { fst := y, snd := z } }) →                         And                           (OptimalSwitchingCurveForTwoQueuePolling.Certified                             (OptimalSwitchingCurveForTwoQueuePolling.diffD p i j) d δ)                           (And                             (OptimalSwitchingCurveForTwoQueuePolling.Certified                               (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)                                 (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))                               y δ)                             (OptimalSwitchingCurveForTwoQueuePolling.Certified                               (instHSub.hSub                                 (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)                                   (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))                                 (OptimalSwitchingCurveForTwoQueuePolling.interceptK p))                               z δ)))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.certified": "∀ {x : Real} {d δ : Rat},   Real.instLE.le d.cast x →     Real.instLT.lt x (instHAdd.hAdd d.cast δ.cast) → OptimalSwitchingCurveForTwoQueuePolling.Certified x d δ",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.cast_gain": "∀ (b x : Rat),   Rat.instLE.le 0 x →     Eq (OptimalSwitchingCurveForTwoQueuePolling.gainQ b x).cast       (OptimalSwitchingCurveForTwoQueuePolling.gainH b.cast x.cast)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_mono": "∀ {p b x : Real},   Real.instLT.lt 0 p →     Real.instLE.le p b →       Real.instLT.lt b (1 / 2) →         Real.instLE.le 0 x →           Real.instLE.le (OptimalSwitchingCurveForTwoQueuePolling.gainH p x)             (OptimalSwitchingCurveForTwoQueuePolling.gainH b x)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_mono": "∀ {x y : Real},   Real.instLT.lt 0 x →     Real.instLT.lt x y →       Real.instLT.lt y 1 →         Real.instLE.le           (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow x 2) (instHPow.hPow (instHSub.hSub 1 x) 2))             (instHDiv.hDiv (instHPow.hPow x 3) 2))           (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow y 2) (instHPow.hPow (instHSub.hSub 1 y) 2))             (instHDiv.hDiv (instHPow.hPow y 3) 2))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.trees": "∀ {p : Real} {L U : Rat},   Real.instLT.lt 0 L.cast →     Real.instLE.le L.cast p →       Real.instLE.le p U.cast →         Real.instLT.lt U.cast (1 / 2) →           ∀ (n : Nat) (x : Prod Nat Nat),             And (Real.instLE.le 0 (OptimalSwitchingCurveForTwoQueuePolling.treeQ L (instHSub.hSub 1 U) n x).cast)               (And                 (Real.instLE.le (OptimalSwitchingCurveForTwoQueuePolling.treeQ L (instHSub.hSub 1 U) n x).cast                   (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x))                 (Real.instLE.le (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x)                   (OptimalSwitchingCurveForTwoQueuePolling.treeQ U (instHSub.hSub 1 L) n x).cast))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.tree_limit": "∀ {p : Real} {A B : Nat → Rat},   Filter.Tendsto (fun m => (A m).cast) Filter.atTop (nhds p) →     Filter.Tendsto (fun m => (B m).cast) Filter.atTop (nhds p) →       ∀ (n : Nat) (x : Prod Nat Nat),         Filter.Tendsto (fun m => (OptimalSwitchingCurveForTwoQueuePolling.treeQ (A m) (instHSub.hSub 1 (B m)) n x).cast)           Filter.atTop (nhds (OptimalSwitchingCurveForTwoQueuePolling.horizon p n x))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.sound": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ {i j : Nat},         instLENat.le 1 i →           ∀ {δ L U a θ : Rat} {n : Nat} {l u v w d y z : Rat},             Real.instLE.le L.cast p →               Real.instLE.le p U.cast →                 Eq (OptimalSwitchingCurveForTwoQueuePolling.pollingTest i j δ L U a θ n l u v w d y z) Bool.true →                   And                     (OptimalSwitchingCurveForTwoQueuePolling.Certified                       (OptimalSwitchingCurveForTwoQueuePolling.diffD p i j) d δ)                     (And                       (OptimalSwitchingCurveForTwoQueuePolling.Certified                         (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)                           (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))                         y δ)                       (OptimalSwitchingCurveForTwoQueuePolling.Certified                         (instHSub.hSub                           (instHSub.hSub (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)                             (instHMul.hMul (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) j.cast))                           (OptimalSwitchingCurveForTwoQueuePolling.interceptK p))                         z δ))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.offset_limit": "∀ {f : Nat → Rat} {t : Real},   Real.instLT.lt t 1 →     Filter.Tendsto (fun m => (f m).cast) Filter.atTop (nhds t) →       Filter.Tendsto (fun m => (OptimalSwitchingCurveForTwoQueuePolling.offsetQ (f m)).cast) Filter.atTop         (nhds           (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow t 2) (instHPow.hPow (instHSub.hSub 1 t) 2))             (instHDiv.hDiv (instHPow.hPow t 3) 2)))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.brackets": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (P : OptimalSwitchingCurveForTwoQueuePolling.Approx p) (j : Nat) (δ : Rat),         Rat.instLT.lt 0 δ →           Exists fun l =>             Exists fun u =>               Exists fun v =>                 Exists fun w =>                   And (Rat.instLT.lt 0 l)                     (And (Rat.instLT.lt l u)                       (And (Rat.instLT.lt u 1)                         (And (Real.instLT.lt l.cast (OptimalSwitchingCurveForTwoQueuePolling.rootT p))                           (And (Real.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.rootT p) u.cast)                             (And (Rat.instLE.le 0 v)                               (And (Rat.instLE.le 0 w)                                 (And                                   (Or (Eq v 0)                                     (Real.instLT.lt v.cast (OptimalSwitchingCurveForTwoQueuePolling.curveW p j)))                                   (And (Real.instLT.lt (OptimalSwitchingCurveForTwoQueuePolling.curveW p j) w.cast)                                     (And                                       (Rat.instLT.lt (instHSub.hSub w (instHMul.hMul (instHSub.hSub 1 u) j.cast))                                         (instHAdd.hAdd (instHSub.hSub v (instHMul.hMul (instHSub.hSub 1 l) j.cast)) δ))                                       (Rat.instLT.lt                                         (instHSub.hSub (instHSub.hSub w (instHMul.hMul (instHSub.hSub 1 u) j.cast))                                           (OptimalSwitchingCurveForTwoQueuePolling.offsetQ l))                                         (instHAdd.hAdd                                           (instHSub.hSub (instHSub.hSub v (instHMul.hMul (instHSub.hSub 1 l) j.cast))                                             (OptimalSwitchingCurveForTwoQueuePolling.offsetQ u))                                           δ)))))))))))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.iterated": "∀ {f : Prod Nat Nat → Real} {g : Nat → Real} {x : Real},   (∀ (n : Nat), Filter.Tendsto (fun m => f { fst := n, snd := m }) Filter.atTop (nhds (g n))) →     Filter.Tendsto g Filter.atTop (nhds x) → Filter.Tendsto f (Filter.atTop.curry Filter.atTop) (nhds x)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.gain_limit": "∀ {p : Real} {A : Nat → Rat},   Real.instLT.lt p (1 / 2) →     Filter.Tendsto (fun m => (A m).cast) Filter.atTop (nhds p) →       ∀ {q : Rat},         Rat.instLE.le 0 q →           Filter.Tendsto (fun m => (OptimalSwitchingCurveForTwoQueuePolling.gainQ (A m) q).cast) Filter.atTop             (nhds (OptimalSwitchingCurveForTwoQueuePolling.gainH p q.cast))",
+      "OptimalSwitchingCurveForTwoQueuePolling.Bounds.complete": "∀ {p : Real},   Real.instLT.lt 0 p →     Real.instLT.lt p (1 / 2) →       ∀ (P : OptimalSwitchingCurveForTwoQueuePolling.Approx p) {i j : Nat},         instLENat.le 1 i →           ∀ {δ : Rat},             Rat.instLT.lt 0 δ →               Exists fun m =>                 Exists fun a =>                   Exists fun θ =>                     Exists fun n =>                       Exists fun l =>                         Exists fun u =>                           Exists fun v =>                             Exists fun w =>                               Exists fun d =>                                 Exists fun y =>                                   Exists fun z =>                                     Eq                                       (OptimalSwitchingCurveForTwoQueuePolling.pollingTest i j δ                                         (instHSub.hSub (P.sample m)                                           (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick m))                                         (instHAdd.hAdd (P.sample m)                                           (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick m))                                         a θ n l u v w d y z)                                       Bool.true",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness": "Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists fun x => True",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness": "Exists fun p =>   Exists fun x =>     Exists fun x =>       Exists fun i =>         Exists fun x => Exists fun x => Exists fun oracle => Exists fun x => Exists fun δ => Exists fun x => True",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick 1) (1 / 2)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.Approx.tick 2) (1 / 2)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ 2 (1 / 2) 1 0) 8",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ 2 (1 / 2) 1 0) 0",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.treeQ (1 / 4) (3 / 4) 1 { fst := 2, snd := 1 }) 2",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.treeQ (1 / 4) (3 / 4) 1 { fst := 2, snd := 1 }) 3",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.gridQ (1 / 4) 1) (4 / 3)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.gridQ (1 / 4) 1) 1",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.gainQ (1 / 4) (1 / 2)) (2 / 3)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.gainQ (1 / 4) (1 / 2)) (1 / 2)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds": "Eq (OptimalSwitchingCurveForTwoQueuePolling.offsetQ (1 / 2)) (17 / 16)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.offsetQ (1 / 2)) 1",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds": "OptimalSwitchingCurveForTwoQueuePolling.Certified 0 0 1",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails": "Not (OptimalSwitchingCurveForTwoQueuePolling.Certified 0 1 1)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds": "Exists fun L =>   Exists fun U =>     Exists fun a =>       Exists fun θ =>         Exists fun n =>           Exists fun l =>             Exists fun u =>               Exists fun v =>                 Exists fun w =>                   Exists fun d =>                     Exists fun y =>                       Exists fun z =>                         Eq (OptimalSwitchingCurveForTwoQueuePolling.pollingTest 1 0 1 L U a θ n l u v w d y z) Bool.true",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.pollingTest 1 0 1 0 1 2 1 0 0 1 0 1 0 0 0) Bool.true",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds": "Exists fun k =>   Exists fun d =>     Exists fun y =>       Exists fun z =>         Eq (OptimalSwitchingCurveForTwoQueuePolling.pollingTrial (fun x => 1 / 4) 1 0 1 k)           (Option.some { fst := d, snd := { fst := y, snd := z } })",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails": "Ne (OptimalSwitchingCurveForTwoQueuePolling.pollingTrial (fun x => 1 / 4) 1 0 1 0)   (Option.some { fst := 0, snd := { fst := 0, snd := 0 } })"
     },
-    "verify_axiom_queries_count": 739,
+    "verify_axiom_queries_count": 804,
     "trusted_definition_surface": [
+      "OptimalSwitchingCurveForTwoQueuePolling.Admissible (OptimalSwitchingCurveForTwoQueuePolling.Queries)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.add (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.add._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.add._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.busyValue (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.busyValue._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.busyValue._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.busyValue._proof_4 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.comparison (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_10 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_11 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_12 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_7 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_8 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.crossing._proof_9 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.cubed (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.cubed._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve._proof_4 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.curve._proof_5 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.difference (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.difference._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.displacement (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.div (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.div._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.finiteValue (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.finiteValue._f (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.finiteValue.match_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.four (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.four._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.four._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.gain (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.gain._proof_4 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.gain._proof_5 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.gain._proof_6 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.grid (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.grid._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.mul (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.mul._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.mul._proof_5 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.mul._proof_6 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.nat (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.nat._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.offset (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.offset._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.offset._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.offset._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.one (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.one._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.parameters (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.parameters._proof_6 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.power (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.power._f (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.power.match_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.rat (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.rat._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.ratioPower (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.ratioPower._f (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.ratioPower._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.ratioPower.match_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.reciprocal (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.reciprocal._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.reciprocal._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.reciprocal._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.root (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.root._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.root._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sample (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.smaller (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.smaller._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sqrt (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sqrt._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sqrt._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sqrt._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.squared (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.squared._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sub (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.sub._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.two (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.two._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.upperLoad (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.upperLoad._proof_3 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.upperLoad._proof_4 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.upperLoad._proof_5 (OptimalSwitchingCurveForTwoQueuePolling.Enclosures)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.zero (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.zero._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Approximation)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Certified (OptimalSwitchingCurveForTwoQueuePolling.Bounds)",
       "OptimalSwitchingCurveForTwoQueuePolling.Policy.act (OptimalSwitchingCurveForTwoQueuePolling.Defs)",
+      "OptimalSwitchingCurveForTwoQueuePolling.Policy.mk (OptimalSwitchingCurveForTwoQueuePolling.Defs)",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Sanity)",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Sanity)",
-      "OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy.busyProb (OptimalSwitchingCurveForTwoQueuePolling.Defs)"
+      "OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy.busyProb (OptimalSwitchingCurveForTwoQueuePolling.Defs)",
+      "OptimalSwitchingCurveForTwoQueuePolling.countdown (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.countdown._proof_1 (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon._f (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon.eq_1 (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon.eq_2 (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.horizon.match_1 (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.offsetQ (OptimalSwitchingCurveForTwoQueuePolling.Bounds)",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTest (OptimalSwitchingCurveForTwoQueuePolling.Bounds)",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial (OptimalSwitchingCurveForTwoQueuePolling.Certificates)",
+      "OptimalSwitchingCurveForTwoQueuePolling.remainder (OptimalSwitchingCurveForTwoQueuePolling.Horizon)",
+      "OptimalSwitchingCurveForTwoQueuePolling.rootT._proof_2 (OptimalSwitchingCurveForTwoQueuePolling.Defs)",
+      "OptimalSwitchingCurveForTwoQueuePolling.treeQ (OptimalSwitchingCurveForTwoQueuePolling.Bounds)",
+      "OptimalSwitchingCurveForTwoQueuePolling.treeQ._f (OptimalSwitchingCurveForTwoQueuePolling.Bounds)",
+      "OptimalSwitchingCurveForTwoQueuePolling.treeQ.match_1 (OptimalSwitchingCurveForTwoQueuePolling.Bounds)"
     ],
-    "custom_definition_count": 4,
-    "spec_comparator_checked": 47,
-    "spec_comparator_theorems_checked": 4,
-    "spec_comparator_definitions_checked": 43,
+    "custom_definition_count": 114,
+    "spec_comparator_checked": 60,
+    "spec_comparator_theorems_checked": 6,
+    "spec_comparator_definitions_checked": 54,
     "spec_helpers_compared": [],
     "spec_mismatches": []
   },
@@ -1054,41 +1389,57 @@
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": "∀ (c d : ℝ) (π π' : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ), (OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).1 + (OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).2 = (OptimalSwitchingCurveForTwoQueuePolling.stateAt π' x₀ ω u).1 + (OptimalSwitchingCurveForTwoQueuePolling.stateAt π' x₀ ω u).2 ∧ c * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).1 + d * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).2 - (c * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π' x₀ ω u).1 + d * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π' x₀ ω u).2) = (c - d) * (↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).1 - ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π' x₀ ω u).1)",
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": "∀ (p c d : ℝ), 0 ≤ p → p ≤ 1 → ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ) (T : ℝ), 0 ≤ T → (∀ᵐ (ω : ℕ → ℝ × Bool × ℝ) ∂OptimalSwitchingCurveForTwoQueuePolling.pathLaw p, IntervalIntegrable (fun (u : ℝ) => c * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).1 + d * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).2) MeasureTheory.volume 0 T) ∧ MeasureTheory.Integrable (fun (ω : ℕ → ℝ × Bool × ℝ) => ∫ (u : ℝ) in 0..T, c * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).1 + d * ↑(OptimalSwitchingCurveForTwoQueuePolling.stateAt π x₀ ω u).2) (OptimalSwitchingCurveForTwoQueuePolling.pathLaw p)",
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ∀ (π π' : OptimalSwitchingCurveForTwoQueuePolling.Policy), Filter.Tendsto (fun (T : ℝ) => OptimalSwitchingCurveForTwoQueuePolling.expectedCost p 1 1 π x₀ T / T) Filter.atTop (nhds (p / (1 - 2 * p))) ∧ (OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π x₀ ≤ OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π' x₀ ↔ OptimalSwitchingCurveForTwoQueuePolling.averageCost p 1 0 π x₀ ≤ OptimalSwitchingCurveForTwoQueuePolling.averageCost p 1 0 π' x₀) ∧ (OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π x₀ ↔ OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p 1 0 π x₀)",
-      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → (∀ (x : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x → OptimalSwitchingCurveForTwoQueuePolling.optCost p x ≠ ⊤) ∧ OptimalSwitchingCurveForTwoQueuePolling.value p (0, 0) = 0 ∧ (∀ (i j : ℕ), 1 ≤ i → OptimalSwitchingCurveForTwoQueuePolling.value p (i, j) = ↑i + (1 - p) * OptimalSwitchingCurveForTwoQueuePolling.value p (OptimalSwitchingCurveForTwoQueuePolling.serve (i, j)) + p * min (OptimalSwitchingCurveForTwoQueuePolling.value p (i + 1, j)) (OptimalSwitchingCurveForTwoQueuePolling.value p (i, j + 1))) ∧ (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ p * x ^ 2 - x + p = 0 ↔ x = OptimalSwitchingCurveForTwoQueuePolling.rootT p) ∧ p = OptimalSwitchingCurveForTwoQueuePolling.rootT p / (1 + OptimalSwitchingCurveForTwoQueuePolling.rootT p ^ 2) ∧ StrictMonoOn (OptimalSwitchingCurveForTwoQueuePolling.gainH p) (Set.Ici 0) ∧ Set.BijOn (OptimalSwitchingCurveForTwoQueuePolling.gainH p) (Set.Ici 0) (Set.Ici 0) ∧ (∀ (k : ℕ), OptimalSwitchingCurveForTwoQueuePolling.gainH p ↑k = OptimalSwitchingCurveForTwoQueuePolling.gridH p k) ∧ (∀ (k : ℕ) (y : ℝ), 0 ≤ y → y ≤ 1 → OptimalSwitchingCurveForTwoQueuePolling.gainH p (↑k + y) = (1 - y) * OptimalSwitchingCurveForTwoQueuePolling.gridH p k + y * OptimalSwitchingCurveForTwoQueuePolling.gridH p (k + 1)) ∧ (∀ (j : ℕ), 0 ≤ OptimalSwitchingCurveForTwoQueuePolling.value p (j + 1, 0) - OptimalSwitchingCurveForTwoQueuePolling.value p (1, j) ∧ 0 ≤ OptimalSwitchingCurveForTwoQueuePolling.curveW p j ∧ OptimalSwitchingCurveForTwoQueuePolling.gainH p (OptimalSwitchingCurveForTwoQueuePolling.curveW p j) = OptimalSwitchingCurveForTwoQueuePolling.value p (j + 1, 0) - OptimalSwitchingCurveForTwoQueuePolling.value p (1, j)) ∧ OptimalSwitchingCurveForTwoQueuePolling.curveW p 0 = 0 ∧ StrictMono (OptimalSwitchingCurveForTwoQueuePolling.curveW p) ∧ (∀ (i j : ℕ), 1 ≤ i → (↑i < OptimalSwitchingCurveForTwoQueuePolling.curveW p j → OptimalSwitchingCurveForTwoQueuePolling.diffD p i j < 0 ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false) ∧ (OptimalSwitchingCurveForTwoQueuePolling.curveW p j < ↑i → 0 < OptimalSwitchingCurveForTwoQueuePolling.diffD p i j ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false) ∧ (↑i = OptimalSwitchingCurveForTwoQueuePolling.curveW p j → OptimalSwitchingCurveForTwoQueuePolling.diffD p i j = 0 ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false)) ∧ Filter.Tendsto (fun (j : ℕ) => OptimalSwitchingCurveForTwoQueuePolling.curveW p j - OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j) Filter.atTop (nhds (OptimalSwitchingCurveForTwoQueuePolling.interceptK p)) ∧ (∀ (j : ℕ), {i : ℕ | 1 ≤ i ∧ OptimalSwitchingCurveForTwoQueuePolling.diffD p i j < 0}.Finite) ∧ (OptimalSwitchingCurveForTwoQueuePolling.IsEventuallyPeriodic (OptimalSwitchingCurveForTwoQueuePolling.staircase p) ↔ ∃ (r : ℚ), OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑r) ∧ ((∃ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsFluidRule p π ∧ {x : ℕ × ℕ | OptimalSwitchingCurveForTwoQueuePolling.IsState x ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π x}.Finite) ↔ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑a / ↑b ∧ ↑b * OptimalSwitchingCurveForTwoQueuePolling.interceptK p < 1) ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p → ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → OptimalSwitchingCurveForTwoQueuePolling.HasUniformTieRule A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p → (Irrational (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) ∨ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑a / ↑b ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / ↑b < OptimalSwitchingCurveForTwoQueuePolling.interceptK p) → ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (∃ (τ : ℝ), (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ x / (1 - x) ^ 2 + x ^ 2 / 2 = 1 ↔ x = τ) ∧ 0.36985 < τ ∧ τ < 0.36995 ∧ 0.32535 < τ / (1 + τ ^ 2) ∧ τ / (1 + τ ^ 2) < 0.32545 ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ↔ τ / (1 + τ ^ 2) < p)) ∧ (p = 10 / 29 → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 3 / 5 ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ∧ OptimalSwitchingCurveForTwoQueuePolling.interceptK p < OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / 5 ∧ (∃ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), ∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π (i, j))) ∧ ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), (∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π (i, j))) → OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold (5 / 3) (-2 / 3) π ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (p = 270 / 829 → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 17 / 27 ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ∧ OptimalSwitchingCurveForTwoQueuePolling.interceptK p < OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / 27 ∧ ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (∀ (k b : ℕ), 0 < k → 0 < b → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 1 - ↑k / ↑b → 3 * k ^ 2 ≤ b → ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsFluidRule p π → (∀ (i j : ℕ), 1 ≤ i → ↑i = OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j → π.busyProb (i, j) = 1) → (∀ (x : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π x) ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ ∀ (m : ℕ), 2 ≤ m → p = ↑m / (↑m ^ 2 + 1) → ((∃ (A : ℝ) (B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m) ∧ ((∃ (A : ℝ) (B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π ∧ ∃ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ ∧ OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)"
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "∀ (p c d : ℝ), 0 < p → p < 1 / 2 → d < c → (∀ (x : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x → OptimalSwitchingCurveForTwoQueuePolling.optCost p x ≠ ⊤) ∧ OptimalSwitchingCurveForTwoQueuePolling.value p (0, 0) = 0 ∧ (∀ (i j : ℕ), 1 ≤ i → OptimalSwitchingCurveForTwoQueuePolling.value p (i, j) = ↑i + (1 - p) * OptimalSwitchingCurveForTwoQueuePolling.value p (OptimalSwitchingCurveForTwoQueuePolling.serve (i, j)) + p * min (OptimalSwitchingCurveForTwoQueuePolling.value p (i + 1, j)) (OptimalSwitchingCurveForTwoQueuePolling.value p (i, j + 1))) ∧ (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ p * x ^ 2 - x + p = 0 ↔ x = OptimalSwitchingCurveForTwoQueuePolling.rootT p) ∧ p = OptimalSwitchingCurveForTwoQueuePolling.rootT p / (1 + OptimalSwitchingCurveForTwoQueuePolling.rootT p ^ 2) ∧ StrictMonoOn (OptimalSwitchingCurveForTwoQueuePolling.gainH p) (Set.Ici 0) ∧ Set.BijOn (OptimalSwitchingCurveForTwoQueuePolling.gainH p) (Set.Ici 0) (Set.Ici 0) ∧ (∀ (k : ℕ), OptimalSwitchingCurveForTwoQueuePolling.gainH p ↑k = OptimalSwitchingCurveForTwoQueuePolling.gridH p k) ∧ (∀ (k : ℕ) (y : ℝ), 0 ≤ y → y ≤ 1 → OptimalSwitchingCurveForTwoQueuePolling.gainH p (↑k + y) = (1 - y) * OptimalSwitchingCurveForTwoQueuePolling.gridH p k + y * OptimalSwitchingCurveForTwoQueuePolling.gridH p (k + 1)) ∧ (∀ (j : ℕ), 0 ≤ OptimalSwitchingCurveForTwoQueuePolling.value p (j + 1, 0) - OptimalSwitchingCurveForTwoQueuePolling.value p (1, j) ∧ 0 ≤ OptimalSwitchingCurveForTwoQueuePolling.curveW p j ∧ OptimalSwitchingCurveForTwoQueuePolling.gainH p (OptimalSwitchingCurveForTwoQueuePolling.curveW p j) = OptimalSwitchingCurveForTwoQueuePolling.value p (j + 1, 0) - OptimalSwitchingCurveForTwoQueuePolling.value p (1, j)) ∧ OptimalSwitchingCurveForTwoQueuePolling.curveW p 0 = 0 ∧ StrictMono (OptimalSwitchingCurveForTwoQueuePolling.curveW p) ∧ (∀ (i j : ℕ), 1 ≤ i → (↑i < OptimalSwitchingCurveForTwoQueuePolling.curveW p j → OptimalSwitchingCurveForTwoQueuePolling.diffD p i j < 0 ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false) ∧ (OptimalSwitchingCurveForTwoQueuePolling.curveW p j < ↑i → 0 < OptimalSwitchingCurveForTwoQueuePolling.diffD p i j ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false) ∧ (↑i = OptimalSwitchingCurveForTwoQueuePolling.curveW p j → OptimalSwitchingCurveForTwoQueuePolling.diffD p i j = 0 ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) true ∧ OptimalSwitchingCurveForTwoQueuePolling.IsOptimalAction p (i, j) false)) ∧ Filter.Tendsto (fun (j : ℕ) => OptimalSwitchingCurveForTwoQueuePolling.curveW p j - OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j) Filter.atTop (nhds (OptimalSwitchingCurveForTwoQueuePolling.interceptK p)) ∧ (∀ (j : ℕ), {i : ℕ | 1 ≤ i ∧ OptimalSwitchingCurveForTwoQueuePolling.diffD p i j < 0}.Finite) ∧ (OptimalSwitchingCurveForTwoQueuePolling.IsEventuallyPeriodic (OptimalSwitchingCurveForTwoQueuePolling.staircase p) ↔ ∃ (r : ℚ), OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑r) ∧ ((∃ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsFluidRule p π ∧ {x : ℕ × ℕ | OptimalSwitchingCurveForTwoQueuePolling.IsState x ∧ ¬OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π x}.Finite) ↔ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑a / ↑b ∧ ↑b * OptimalSwitchingCurveForTwoQueuePolling.interceptK p < 1) ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p → ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → OptimalSwitchingCurveForTwoQueuePolling.HasUniformTieRule A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p → (Irrational (OptimalSwitchingCurveForTwoQueuePolling.slopeS p) ∨ ∃ (a : ℕ) (b : ℕ), 0 < a ∧ 0 < b ∧ a.Coprime b ∧ OptimalSwitchingCurveForTwoQueuePolling.slopeS p = ↑a / ↑b ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / ↑b < OptimalSwitchingCurveForTwoQueuePolling.interceptK p) → ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (∃ (τ : ℝ), (∀ (x : ℝ), 0 < x ∧ x < 1 ∧ x / (1 - x) ^ 2 + x ^ 2 / 2 = 1 ↔ x = τ) ∧ 0.36985 < τ ∧ τ < 0.36995 ∧ 0.32535 < τ / (1 + τ ^ 2) ∧ τ / (1 + τ ^ 2) < 0.32545 ∧ (OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ↔ τ / (1 + τ ^ 2) < p)) ∧ (p = 10 / 29 → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 3 / 5 ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ∧ OptimalSwitchingCurveForTwoQueuePolling.interceptK p < OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / 5 ∧ (∃ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), ∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π (i, j))) ∧ ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), (∀ (i j : ℕ), 1 ≤ i → (5 * i < 3 * j + 2 → π.busyProb (i, j) = 1) ∧ (3 * j + 2 < 5 * i → π.busyProb (i, j) = 0) ∧ (5 * i = 3 * j + 2 → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π (i, j))) → OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold (5 / 3) (-2 / 3) π ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (p = 270 / 829 → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 17 / 27 ∧ OptimalSwitchingCurveForTwoQueuePolling.rootT p < OptimalSwitchingCurveForTwoQueuePolling.interceptK p ∧ OptimalSwitchingCurveForTwoQueuePolling.interceptK p < OptimalSwitchingCurveForTwoQueuePolling.rootT p + 1 / 27 ∧ ∀ (A B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π → ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → ¬OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ (∀ (k b : ℕ), 0 < k → 0 < b → OptimalSwitchingCurveForTwoQueuePolling.slopeS p = 1 - ↑k / ↑b → 3 * k ^ 2 ≤ b → ∀ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsFluidRule p π → (∀ (i j : ℕ), 1 ≤ i → ↑i = OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j → π.busyProb (i, j) = 1) → (∀ (x : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x → OptimalSwitchingCurveForTwoQueuePolling.TakesOptimalAction p π x) ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ∧ ∀ (m : ℕ), 2 ≤ m → p = ↑m / (↑m ^ 2 + 1) → ((∃ (A : ℝ) (B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π ∧ ∀ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ → OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m) ∧ ((∃ (A : ℝ) (B : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), OptimalSwitchingCurveForTwoQueuePolling.IsAffineThreshold A B π ∧ ∃ (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.IsState x₀ ∧ OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π.toPolicy x₀) ↔ 3 ≤ m)",
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": "∀ (p c d : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π x₀ = Filter.limsup (fun (T : ℝ) => ↑(OptimalSwitchingCurveForTwoQueuePolling.expectedCost p c d π x₀ T / T)) Filter.atTop ∧ (OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom p c d π x₀ ↔ ¬∃ (π' : OptimalSwitchingCurveForTwoQueuePolling.Policy), OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π' x₀ < OptimalSwitchingCurveForTwoQueuePolling.averageCost p c d π x₀)",
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": "∀ (p : ℝ), 0 < p → p < 1 / 2 → ∀ (i j : ℕ), 1 ≤ i → ∀ (oracle : ℚ → ℚ), (∀ (ε : ℚ), 0 < ε → |p - ↑(oracle ε)| < ↑ε) → ∀ (δ : ℚ), 0 < δ → (∃ (k : ℕ) (d : ℚ) (y : ℚ) (z : ℚ), OptimalSwitchingCurveForTwoQueuePolling.pollingTrial oracle i j δ k = some (d, y, z)) ∧ ∀ (k : ℕ) (d y z : ℚ), OptimalSwitchingCurveForTwoQueuePolling.pollingTrial oracle i j δ k = some (d, y, z) → OptimalSwitchingCurveForTwoQueuePolling.Certified (OptimalSwitchingCurveForTwoQueuePolling.diffD p i j) d δ ∧ OptimalSwitchingCurveForTwoQueuePolling.Certified (OptimalSwitchingCurveForTwoQueuePolling.curveW p j - OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j) y δ ∧ OptimalSwitchingCurveForTwoQueuePolling.Certified (OptimalSwitchingCurveForTwoQueuePolling.curveW p j - OptimalSwitchingCurveForTwoQueuePolling.slopeS p * ↑j - OptimalSwitchingCurveForTwoQueuePolling.interceptK p) z δ"
     },
     "statement_sha256": {
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": "ba9083752cb2b48c16fa2c112c62192f77cdc64a8f5f0c85276c9d7b11f298ed",
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": "08a793fe73717e82d48ab8d08af88b32fb56313e8581dbe347f2b37ba01f0215",
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": "fb9b7ab618887b1a10285b3022c7183c9a3e67dc5e46921b694a24cad5852bbb",
-      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "03d77aff1fe0380a8b65a0f1a1ebbd058e2265afd77de84625e56b4ffce795fe"
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "03d77aff1fe0380a8b65a0f1a1ebbd058e2265afd77de84625e56b4ffce795fe",
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": "67655eca2e283c5b39c5ceafacc02b714603bb175381e8b1db6f7c4d768fc032",
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": "6a463de20ac85de6ad87c636b462e394d1511713d4175ec253ea5e0d8e36de66"
     },
     "binders": {
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": 7,
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": 9,
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": 10,
-      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": 6
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": 6,
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": 5,
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": 10
     },
     "witness_coverage": {
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": "required",
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": "required",
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": "required",
-      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "required"
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "required",
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": "required",
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": "required"
     },
     "nonvacuity": {
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": "∃ (c : ℝ) (d : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (π' : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ) (ω : ℕ → ℝ × Bool × ℝ) (u : ℝ), True",
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 ≤ p) (_ : p ≤ 1) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ) (T : ℝ) (_ : 0 ≤ T), True",
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (_ : d < c) (x₀ : ℕ × ℕ) (_ : OptimalSwitchingCurveForTwoQueuePolling.IsState x₀) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (π' : OptimalSwitchingCurveForTwoQueuePolling.Policy), True",
-      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (_ : d < c), True"
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (_ : d < c), True",
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": "∃ (p : ℝ) (c : ℝ) (d : ℝ) (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ), True",
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": "∃ (p : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (i : ℕ) (j : ℕ) (_ : 1 ≤ i) (oracle : ℚ → ℚ) (_ : ∀ (ε : ℚ), 0 < ε → |p - ↑(oracle ε)| < ↑ε) (δ : ℚ) (_ : 0 < δ), True"
     },
     "witnesses": {
       "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_comparison_witness"
+      ],
+      "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition": [
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness"
       ],
       "OptimalSwitchingCurveForTwoQueuePolling.customers_policy_independent": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.customers_policy_independent_witness"
       ],
       "OptimalSwitchingCurveForTwoQueuePolling.expectedCost_integrable": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_integrable_witness"
+      ],
+      "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation": [
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness"
       ],
       "OptimalSwitchingCurveForTwoQueuePolling.polling_switching_curve": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_switching_curve_witness"
@@ -1128,7 +1479,16 @@
       "OptimalSwitchingCurveForTwoQueuePolling.interceptK",
       "OptimalSwitchingCurveForTwoQueuePolling.curveW",
       "OptimalSwitchingCurveForTwoQueuePolling.gainH",
-      "OptimalSwitchingCurveForTwoQueuePolling.gridH"
+      "OptimalSwitchingCurveForTwoQueuePolling.gridH",
+      "OptimalSwitchingCurveForTwoQueuePolling.Certified",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTest",
+      "OptimalSwitchingCurveForTwoQueuePolling.offsetQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.gainQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.gridQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.treeQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick"
     ],
     "domain_model_surface": [
       "OptimalSwitchingCurveForTwoQueuePolling.stateAt",
@@ -1162,9 +1522,40 @@
       "OptimalSwitchingCurveForTwoQueuePolling.interceptK",
       "OptimalSwitchingCurveForTwoQueuePolling.curveW",
       "OptimalSwitchingCurveForTwoQueuePolling.gainH",
-      "OptimalSwitchingCurveForTwoQueuePolling.gridH"
+      "OptimalSwitchingCurveForTwoQueuePolling.gridH",
+      "OptimalSwitchingCurveForTwoQueuePolling.Certified",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial",
+      "OptimalSwitchingCurveForTwoQueuePolling.pollingTest",
+      "OptimalSwitchingCurveForTwoQueuePolling.offsetQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.gainQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.gridQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.treeQ",
+      "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick"
     ],
     "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
       {
         "file": "Challenge",
         "line": null,
@@ -1181,6 +1572,17 @@
         "line": null,
         "kind": "division_operator",
         "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost_comparison",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.averageCost_definition",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
@@ -1233,6 +1635,17 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.gridQ",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
         "declaration": "OptimalSwitchingCurveForTwoQueuePolling.interceptK",
         "details": [
           "HDiv.hDiv",
@@ -1243,10 +1656,43 @@
       {
         "file": "Challenge",
         "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.offsetQ",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
         "kind": "junk_value_api",
         "declaration": "OptimalSwitchingCurveForTwoQueuePolling.optCost",
         "details": [
           "iInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.pollingTest",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "OptimalSwitchingCurveForTwoQueuePolling.polling_approximation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
         ],
         "source": "kernel"
       },
@@ -1318,6 +1764,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pathLaw_fails",
         "statement": "(OptimalSwitchingCurveForTwoQueuePolling.pathLaw (1 / 4)) ((↑{0, 1}).pi fun (x : ℕ) => Set.univ ×ˢ {true} ×ˢ Set.univ) ≠ ENNReal.ofReal (1 / 4)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick 2 ≠ 1 / 2"
       },
       {
         "axioms": [
@@ -1436,11 +1896,39 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Policy"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness",
+        "statement": "∃ (x : ℝ) (x : ℝ) (x : ℝ) (x : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x : ℕ × ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy",
           "OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy.busyProb"
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stationaryPolicy_holds",
         "statement": "∃ (π : OptimalSwitchingCurveForTwoQueuePolling.StationaryPolicy), π.busyProb (1, 0) = 1 / 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.gainQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.gainQ (1 / 4) (1 / 2) = 2 / 3"
       },
       {
         "axioms": [
@@ -1455,6 +1943,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_fails",
         "statement": "OptimalSwitchingCurveForTwoQueuePolling.rootT (2 / 5) ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.offsetQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.offsetQ (1 / 2) ≠ 1"
       },
       {
         "axioms": [
@@ -1491,12 +1993,54 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.treeQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.treeQ (1 / 4) (3 / 4) 1 (2, 1) ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "affirmative",
         "constants": [
           "OptimalSwitchingCurveForTwoQueuePolling.Policy"
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_integrable_witness",
         "statement": "∃ (p : ℝ) (x : ℝ) (x : ℝ) (_ : 0 ≤ p) (_ : p ≤ 1) (x : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x : ℕ × ℕ) (T : ℝ) (_ : 0 ≤ T), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Certified"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.Certified 0 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.gridQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.gridQ (1 / 4) 1 ≠ 1"
       },
       {
         "axioms": [
@@ -1577,6 +2121,60 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.offsetQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.offsetQ (1 / 2) = 17 / 16"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.treeQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.treeQ (1 / 4) (3 / 4) 1 (2, 1) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness",
+        "statement": "∃ (p : ℝ) (_ : 0 < p) (_ : p < 1 / 2) (i : ℕ) (x : ℕ) (_ : 1 ≤ i) (oracle : ℚ → ℚ) (_ : ∀ (ε : ℚ), 0 < ε → |p - ↑(oracle ε)| < ↑ε) (δ : ℚ) (_ : 0 < δ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ 2 (1 / 2) 1 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "OptimalSwitchingCurveForTwoQueuePolling.rootT"
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_holds",
@@ -1603,11 +2201,10 @@
         "bad_axioms": [],
         "class": "negative",
         "constants": [
-          "OptimalSwitchingCurveForTwoQueuePolling.stateAfter",
-          "OptimalSwitchingCurveForTwoQueuePolling.constPolicy"
+          "OptimalSwitchingCurveForTwoQueuePolling.Certified"
         ],
-        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_fails",
-        "statement": "OptimalSwitchingCurveForTwoQueuePolling.stateAfter (OptimalSwitchingCurveForTwoQueuePolling.constPolicy false) (1, 0) (fun (x : ℕ) => (1, true, 0)) 3 ≠ (2, 2)"
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails",
+        "statement": "¬OptimalSwitchingCurveForTwoQueuePolling.Certified 0 1 1"
       },
       {
         "axioms": [
@@ -1623,6 +2220,21 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isEventuallyPeriodic_holds",
         "statement": "(OptimalSwitchingCurveForTwoQueuePolling.IsEventuallyPeriodic fun (j : ℕ) => j / 2) ∧ OptimalSwitchingCurveForTwoQueuePolling.IsEventuallyPeriodic (OptimalSwitchingCurveForTwoQueuePolling.staircase 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.stateAfter",
+          "OptimalSwitchingCurveForTwoQueuePolling.constPolicy"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.stateAfter (OptimalSwitchingCurveForTwoQueuePolling.constPolicy false) (1, 0) (fun (x : ℕ) => (1, true, 0)) 3 ≠ (2, 2)"
       },
       {
         "axioms": [
@@ -1649,6 +2261,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridH_holds",
         "statement": "OptimalSwitchingCurveForTwoQueuePolling.gridH (2 / 5) 0 = 0 ∧ OptimalSwitchingCurveForTwoQueuePolling.gridH (2 / 5) 1 = 5 / 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.pollingTest"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.pollingTest 1 0 1 0 1 2 1 0 0 1 0 1 0 0 0 ≠ true"
       },
       {
         "axioms": [
@@ -1707,6 +2333,20 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tick 1 = 1 / 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "OptimalSwitchingCurveForTwoQueuePolling.expectedCost",
@@ -1714,6 +2354,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_fails",
         "statement": "OptimalSwitchingCurveForTwoQueuePolling.expectedCost 1 1 0 (OptimalSwitchingCurveForTwoQueuePolling.constPolicy false) (1, 0) 5 ≠ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial (fun (x : ℚ) => 1 / 4) 1 0 1 0 ≠ some (0, 0, 0)"
       },
       {
         "axioms": [
@@ -1758,6 +2412,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_holds",
         "statement": "OptimalSwitchingCurveForTwoQueuePolling.expectedCost 1 1 0 (OptimalSwitchingCurveForTwoQueuePolling.constPolicy false) (1, 0) 5 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.Approx.tailQ 2 (1 / 2) 1 0 = 8"
       },
       {
         "axioms": [
@@ -1968,12 +2636,10 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "OptimalSwitchingCurveForTwoQueuePolling.Policy",
-          "OptimalSwitchingCurveForTwoQueuePolling.Policy.act",
-          "OptimalSwitchingCurveForTwoQueuePolling.onceBusy"
+          "OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom"
         ],
-        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_holds",
-        "statement": "(∃ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy), ∀ (x₀ x : ℕ × ℕ) (e : Fin (1 + 1) → ℝ × Bool × ℝ), π.act 1 x₀ x e = true ↔ (e 0).2.2 < 1 / 2) ∧ (OptimalSwitchingCurveForTwoQueuePolling.onceBusy.act 0 (1, 0) (1, 0) fun (x : Fin (0 + 1)) => (1, true, 0)) = true"
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_holds",
+        "statement": "∀ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom 0 1 0 π x₀"
       },
       {
         "axioms": [
@@ -1984,10 +2650,12 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom"
+          "OptimalSwitchingCurveForTwoQueuePolling.Policy",
+          "OptimalSwitchingCurveForTwoQueuePolling.Policy.act",
+          "OptimalSwitchingCurveForTwoQueuePolling.onceBusy"
         ],
-        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_holds",
-        "statement": "∀ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy) (x₀ : ℕ × ℕ), OptimalSwitchingCurveForTwoQueuePolling.MinimizesFrom 0 1 0 π x₀"
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_holds",
+        "statement": "(∃ (π : OptimalSwitchingCurveForTwoQueuePolling.Policy), ∀ (x₀ x : ℕ × ℕ) (e : Fin (1 + 1) → ℝ × Bool × ℝ), π.act 1 x₀ x e = true ↔ (e 0).2.2 < 1 / 2) ∧ (OptimalSwitchingCurveForTwoQueuePolling.onceBusy.act 0 (1, 0) (1, 0) fun (x : Fin (0 + 1)) => (1, true, 0)) = true"
       },
       {
         "axioms": [
@@ -2047,6 +2715,20 @@
         "statement": "OptimalSwitchingCurveForTwoQueuePolling.optCost 0 (2, 1) ≠ ⊤"
       },
       {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.gridQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.gridQ (1 / 4) 1 = 4 / 3"
+      },
+      {
         "axioms": [],
         "bad_axioms": [],
         "class": "negative",
@@ -2078,6 +2760,20 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.pollingTest"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds",
+        "statement": "∃ (L : ℚ) (U : ℚ) (a : ℚ) (θ : ℚ) (n : ℕ) (l : ℚ) (u : ℚ) (v : ℚ) (w : ℚ) (d : ℚ) (y : ℚ) (z : ℚ), OptimalSwitchingCurveForTwoQueuePolling.pollingTest 1 0 1 L U a θ n l u v w d y z = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "OptimalSwitchingCurveForTwoQueuePolling.slopeS"
@@ -2099,6 +2795,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_fails",
         "statement": "(OptimalSwitchingCurveForTwoQueuePolling.onceBusy.act 3 (1, 0) (2, 2) fun (x : Fin (3 + 1)) => (1, true, 0)) ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.pollingTrial"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds",
+        "statement": "∃ (k : ℕ) (d : ℚ) (y : ℚ) (z : ℚ), OptimalSwitchingCurveForTwoQueuePolling.pollingTrial (fun (x : ℚ) => 1 / 4) 1 0 1 k = some (d, y, z)"
       },
       {
         "axioms": [
@@ -2145,6 +2855,20 @@
         ],
         "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails",
         "statement": "((OptimalSwitchingCurveForTwoQueuePolling.constStationary (1 / 3) OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails._proof_1 OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails._proof_2).toPolicy.act 0 (1, 0) (1, 0) fun (x : Fin (0 + 1)) => (1, true, 1 / 2)) ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "OptimalSwitchingCurveForTwoQueuePolling.gainQ"
+        ],
+        "name": "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails",
+        "statement": "OptimalSwitchingCurveForTwoQueuePolling.gainQ (1 / 4) (1 / 2) ≠ 1 / 2"
       },
       {
         "axioms": [
@@ -2306,6 +3030,7 @@
       "affirmative": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.arrive_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.curveW_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.diffD_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.emptyCost_holds",
@@ -2314,7 +3039,9 @@
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventTime_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainH_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridH_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.hasUniformTieRule_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.interceptK_between",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.interceptK_holds",
@@ -2324,8 +3051,11 @@
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isOptimalAction_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isState_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.optCost_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pathLaw_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.serve_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.slopeS_holds",
@@ -2333,13 +3063,17 @@
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.staircase_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAt_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.takesOptimalAction_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_holds",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.value_holds"
       ],
       "negative": [
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.arrive_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.curveW_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.diffD_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.emptyCost_fails",
@@ -2348,7 +3082,9 @@
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventTime_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainH_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridH_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.hasUniformTieRule_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.interceptK_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isAffineThreshold_fails",
@@ -2357,16 +3093,22 @@
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isOptimalAction_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isState_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.optCost_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pathLaw_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.serve_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.slopeS_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.staircase_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAt_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.takesOptimalAction_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails",
+        "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails",
         "OptimalSwitchingCurveForTwoQueuePolling.Sanity.value_fails"
       ]
     }
@@ -2374,19 +3116,24 @@
   "target": "OptimalSwitchingCurveForTwoQueuePolling",
   "spec_file": "Challenge.lean",
   "sanity_file": "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean",
-  "source_files": 33,
-  "sources_sha256": "e62f601a197b6b9884bb357031f97d960d8f485a515f77f42d3286f468fa16c9",
+  "source_files": 40,
+  "sources_sha256": "06523d5563081e2423aafcc7afee5e22b9ab0d69d2993c1ba77cfe9b6468a9e8",
   "per_file_sha256": {
-    "OptimalSwitchingCurveForTwoQueuePolling.lean": "edb574cfd91907e4d9e3a9ae598e3aaff6386c606716cbfcd8ecc7cf91483052",
+    "OptimalSwitchingCurveForTwoQueuePolling.lean": "da46225cf84c6046db67befb158336466d503e455e3faee063b910de00969b21",
     "OptimalSwitchingCurveForTwoQueuePolling/Affine.lean": "7cc6d7b8583c612bd41348031c8793a2b2ab8cf241447e4df494758174e3288e",
-    "OptimalSwitchingCurveForTwoQueuePolling/Asymptote.lean": "f3e08827503405a2a9e73c4b648f017909bb77bf999da73d6120893408a679a2",
-    "OptimalSwitchingCurveForTwoQueuePolling/Curve.lean": "002cc3a5a1b0440b56e45a083651555f7e4f0280a29253e21b563e9282a3935a",
-    "OptimalSwitchingCurveForTwoQueuePolling/Defs.lean": "2a09e62eef3db5ac1a7b94d117fea4ee82e418ea8abffd3e6f2a65189a450053",
-    "OptimalSwitchingCurveForTwoQueuePolling/Degenerate.lean": "faacbc32c8c3568b9cb9f519259f5a1013a829376db0b604e4f4ea6fcdef298b",
-    "OptimalSwitchingCurveForTwoQueuePolling/Drift.lean": "d919661a6fe6429b6c50278dc2e0b3203b3122d3395bed4505d39c5decd6f173",
+    "OptimalSwitchingCurveForTwoQueuePolling/Approximation.lean": "179eb96ef7afa08ebf5315e49a6db5222d20c13328c084be5f164310621b17da",
+    "OptimalSwitchingCurveForTwoQueuePolling/Asymptote.lean": "49f97f64b381afb81b7062120d0e93d5de80148e619f9dfb5e105f44b1b4d0c3",
+    "OptimalSwitchingCurveForTwoQueuePolling/Bounds.lean": "07041102d750d2971a8619b5df5086f74b47710fe49cc289bccc0f4edb356019",
+    "OptimalSwitchingCurveForTwoQueuePolling/Certificates.lean": "7191c980c49d101b101f94b832264e4cb1453691f76529d4e740fd99f6f8fa3c",
+    "OptimalSwitchingCurveForTwoQueuePolling/Curve.lean": "f3b671a85606d9cd23f76cacd7f4ba45692a5b8d551fb97afcab5128740386a9",
+    "OptimalSwitchingCurveForTwoQueuePolling/Defs.lean": "04947988f3ac889bab91362bc2bba95158643ff0b91e0b7a172e8e3916f51df3",
+    "OptimalSwitchingCurveForTwoQueuePolling/Degenerate.lean": "3a5bccbc1204f46d02068ff7d628ae606edf9ad70683bf1eece9982f15e03dcd",
+    "OptimalSwitchingCurveForTwoQueuePolling/Drift.lean": "c30a120031aa097957dd4379059c0afad609065cb7e4594eb768430a9b644c80",
     "OptimalSwitchingCurveForTwoQueuePolling/Dynkin.lean": "8c67466b0f1fe269dc7fd721d7ed1e117b0c57a409d948a94cb212a80690d91b",
+    "OptimalSwitchingCurveForTwoQueuePolling/Enclosures.lean": "385d3b76d529bee04f6ff80a2acf1fc47bbd9b6e582fbbdd9e7eace637a7b4e5",
     "OptimalSwitchingCurveForTwoQueuePolling/Fluid.lean": "e2e6a27ca427ede8db489cb00252c5cfc4fd56b83cfc15498f38b7aef5b9621f",
     "OptimalSwitchingCurveForTwoQueuePolling/Gain.lean": "81c91e488d27669fc5354d3da07876d43b80cc15ab124506edea80ab4e865bd0",
+    "OptimalSwitchingCurveForTwoQueuePolling/Horizon.lean": "3ce4d34fb0b664de857319e6889163203cf559e31f7b54772fe8f481858d29b4",
     "OptimalSwitchingCurveForTwoQueuePolling/Iterate.lean": "461742863453dccf945f8ece381e8e002ea84f80776a8fded7314c4013a5fb16",
     "OptimalSwitchingCurveForTwoQueuePolling/Kernel.lean": "02ffa47202d6c0c943f27cfae65f9d555f87f571ad3b02f5ba5b84440d5037df",
     "OptimalSwitchingCurveForTwoQueuePolling/Lattice.lean": "b64b98fc41c2cdf7ce42bf0e44db6930d20a3a9bc8d56fbe513c4f7d7a374745",
@@ -2395,34 +3142,41 @@
     "OptimalSwitchingCurveForTwoQueuePolling/LoadB.lean": "8f13de2b4bd179f3a1df63429107c65a5c1a9e423233e867f179003e3b1b796e",
     "OptimalSwitchingCurveForTwoQueuePolling/Loads.lean": "f9f386a98aa8307972d8307821ed4de216dbf0a1ab69fa68aae7086285b61ace",
     "OptimalSwitchingCurveForTwoQueuePolling/LongRun.lean": "c93307c8da7359ada15f8362fa196ef312cb4b93f7e95be655600a5723005f0c",
-    "OptimalSwitchingCurveForTwoQueuePolling/Main.lean": "c3d39272832719d2915b8bcff432973ec8dca3a6f86c7a3db156a33d9fb6bbbb",
+    "OptimalSwitchingCurveForTwoQueuePolling/Main.lean": "12c6d81b824db40c5f9ccda0532fd04f7f572e093a9192b078ccd775fc9b6a85",
     "OptimalSwitchingCurveForTwoQueuePolling/Moments.lean": "4837a1ddc1e29d7082a177bd1b243554ec7544f0e8c5da155655bba2f49632cb",
     "OptimalSwitchingCurveForTwoQueuePolling/Optimal.lean": "05056f99bac02d9205fd1fb12080b567120ef8da9dfb55f5d572760c18b39321",
-    "OptimalSwitchingCurveForTwoQueuePolling/PathLaw.lean": "fee7f0d4b6567efb1f8a7714d46567dee7ef21a27ae9eccd8f5f2c60cf15035f",
+    "OptimalSwitchingCurveForTwoQueuePolling/PathLaw.lean": "0078611da76d00e785fddd58544eb43e611b5985f471bce31e51b93544765bbc",
     "OptimalSwitchingCurveForTwoQueuePolling/Policies.lean": "95628cfe4dccaa0e69a624845d889b08ee092786fc0e6c129a9cf116f06a9f0d",
     "OptimalSwitchingCurveForTwoQueuePolling/Potential.lean": "c6dbcdb9d36bf100fb76da7c09f23abd65175b99039fccaea1197be37214d349",
+    "OptimalSwitchingCurveForTwoQueuePolling/Queries.lean": "fa7e475238b3a52588bad04f56fed2aaffebb7fe06f01969041bc79b5c725823",
     "OptimalSwitchingCurveForTwoQueuePolling/Renewal.lean": "9d8721e2f4cbaf056249f03e6e943513648bfa65f802958781ef52dab8b2b73a",
-    "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean": "44b8e27e9524c090dd4ed7ddaf2051fce67a7e0b0572339b42e2f82c28eb64c5",
+    "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean": "195dd2c1fb74b48dd55f4e79c5860717f62215f788064fd4621d4edb2b8fa0e0",
     "OptimalSwitchingCurveForTwoQueuePolling/Shape.lean": "a129442a6d7eff29f050a37422b66aeee5cfeb122bb19d40aa4dac5318cec9ce",
-    "OptimalSwitchingCurveForTwoQueuePolling/Switch.lean": "d5da44ae6fcc4fe01d461e3e6a4da2d6670721b2429defcc081ac43d8c3bb5c8",
+    "OptimalSwitchingCurveForTwoQueuePolling/Switch.lean": "915de28495baa67111c293a8291aed70cdc9c1d0f786915a1851a8c682bbb8d6",
     "OptimalSwitchingCurveForTwoQueuePolling/Table.lean": "86f5061f91221b26a2f19c268fc884af563740b729a0776bc8d82c5d0f2dc03b",
+    "OptimalSwitchingCurveForTwoQueuePolling/Tie.lean": "89d8c412e3ca0aaf55006576fc5dd3f8358d4c6d85f7c02fb79711db022889b8",
     "OptimalSwitchingCurveForTwoQueuePolling/Trials.lean": "b39d1f6fc548e03d87a33044eb18d2a8473880ad77896e59d71935f9a2ceb50e",
     "OptimalSwitchingCurveForTwoQueuePolling/Value.lean": "1865007904551e00c353a4d7bf8c0d4d8dea5251b7d7f47c0ff098ded1d4b1a8",
     "OptimalSwitchingCurveForTwoQueuePolling/Values.lean": "9cb01e3ec861b9e65dc9153717f2e98f37d6d88089049701ef730f3d9319edff",
-    "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean": "04813bf93f256be815bcbe6adf9101da6397a842587e9b8ab38e75faabbd6e32"
+    "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean": "333fadab2265eb91b09db49b31039253017b4481213dc09a24cdba5c2f901d9c"
   },
   "inputs_sha256": {
-    "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean": "04813bf93f256be815bcbe6adf9101da6397a842587e9b8ab38e75faabbd6e32",
-    "OptimalSwitchingCurveForTwoQueuePolling.lean": "edb574cfd91907e4d9e3a9ae598e3aaff6386c606716cbfcd8ecc7cf91483052",
+    "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean": "333fadab2265eb91b09db49b31039253017b4481213dc09a24cdba5c2f901d9c",
+    "OptimalSwitchingCurveForTwoQueuePolling.lean": "da46225cf84c6046db67befb158336466d503e455e3faee063b910de00969b21",
     "OptimalSwitchingCurveForTwoQueuePolling/Affine.lean": "7cc6d7b8583c612bd41348031c8793a2b2ab8cf241447e4df494758174e3288e",
-    "OptimalSwitchingCurveForTwoQueuePolling/Asymptote.lean": "f3e08827503405a2a9e73c4b648f017909bb77bf999da73d6120893408a679a2",
-    "OptimalSwitchingCurveForTwoQueuePolling/Curve.lean": "002cc3a5a1b0440b56e45a083651555f7e4f0280a29253e21b563e9282a3935a",
-    "OptimalSwitchingCurveForTwoQueuePolling/Defs.lean": "2a09e62eef3db5ac1a7b94d117fea4ee82e418ea8abffd3e6f2a65189a450053",
-    "OptimalSwitchingCurveForTwoQueuePolling/Degenerate.lean": "faacbc32c8c3568b9cb9f519259f5a1013a829376db0b604e4f4ea6fcdef298b",
-    "OptimalSwitchingCurveForTwoQueuePolling/Drift.lean": "d919661a6fe6429b6c50278dc2e0b3203b3122d3395bed4505d39c5decd6f173",
+    "OptimalSwitchingCurveForTwoQueuePolling/Approximation.lean": "179eb96ef7afa08ebf5315e49a6db5222d20c13328c084be5f164310621b17da",
+    "OptimalSwitchingCurveForTwoQueuePolling/Asymptote.lean": "49f97f64b381afb81b7062120d0e93d5de80148e619f9dfb5e105f44b1b4d0c3",
+    "OptimalSwitchingCurveForTwoQueuePolling/Bounds.lean": "07041102d750d2971a8619b5df5086f74b47710fe49cc289bccc0f4edb356019",
+    "OptimalSwitchingCurveForTwoQueuePolling/Certificates.lean": "7191c980c49d101b101f94b832264e4cb1453691f76529d4e740fd99f6f8fa3c",
+    "OptimalSwitchingCurveForTwoQueuePolling/Curve.lean": "f3b671a85606d9cd23f76cacd7f4ba45692a5b8d551fb97afcab5128740386a9",
+    "OptimalSwitchingCurveForTwoQueuePolling/Defs.lean": "04947988f3ac889bab91362bc2bba95158643ff0b91e0b7a172e8e3916f51df3",
+    "OptimalSwitchingCurveForTwoQueuePolling/Degenerate.lean": "3a5bccbc1204f46d02068ff7d628ae606edf9ad70683bf1eece9982f15e03dcd",
+    "OptimalSwitchingCurveForTwoQueuePolling/Drift.lean": "c30a120031aa097957dd4379059c0afad609065cb7e4594eb768430a9b644c80",
     "OptimalSwitchingCurveForTwoQueuePolling/Dynkin.lean": "8c67466b0f1fe269dc7fd721d7ed1e117b0c57a409d948a94cb212a80690d91b",
+    "OptimalSwitchingCurveForTwoQueuePolling/Enclosures.lean": "385d3b76d529bee04f6ff80a2acf1fc47bbd9b6e582fbbdd9e7eace637a7b4e5",
     "OptimalSwitchingCurveForTwoQueuePolling/Fluid.lean": "e2e6a27ca427ede8db489cb00252c5cfc4fd56b83cfc15498f38b7aef5b9621f",
     "OptimalSwitchingCurveForTwoQueuePolling/Gain.lean": "81c91e488d27669fc5354d3da07876d43b80cc15ab124506edea80ab4e865bd0",
+    "OptimalSwitchingCurveForTwoQueuePolling/Horizon.lean": "3ce4d34fb0b664de857319e6889163203cf559e31f7b54772fe8f481858d29b4",
     "OptimalSwitchingCurveForTwoQueuePolling/Iterate.lean": "461742863453dccf945f8ece381e8e002ea84f80776a8fded7314c4013a5fb16",
     "OptimalSwitchingCurveForTwoQueuePolling/Kernel.lean": "02ffa47202d6c0c943f27cfae65f9d555f87f571ad3b02f5ba5b84440d5037df",
     "OptimalSwitchingCurveForTwoQueuePolling/Lattice.lean": "b64b98fc41c2cdf7ce42bf0e44db6930d20a3a9bc8d56fbe513c4f7d7a374745",
@@ -2431,17 +3185,19 @@
     "OptimalSwitchingCurveForTwoQueuePolling/LoadB.lean": "8f13de2b4bd179f3a1df63429107c65a5c1a9e423233e867f179003e3b1b796e",
     "OptimalSwitchingCurveForTwoQueuePolling/Loads.lean": "f9f386a98aa8307972d8307821ed4de216dbf0a1ab69fa68aae7086285b61ace",
     "OptimalSwitchingCurveForTwoQueuePolling/LongRun.lean": "c93307c8da7359ada15f8362fa196ef312cb4b93f7e95be655600a5723005f0c",
-    "OptimalSwitchingCurveForTwoQueuePolling/Main.lean": "c3d39272832719d2915b8bcff432973ec8dca3a6f86c7a3db156a33d9fb6bbbb",
+    "OptimalSwitchingCurveForTwoQueuePolling/Main.lean": "12c6d81b824db40c5f9ccda0532fd04f7f572e093a9192b078ccd775fc9b6a85",
     "OptimalSwitchingCurveForTwoQueuePolling/Moments.lean": "4837a1ddc1e29d7082a177bd1b243554ec7544f0e8c5da155655bba2f49632cb",
     "OptimalSwitchingCurveForTwoQueuePolling/Optimal.lean": "05056f99bac02d9205fd1fb12080b567120ef8da9dfb55f5d572760c18b39321",
-    "OptimalSwitchingCurveForTwoQueuePolling/PathLaw.lean": "fee7f0d4b6567efb1f8a7714d46567dee7ef21a27ae9eccd8f5f2c60cf15035f",
+    "OptimalSwitchingCurveForTwoQueuePolling/PathLaw.lean": "0078611da76d00e785fddd58544eb43e611b5985f471bce31e51b93544765bbc",
     "OptimalSwitchingCurveForTwoQueuePolling/Policies.lean": "95628cfe4dccaa0e69a624845d889b08ee092786fc0e6c129a9cf116f06a9f0d",
     "OptimalSwitchingCurveForTwoQueuePolling/Potential.lean": "c6dbcdb9d36bf100fb76da7c09f23abd65175b99039fccaea1197be37214d349",
+    "OptimalSwitchingCurveForTwoQueuePolling/Queries.lean": "fa7e475238b3a52588bad04f56fed2aaffebb7fe06f01969041bc79b5c725823",
     "OptimalSwitchingCurveForTwoQueuePolling/Renewal.lean": "9d8721e2f4cbaf056249f03e6e943513648bfa65f802958781ef52dab8b2b73a",
-    "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean": "44b8e27e9524c090dd4ed7ddaf2051fce67a7e0b0572339b42e2f82c28eb64c5",
+    "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean": "195dd2c1fb74b48dd55f4e79c5860717f62215f788064fd4621d4edb2b8fa0e0",
     "OptimalSwitchingCurveForTwoQueuePolling/Shape.lean": "a129442a6d7eff29f050a37422b66aeee5cfeb122bb19d40aa4dac5318cec9ce",
-    "OptimalSwitchingCurveForTwoQueuePolling/Switch.lean": "d5da44ae6fcc4fe01d461e3e6a4da2d6670721b2429defcc081ac43d8c3bb5c8",
+    "OptimalSwitchingCurveForTwoQueuePolling/Switch.lean": "915de28495baa67111c293a8291aed70cdc9c1d0f786915a1851a8c682bbb8d6",
     "OptimalSwitchingCurveForTwoQueuePolling/Table.lean": "86f5061f91221b26a2f19c268fc884af563740b729a0776bc8d82c5d0f2dc03b",
+    "OptimalSwitchingCurveForTwoQueuePolling/Tie.lean": "89d8c412e3ca0aaf55006576fc5dd3f8358d4c6d85f7c02fb79711db022889b8",
     "OptimalSwitchingCurveForTwoQueuePolling/Trials.lean": "b39d1f6fc548e03d87a33044eb18d2a8473880ad77896e59d71935f9a2ceb50e",
     "OptimalSwitchingCurveForTwoQueuePolling/Value.lean": "1865007904551e00c353a4d7bf8c0d4d8dea5251b7d7f47c0ff098ded1d4b1a8",
     "OptimalSwitchingCurveForTwoQueuePolling/Values.lean": "9cb01e3ec861b9e65dc9153717f2e98f37d6d88089049701ef730f3d9319edff",
@@ -2450,8 +3206,8 @@
   },
   "per_file_code_signatures": {
     "OptimalSwitchingCurveForTwoQueuePolling.lean": {
-      "code_sha256": "7935da09121ede224921b9ddb49127ea88a8ade229c4ff40a1c174e956fdda6b",
-      "code_lines": 7,
+      "code_sha256": "dd819d47306a71d401cd7480998d9183def440873f15528963e775121241e070",
+      "code_lines": 9,
       "doc_slots": [],
       "has_guard_msgs": false,
       "unclosed_comment": false,
@@ -2508,6 +3264,40 @@
         ],
         [
           177,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptimalSwitchingCurveForTwoQueuePolling/Approximation.lean": {
+      "code_sha256": "14a64a17569da787c01940748ecc22d2fff979d40e06783ebc4259997b5a28b6",
+      "code_lines": 148,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
           false,
           "decl_doc"
         ]
@@ -2577,6 +3367,84 @@
         ],
         [
           280,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptimalSwitchingCurveForTwoQueuePolling/Bounds.lean": {
+      "code_sha256": "cfb616807689c3427e1eca5e82dd9aa3388fcde7fc22963f8a86404640cb3802",
+      "code_lines": 109,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptimalSwitchingCurveForTwoQueuePolling/Certificates.lean": {
+      "code_sha256": "2f8b4baa380266ab8fc35641c2ed1b495044dbfde7bce69d189af42bf7d728ef",
+      "code_lines": 272,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
           false,
           "decl_doc"
         ]
@@ -3080,6 +3948,70 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "OptimalSwitchingCurveForTwoQueuePolling/Enclosures.lean": {
+      "code_sha256": "acaf631f4ecca9abfee880b89f6345d40d77c2b9f0eed519f64e2d554c03fdf2",
+      "code_lines": 156,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "OptimalSwitchingCurveForTwoQueuePolling/Fluid.lean": {
       "code_sha256": "ea7efb6ebd45dc505a52d9870083c90fe3df4091d0b6e9192c714b8037d2ab67",
       "code_lines": 250,
@@ -3190,6 +4122,50 @@
         ],
         [
           303,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptimalSwitchingCurveForTwoQueuePolling/Horizon.lean": {
+      "code_sha256": "206db9fe35068bb0ea3df26b61564f07302c8564c075d5aa482efb934b56d99b",
+      "code_lines": 232,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
           false,
           "decl_doc"
         ]
@@ -3646,31 +4622,41 @@
       "unclosed_string": false
     },
     "OptimalSwitchingCurveForTwoQueuePolling/Main.lean": {
-      "code_sha256": "eb38b6170ff182b6c51cbfd643932e90bd52f67fa12e05a730e0a4daefad10ab",
-      "code_lines": 165,
+      "code_sha256": "c3e37e152297f949340f5c6d7c5450178032d96f3e7e6768f0b20bc360ad0a1f",
+      "code_lines": 200,
       "doc_slots": [
         [
-          2,
+          3,
           false,
           "mod_doc"
         ],
         [
-          6,
+          7,
           false,
           "decl_doc"
         ],
         [
-          17,
+          18,
           false,
           "decl_doc"
         ],
         [
-          35,
+          36,
           false,
           "decl_doc"
         ],
         [
-          43,
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
           false,
           "decl_doc"
         ]
@@ -4079,6 +5065,30 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "OptimalSwitchingCurveForTwoQueuePolling/Queries.lean": {
+      "code_sha256": "578ca2f2befaafe16ec5f7e72cc1f0384df495b29a48e423808201a1f92040cd",
+      "code_lines": 89,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "OptimalSwitchingCurveForTwoQueuePolling/Renewal.lean": {
       "code_sha256": "bf06b894c45a14cee68884009e8368debc0de1fada62f626ce02b49b64b7116e",
       "code_lines": 231,
@@ -4134,8 +5144,8 @@
       "unclosed_string": false
     },
     "OptimalSwitchingCurveForTwoQueuePolling/Sanity.lean": {
-      "code_sha256": "dad010fe0b736246b9d3e20fd9557d46d42ac190f09f0b76acad226a61ae9bd1",
-      "code_lines": 286,
+      "code_sha256": "41d3f74c5afce34cdae4d950d9e7248b6850527e347fef71277c47dab7c7a530",
+      "code_lines": 321,
       "doc_slots": [
         [
           6,
@@ -4296,6 +5306,11 @@
           282,
           false,
           "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -4473,6 +5488,20 @@
           104,
           false,
           "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OptimalSwitchingCurveForTwoQueuePolling/Tie.lean": {
+      "code_sha256": "d3a6e10b91b95347a7c4957fe7beb03b8b90c9970f62f5a08fcdd22cf7474ecb",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -4772,8 +5801,8 @@
       "unclosed_string": false
     },
     "OptimalSwitchingCurveForTwoQueuePolling/Verify.lean": {
-      "code_sha256": "62eb14ccb74c90dd3929265ebe19f0fc21c88da2213ae9c83d8911361bb1aacd",
-      "code_lines": 741,
+      "code_sha256": "1787b740404177cf2eaf4df3eb49539a5ad2b1a84e41f1340602c5fe82bbba95",
+      "code_lines": 806,
       "doc_slots": [
         [
           2,
@@ -4801,6 +5830,7 @@
     "spec_file": "Challenge.lean",
     "theorems": [
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pathLaw_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isOptimalAction_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_switching_curve_witness",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.value_fails",
@@ -4809,29 +5839,44 @@
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.curveW_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.staircase_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_definition_witness",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stationaryPolicy_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventTime_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventCount_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_integrable_witness",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pathLaw_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.optCost_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.customers_policy_independent_witness",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.slopeS_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.staircase_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.offsetQ_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.treeQ_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.polling_approximation_witness",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.rootT_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isState_holds",
-      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.certified_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isEventuallyPeriodic_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stateAfter_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isState_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridH_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.slopeS_irrational",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.takesOptimalAction_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.hasUniformTieRule_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tick_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isEventuallyPeriodic_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.expectedCost_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.tailQ_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isAffineThreshold_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isOptimalAction_fails",
@@ -4846,19 +5891,23 @@
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.averageCost_comparison_witness",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainH_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.stationaryPolicy_fails",
-      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_holds",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.interceptK_between",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.curveW_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.diffD_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.optCost_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gridQ_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.serve_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.minimizesFrom_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTest_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.slopeS_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.policy_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.pollingTrial_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventLaw_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.emptyCost_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_fails",
+      "OptimalSwitchingCurveForTwoQueuePolling.Sanity.gainQ_fails",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.isFluidRule_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.eventCount_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.interceptK_fails",
@@ -4871,9 +5920,9 @@
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.toPolicy_holds",
       "OptimalSwitchingCurveForTwoQueuePolling.Sanity.takesOptimalAction_fails"
     ],
-    "nonvacuous_witnesses": 4,
-    "positive_tests": 32,
-    "negative_tests": 30,
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 41,
+    "negative_tests": 39,
     "errors": []
   }
 }
