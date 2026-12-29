@@ -1,8 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit
-    asymptote
+  name: "Optimal switching curve for two-queue polling"
   description: In a symmetric two-queue system with exhaustive service, each arrival joins the busy queue
     (length i, being served) or the idle one (length j), at cost rate c i + d j with c > d. Events are
     arrivals with probability p and services with probability 1 - p. For every real 0 < p < 1/2, Lean 4
@@ -28,8 +27,7 @@ classification:
     - 60K25
     - 90C40
 sources:
-  - title: The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit
-      asymptote
+  - title: "Optimal switching curve for two-queue polling"
     authors:
       - Tyler B. Hughes
     id: "https://doi.org/10.5281/zenodo.25628297"

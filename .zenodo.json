@@ -1,5 +1,5 @@
 {
-  "title": "The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit asymptote (Lean 4 formalization)",
+  "title": "Optimal switching curve for two-queue polling",
   "upload_type": "software",
   "description": "In a symmetric two-queue system with exhaustive service, each arrival joins the busy queue (length i, being served) or the idle one (length j), at cost rate c i + d j with c > d. Events are arrivals with probability p and services with probability 1 - p. For every real 0 < p < 1/2, Lean 4 proves that a strictly increasing switching curve W(j) = s j + K + o(1), with explicit s and K, gives the optimal action. It determines when the integer staircase is eventually periodic up to translation and when the fluid rule, with suitable ties, is optimal at all but finitely many states. No affine threshold policy with a uniform tie rule minimizes long-run average cost when p > p* (about 0.3254). For p = m/(m^2+1) with an integer m >= 2, some affine threshold policy minimizes it if and only if m >= 3. All 6 compared theorems are proved with no external hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/optimal-switching-curve-for-two-queue-polling",
   "creators": [

@@ -1,4 +1,4 @@
-# The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit asymptote (Lean 4)
+# Optimal switching curve for two-queue polling (Lean 4)
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

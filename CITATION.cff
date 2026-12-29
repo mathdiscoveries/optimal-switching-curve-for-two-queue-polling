@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The optimal routing rule in two-queue exhaustive polling is a switching curve with an explicit asymptote (Lean 4 formalization)"
+title: "Optimal switching curve for two-queue polling (Lean 4 formalization)"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:
