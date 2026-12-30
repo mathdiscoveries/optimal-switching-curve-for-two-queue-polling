@@ -16,7 +16,7 @@ public import Mathlib.Probability.ProductMeasure
 /-!
 # Two-queue exhaustive polling with controlled arrivals: the definitions
 
-These are the definitions of `Challenge.lean`, repeated word for word so that the proofs can use
+These are the 32 model definitions of `Challenge.lean`, repeated word for word so that the proofs can use
 them. The comments there explain each one.
 -/
 

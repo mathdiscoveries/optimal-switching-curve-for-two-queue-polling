@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "control-opt",
-  "sources_sha256": "06523d5563081e2423aafcc7afee5e22b9ab0d69d2993c1ba77cfe9b6468a9e8",
+  "sources_sha256": "745d06212655096a14bb6629f6e718be21eb82b8e6731e04351cdc0bad1d9ad1",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -795,5 +795,6 @@
       "fidelity": "exact",
       "notes": "Defines 1 / ((n : ℚ) + 1) in ℚ for any n : ℕ, whose denominator (n : ℚ) + 1 is at least 1 for every n : ℕ."
     }
-  ]
+  ],
+  "shipped_source_files": 40
 }
